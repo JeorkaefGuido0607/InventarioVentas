@@ -7,6 +7,8 @@ import { AdminComponent } from './components/admin-component/admin-component';
 import { VendedorComponent } from './components/vendedor-component/vendedor-component';
 import { BodegueroComponent } from './components/bodeguero-component/bodeguero-component';
 import { CategoriaComponent } from './components/categoria-component/categoria-component';
+import { ProductoComponent } from './components/producto-component/producto-component';
+import { ProveedorComponent } from './components/proveedor-component/proveedor-component';
 
 export const routes: Routes = [{
   path: 'login',
@@ -47,12 +49,28 @@ export const routes: Routes = [{
   path: '',
   redirectTo: 'login',
   pathMatch: 'full'
-}, {
+},
+
+{
   path: 'categorias',
   component: CategoriaComponent,
   canActivate: [authGuard, roleGuard],
   data: {
     roles: ['Admin', 'Vendedor', 'Bodeguero']
   }
+},
+
+{
+  path: 'productos',
+  component: ProductoComponent,
+  canActivate: [authGuard, roleGuard],
+  data: { roles: ['Admin', 'Vendedor', 'Bodeguero'] }
+},
+
+{
+  path: 'proveedores',
+  component: ProveedorComponent,
+  canActivate: [authGuard, roleGuard],
+  data: { roles: ['Admin', 'Vendedor', 'Bodeguero'] }
 },
 ];

@@ -1,0 +1,58 @@
+<div class="formulario-container">
+    <h2>{{ esEdicion ? 'Editar proveedor' : 'Registrar proveedor' }}</h2>
+
+    <form [formGroup]="formulario" (ngSubmit)="guardar()">
+
+        <div class="campo">
+            <label for="cedula_juridica">Cédula jurídica *</label>
+            <input id="cedula_juridica" type="text" formControlName="cedula_juridica" placeholder="Ej. 3-101-123456">
+            @if (formulario.get('cedula_juridica')?.touched && formulario.get('cedula_juridica')?.invalid) {
+            <small>Ingrese una cédula jurídica válida.</small>
+            }
+        </div>
+
+        <div class="campo">
+            <label for="nombre">Nombre del proveedor *</label>
+            <input id="nombre" type="text" formControlName="nombre" placeholder="Nombre del proveedor">
+            @if (formulario.get('nombre')?.touched && formulario.get('nombre')?.invalid) {
+            <small>El nombre debe tener entre 3 y 150 caracteres.</small>
+            }
+        </div>
+
+        <div class="campo">
+            <label for="telefono">Teléfono</label>
+            <input id="telefono" type="text" formControlName="telefono" placeholder="Número de teléfono">
+        </div>
+
+        <div class="campo">
+            <label for="correo">Correo electrónico</label>
+            <input id="correo" type="email" formControlName="correo" placeholder="correo@ejemplo.com">
+            @if (formulario.get('correo')?.touched && formulario.get('correo')?.invalid) {
+            <small>Ingrese un correo electrónico válido.</small>
+            }
+        </div>
+
+        <div class="campo">
+            <label for="direccion">Dirección</label>
+            <textarea id="direccion" formControlName="direccion" placeholder="Dirección del proveedor"></textarea>
+        </div>
+
+        <div class="campo checkbox">
+            <label>
+                <input type="checkbox" formControlName="activo">
+                Proveedor activo
+            </label>
+        </div>
+
+        <div class="acciones">
+            <button type="button" class="btn-cancelar" (click)="cancelar()">
+                Cancelar
+            </button>
+
+            <button type="submit" class="btn-guardar">
+                {{ esEdicion ? 'Guardar cambios' : 'Registrar proveedor' }}
+            </button>
+        </div>
+
+    </form>
+</div>

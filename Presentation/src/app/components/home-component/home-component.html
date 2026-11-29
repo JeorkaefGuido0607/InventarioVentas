@@ -14,34 +14,44 @@
       <span class="menu-title">MENÚ PRINCIPAL</span>
 
       <a routerLink="/home" routerLinkActive="active">
-        <span class="menu-icon">⌂</span>
+        <span class="menu-icon">🏠</span>
         Inicio
       </a>
 
       @if (usuarioActual.rol === 'Admin') {
       <a routerLink="/admin">
-        <span class="menu-icon">⚙</span>
+        <span class="menu-icon">👥</span>
         Usuarios
       </a>
       }
 
       @if (usuarioActual.rol === 'Vendedor') {
       <a routerLink="/vendedor">
-        <span class="menu-icon">▣</span>
+        <span class="menu-icon">🛒</span>
         Ventas
       </a>
       }
 
       @if (usuarioActual.rol === 'Bodeguero') {
       <a routerLink="/bodeguero">
-        <span class="menu-icon">▤</span>
+        <span class="menu-icon">📦</span>
         Inventario
       </a>
       }
 
       <a routerLink="/categorias" routerLinkActive="active">
-        <span class="menu-icon">🏷</span>
+        <span class="menu-icon">🏷️</span>
         Categorías
+      </a>
+
+      <a routerLink="/productos" routerLinkActive="active">
+        <span class="menu-icon">🛍️</span>
+        Productos
+      </a>
+
+      <a routerLink="/proveedores" routerLinkActive="active">
+        <span class="menu-icon">🏢</span>
+        Proveedores
       </a>
     </div>
 
@@ -92,7 +102,7 @@
 
       @if (usuarioActual.rol === 'Admin') {
       <a class="dashboard-card" routerLink="/admin">
-        <div class="card-icon">⚙</div>
+        <div class="card-icon">👥</div>
         <h3>Usuarios</h3>
         <p>Gestiona y supervisa los usuarios del sistema.</p>
         <span>Acceder →</span>
@@ -101,7 +111,7 @@
 
       @if (usuarioActual.rol === 'Vendedor') {
       <a class="dashboard-card" routerLink="/vendedor">
-        <div class="card-icon">▣</div>
+        <div class="card-icon">🛒</div>
         <h3>Ventas</h3>
         <p>Accede a las operaciones comerciales y clientes.</p>
         <span>Acceder →</span>
@@ -110,7 +120,7 @@
 
       @if (usuarioActual.rol === 'Bodeguero') {
       <a class="dashboard-card" routerLink="/bodeguero">
-        <div class="card-icon">▤</div>
+        <div class="card-icon">📦</div>
         <h3>Inventario</h3>
         <p>Consulta y administra las operaciones de inventario.</p>
         <span>Acceder →</span>
@@ -118,9 +128,23 @@
       }
 
       <a class="dashboard-card" routerLink="/categorias">
-        <div class="card-icon">🏷</div>
+        <div class="card-icon">🏷️</div>
         <h3>Categorías</h3>
         <p>Consulta las categorías de productos registradas.</p>
+        <span>Acceder →</span>
+      </a>
+
+      <a class="dashboard-card" routerLink="/productos">
+        <div class="card-icon">🛍️</div>
+        <h3>Productos</h3>
+        <p>Consulta y administra los productos del inventario.</p>
+        <span>Acceder →</span>
+      </a>
+
+      <a class="dashboard-card" routerLink="/proveedores">
+        <div class="card-icon">🏢</div>
+        <h3>Proveedores</h3>
+        <p>Consulta y administra la información de los proveedores.</p>
         <span>Acceder →</span>
       </a>
 

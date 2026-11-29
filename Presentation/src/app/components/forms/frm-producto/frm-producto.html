@@ -1,0 +1,103 @@
+<div class="formulario-container">
+    <h2>{{ esEdicion ? 'Editar producto' : 'Registrar producto' }}</h2>
+
+    <form [formGroup]="formulario" (ngSubmit)="guardar()">
+
+        <div class="campo">
+            <label for="codigo">Código del producto *</label>
+            <input id="codigo" type="text" formControlName="codigo" placeholder="Ej. PROD-001">
+            @if (formulario.get('codigo')?.touched && formulario.get('codigo')?.invalid) {
+            <small>Ingrese un código de 3 a 50 caracteres. Solo letras, números y guiones.</small>
+            }
+        </div>
+
+        <div class="campo">
+            <label for="nombre">Nombre *</label>
+            <input id="nombre" type="text" formControlName="nombre" placeholder="Nombre del producto">
+            @if (formulario.get('nombre')?.touched && formulario.get('nombre')?.invalid) {
+            <small>El nombre debe tener entre 3 y 150 caracteres.</small>
+            }
+        </div>
+
+        <div class="campo">
+            <label for="descripcion">Descripción</label>
+            <textarea id="descripcion" formControlName="descripcion" placeholder="Descripción del producto"></textarea>
+        </div>
+
+        <div class="campo">
+            <label for="categoria_id">Categoría *</label>
+            <select id="categoria_id" formControlName="categoria_id">
+                <option [ngValue]="null">Seleccione una categoría</option>
+
+                @for (categoria of categorias; track categoria.id) {
+                <option [ngValue]="categoria.id">
+                    {{ categoria.nombre }}
+                </option>
+                }
+            </select>
+        </div>
+
+        <div class="campo">
+            <label for="proveedor_id">Proveedor</label>
+            <select id="proveedor_id" formControlName="proveedor_id">
+                <option [ngValue]="null">Sin proveedor</option>
+                @for (proveedor of proveedores; track proveedor.id) {
+                <option [ngValue]="proveedor.id">{{ proveedor.nombre }}</option>
+                }
+            </select>
+        </div>
+
+        <div class="fila">
+            <div class="campo">
+                <label for="precio_compra">Precio de compra *</label>
+                <input id="precio_compra" type="number" min="0" formControlName="precio_compra">
+            </div>
+
+            <div class="campo">
+                <label for="precio_venta">Precio de venta *</label>
+                <input id="precio_venta" type="number" min="0.01" formControlName="precio_venta">
+            </div>
+        </div>
+
+        @if (precioVentaMenorCompra) {
+        <small class="error">
+            El precio de venta no puede ser menor que el precio de compra.
+        </small>
+        }
+
+        @if (!esEdicion) {
+        <div class="campo">
+            <label for="stock">Stock inicial *</label>
+            <input id="stock" type="number" min="0" formControlName="stock">
+        </div>
+        }
+
+        <div class="campo">
+            <label for="stock_minimo">Stock mínimo *</label>
+            <input id="stock_minimo" type="number" min="0" formControlName="stock_minimo">
+        </div>
+
+        <div class="campo">
+            <label for="imagen_url">URL de imagen</label>
+            <input id="imagen_url" type="url" formControlName="imagen_url" placeholder="https://ejemplo.com/imagen.jpg">
+        </div>
+
+        <div class="campo checkbox">
+            <label>
+                <input type="checkbox" formControlName="activo">
+                Producto activo
+            </label>
+        </div>
+
+        <div class="acciones">
+            <button type="button" class="btn-cancelar" (click)="cancelar()">
+                Cancelar
+            </button>
+
+            <button type="submit" class="btn-guardar">
+                {{ esEdicion ? 'Guardar cambios' : 'Registrar producto' }}
+            </button>
+        </div>
+
+    </form>
+</div>

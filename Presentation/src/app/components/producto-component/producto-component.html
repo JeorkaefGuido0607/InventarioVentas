@@ -1,0 +1,225 @@
+<div class="producto-container">
+
+    <header class="producto-header">
+        <div>
+            <h1>Administración de productos</h1>
+            <p>Gestiona los productos del inventario de InventarioVentas.</p>
+        </div>
+
+        @if (puedeCrear) {
+        <button class="btn-primary" (click)="crearProducto()">
+            + Nuevo producto
+        </button>
+        }
+    </header>
+
+    <section class="summary-card">
+        <div>
+            <span>Total de productos</span>
+            <h2>{{ totalProductos }}</h2>
+        </div>
+        <span class="summary-icon">📦</span>
+    </section>
+
+    <section class="search-container">
+
+        <div class="search-field search-input">
+            <label for="buscarNombre">Buscar producto:</label>
+            <input id="buscarNombre" type="text" placeholder="Escribe el nombre..." [(ngModel)]="filtroNombre"
+                (keyup.enter)="buscarProductos()">
+        </div>
+
+        <div class="search-field">
+            <label for="buscarCodigo">Código:</label>
+            <input id="buscarCodigo" type="text" placeholder="Código del producto" [(ngModel)]="filtroCodigo"
+                (keyup.enter)="buscarProductos()">
+        </div>
+
+        <div class="search-field">
+            <label for="filtroCategoria">Categoría:</label>
+            <select id="filtroCategoria" [(ngModel)]="filtroCategoria">
+                <option value="">Todas</option>
+                @for (categoria of categorias; track categoria.id) {
+                <option [value]="categoria.id">{{ categoria.nombre }}</option>
+                }
+            </select>
+        </div>
+
+        <div class="search-field">
+            <label for="filtroProveedor">Proveedor:</label>
+            <select id="filtroProveedor" [(ngModel)]="filtroProveedor">
+                <option value="">Todos</option>
+                @for (proveedor of proveedores; track proveedor.id) {
+                <option [value]="proveedor.id">{{ proveedor.nombre }}</option>
+                }
+            </select>
+        </div>
+
+        <div class="search-field">
+            <label for="filtroActivo">Estado:</label>
+            <select id="filtroActivo" [(ngModel)]="filtroActivo">
+                <option value="">Todos</option>
+                <option value="true">Activos</option>
+                <option value="false">Inactivos</option>
+            </select>
+        </div>
+
+        <label class="stock-filter">
+            <input type="checkbox" [(ngModel)]="filtroStockBajo">
+            Stock bajo
+        </label>
+
+        <button class="btn-primary" (click)="buscarProductos()">
+            Buscar
+        </button>
+
+    </section>
+
+    @if (mostrarAlerta) {
+    <div class="modal-overlay">
+        <div class="modal-confirmacion modal-error">
+            <div class="error-icon">⚠️</div>
+            <h2>Atención</h2>
+            <p>{{ mensajeError }}</p>
+
+            <div class="modal-actions">
+                <button class="btn-guardar" (click)="cerrarAlerta()">
+                    Entendido
+                </button>
+            </div>
+        </div>
+    </div>
+    }
+
+    @if (cargando) {
+    <p class="message">Cargando productos...</p>
+    }
+
+    @if (!cargando) {
+    <section class="table-container">
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Código</th>
+                    <th>Producto</th>
+                    <th>Categoría</th>
+                    <th>Proveedor</th>
+                    <th>Precio compra</th>
+                    <th>Precio venta</th>
+                    <th>Stock</th>
+                    <th>Estado</th>
+                    @if (puedeEditar || puedeEliminar) {
+                    <th>Acciones</th>
+                    }
+                </tr>
+            </thead>
+
+            <tbody>
+                @for (producto of productos; track producto.id) {
+                <tr>
+                    <td>{{ producto.codigo }}</td>
+                    <td>
+                        <strong>{{ producto.nombre }}</strong>
+                        @if (producto.descripcion) {
+                        <small>{{ producto.descripcion }}</small>
+                        }
+                    </td>
+                    <td>{{ producto.categoria_nombre }}</td>
+                    <td>{{ producto.proveedor_nombre || 'Sin proveedor' }}</td>
+                    <td>₡{{ producto.precio_compra }}</td>
+                    <td>₡{{ producto.precio_venta }}</td>
+                    <td>
+                        <span [class.stock-bajo]="producto.stock_bajo">
+                            {{ producto.stock }}
+                        </span>
+                        @if (producto.stock_bajo) {
+                        <small class="stock-alerta">Stock bajo</small>
+                        }
+                    </td>
+                    <td>
+                        <span class="status-badge" [class.active]="producto.activo" [class.inactive]="!producto.activo">
+                            {{ producto.activo ? 'Activo' : 'Inactivo' }}
+                        </span>
+                    </td>
+
+                    @if (puedeEditar || puedeEliminar) {
+                    <td>
+                        @if (puedeEditar) {
+                        <button class="action-button edit-button" title="Editar producto"
+                            (click)="editarProducto(producto)">
+                            ✏️
+                        </button>
+                        }
+
+                        @if (puedeEliminar) {
+                        <button class="action-button delete-button" title="Eliminar producto"
+                            (click)="eliminarProducto(producto)">
+                            🗑️
+                        </button>
+                        }
+                    </td>
+                    }
+                </tr>
+                } @empty {
+                <tr>
+                    <td colspan="9" class="empty-message">
+                        No se encontraron productos.
+                    </td>
+                </tr>
+                }
+            </tbody>
+        </table>
+
+        <div class="pagination-container">
+            <span class="pagination-info">
+                Página {{ paginaActual }} de {{ totalPaginas }}
+                | {{ totalProductos }} productos
+            </span>
+
+            <div class="pagination-buttons">
+                <button type="button" class="pagination-button" [disabled]="paginaActual === 1 || cargando"
+                    (click)="paginaActual = paginaActual - 1; listarProductos()">
+                    ← Anterior
+                </button>
+
+                <span class="current-page">{{ paginaActual }}</span>
+
+                <button type="button" class="pagination-button" [disabled]="paginaActual >= totalPaginas || cargando"
+                    (click)="paginaActual = paginaActual + 1; listarProductos()">
+                    Siguiente →
+                </button>
+            </div>
+        </div>
+
+    </section>
+    }
+
+    @if (mostrarConfirmacion && productoEliminar) {
+    <div class="modal-overlay">
+        <div class="modal-confirmacion">
+            <h2>Eliminar producto</h2>
+
+            <p>
+                ¿Estás segura de que deseas eliminar el producto
+                <strong>{{ productoEliminar.nombre }}</strong>?
+            </p>
+
+            <p class="warning-text">
+                Si tiene ventas registradas, deberás desactivarlo en lugar de eliminarlo.
+            </p>
+
+            <div class="modal-actions">
+                <button class="btn-cancelar" (click)="cancelarEliminacion()">
+                    Cancelar
+                </button>
+
+                <button class="btn-eliminar" (click)="confirmarEliminacion()">
+                    Sí, eliminar
+                </button>
+            </div>
+        </div>
+    </div>
+    }
+
+</div>

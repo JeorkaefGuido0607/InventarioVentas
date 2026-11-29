@@ -1,0 +1,170 @@
+<div class="proveedor-container">
+
+    <header class="proveedor-header">
+        <div>
+            <h1>Gestión de proveedores</h1>
+            <p>Administra la información de los proveedores del sistema.</p>
+        </div>
+
+        @if (puedeCrear) {
+        <button class="btn-primary" (click)="crearProveedor()">
+            + Nuevo proveedor
+        </button>
+        }
+    </header>
+
+    <div class="summary-card">
+        <div class="summary-icon">🏢</div>
+        <div>
+            <span>Total de proveedores</span>
+            <h2>{{ totalProveedores }}</h2>
+        </div>
+    </div>
+
+    <div class="search-container">
+        <div class="search-fields">
+
+            <div class="campo">
+                <label>Nombre</label>
+                <input type="text" [(ngModel)]="filtroNombre" placeholder="Buscar por nombre">
+            </div>
+
+            <div class="campo">
+                <label>Cédula jurídica</label>
+                <input type="text" [(ngModel)]="filtroCedula" placeholder="Buscar por cédula">
+            </div>
+
+            <div class="campo">
+                <label>Estado</label>
+                <select [(ngModel)]="filtroActivo">
+                    <option value="">Todos</option>
+                    <option value="true">Activo</option>
+                    <option value="false">Inactivo</option>
+                </select>
+            </div>
+
+            <button class="btn-primary" (click)="buscarProveedores()">
+                Buscar
+            </button>
+
+        </div>
+    </div>
+
+    @if (mostrarAlerta) {
+    <div class="modal-overlay">
+        <div class="modal-error">
+            <h3>Atención</h3>
+            <p>{{ mensajeError }}</p>
+            <button class="btn-primary" (click)="cerrarAlerta()">
+                Aceptar
+            </button>
+        </div>
+    </div>
+    }
+
+    @if (cargando) {
+    <div class="loading">Cargando proveedores...</div>
+    }
+
+    @if (!cargando) {
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>Cédula jurídica</th>
+                    <th>Nombre</th>
+                    <th>Teléfono</th>
+                    <th>Correo</th>
+                    <th>Productos</th>
+                    <th>Estado</th>
+
+                    @if (puedeEditar || puedeEliminar) {
+                    <th>Acciones</th>
+                    }
+                </tr>
+            </thead>
+
+            <tbody>
+                @for (proveedor of proveedores; track proveedor.id) {
+                <tr>
+                    <td>{{ proveedor.cedula_juridica }}</td>
+                    <td>{{ proveedor.nombre }}</td>
+                    <td>{{ proveedor.telefono || 'No registrado' }}</td>
+                    <td>{{ proveedor.correo || 'No registrado' }}</td>
+                    <td>{{ proveedor.productos_count }}</td>
+
+                    <td>
+                        <span [class]="proveedor.activo ? 'badge-activo' : 'badge-inactivo'">
+                            {{ proveedor.activo ? 'Activo' : 'Inactivo' }}
+                        </span>
+                    </td>
+
+                    @if (puedeEditar || puedeEliminar) {
+                    <td class="acciones">
+                        @if (puedeEditar) {
+                        <button class="action-button edit-button" (click)="editarProveedor(proveedor)" title="Editar">
+                            ✏️
+                        </button>
+
+                        <button class="action-button delete-button" (click)="eliminarProveedor(proveedor)"
+                            title="Eliminar">
+                            🗑️
+                        </button>
+                        }
+
+                    </td>
+                    }
+                </tr>
+                } @empty {
+                <tr>
+                    <td colspan="7" class="sin-datos">
+                        No se encontraron proveedores.
+                    </td>
+                </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+    <div class="pagination-container">
+        <span>
+            Página {{ paginaActual }} de {{ totalPaginas }}
+        </span>
+
+        <div class="pagination-buttons">
+            <button [disabled]="paginaActual === 1" (click)="paginaActual = paginaActual - 1; listarProveedores()">
+                Anterior
+            </button>
+
+            <button [disabled]="paginaActual >= totalPaginas"
+                (click)="paginaActual = paginaActual + 1; listarProveedores()">
+                Siguiente
+            </button>
+        </div>
+    </div>
+    }
+
+    @if (mostrarConfirmacion && proveedorEliminar) {
+    <div class="modal-overlay">
+        <div class="modal-confirmacion">
+            <h3>Confirmar eliminación</h3>
+
+            <p>
+                ¿Está seguro de eliminar al proveedor
+                <strong>{{ proveedorEliminar.nombre }}</strong>?
+            </p>
+
+            <div class="acciones-modal">
+                <button class="btn-cancelar" (click)="cancelarEliminacion()">
+                    Cancelar
+                </button>
+
+                <button class="btn-eliminar" (click)="confirmarEliminacion()">
+                    Eliminar
+                </button>
+            </div>
+        </div>
+    </div>
+    }
+
+</div>
