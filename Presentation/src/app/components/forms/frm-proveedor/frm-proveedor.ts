@@ -30,8 +30,7 @@ export class FrmProveedor {
       this.proveedor?.cedula_juridica ?? '',
       [
         Validators.required,
-        Validators.minLength(5),
-        Validators.maxLength(20)
+        Validators.pattern(/^3\d{9}$/)
       ]
     ],
     nombre: [
@@ -44,7 +43,9 @@ export class FrmProveedor {
     ],
     telefono: [
       this.proveedor?.telefono ?? '',
-      [Validators.maxLength(20)]
+      [
+        Validators.pattern(/^\d{4}-\d{4}$/)
+      ]
     ],
     correo: [
       this.proveedor?.correo ?? '',

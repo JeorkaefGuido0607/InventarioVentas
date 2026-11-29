@@ -9,6 +9,7 @@ import { BodegueroComponent } from './components/bodeguero-component/bodeguero-c
 import { CategoriaComponent } from './components/categoria-component/categoria-component';
 import { ProductoComponent } from './components/producto-component/producto-component';
 import { ProveedorComponent } from './components/proveedor-component/proveedor-component';
+import { UsuarioComponent } from './components/usuario-component/usuario-component';
 
 export const routes: Routes = [{
   path: 'login',
@@ -27,6 +28,13 @@ export const routes: Routes = [{
 {
   path: 'admin',
   component: AdminComponent,
+  canActivate: [authGuard, roleGuard],
+  data: { roles: ['Admin'] }
+},
+
+{
+  path: 'usuarios',
+  component: UsuarioComponent,
   canActivate: [authGuard, roleGuard],
   data: { roles: ['Admin'] }
 },

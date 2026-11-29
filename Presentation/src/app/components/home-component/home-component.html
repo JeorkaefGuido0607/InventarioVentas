@@ -101,7 +101,7 @@
     <section class="cards">
 
       @if (usuarioActual.rol === 'Admin') {
-      <a class="dashboard-card" routerLink="/admin">
+      <a class="dashboard-card" routerLink="/usuarios">
         <div class="card-icon">👥</div>
         <h3>Usuarios</h3>
         <p>Gestiona y supervisa los usuarios del sistema.</p>
@@ -130,21 +130,33 @@
       <a class="dashboard-card" routerLink="/categorias">
         <div class="card-icon">🏷️</div>
         <h3>Categorías</h3>
+        @if (usuarioActual.rol === 'Vendedor') {
         <p>Consulta las categorías de productos registradas.</p>
+        } @else {
+        <p>Gestiona las categorías de productos del sistema.</p>
+        }
         <span>Acceder →</span>
       </a>
 
       <a class="dashboard-card" routerLink="/productos">
         <div class="card-icon">🛍️</div>
         <h3>Productos</h3>
-        <p>Consulta y administra los productos del inventario.</p>
+        @if (usuarioActual.rol === 'Vendedor') {
+        <p>Consulta los productos disponibles en el inventario.</p>
+        } @else {
+        <p>Gestiona los productos registrados en el inventario.</p>
+        }
         <span>Acceder →</span>
       </a>
 
       <a class="dashboard-card" routerLink="/proveedores">
         <div class="card-icon">🏢</div>
         <h3>Proveedores</h3>
-        <p>Consulta y administra la información de los proveedores.</p>
+        @if (usuarioActual.rol === 'Vendedor') {
+        <p>Consulta la información de los proveedores registrados.</p>
+        } @else {
+        <p>Gestiona la información de los proveedores.</p>
+        }
         <span>Acceder →</span>
       </a>
 

@@ -5,9 +5,9 @@
 
         <div class="campo">
             <label for="cedula_juridica">Cédula jurídica *</label>
-            <input id="cedula_juridica" type="text" formControlName="cedula_juridica" placeholder="Ej. 3-101-123456">
+            <input id="cedula_juridica" type="text" formControlName="cedula_juridica" placeholder="Ej. 3101123456">
             @if (formulario.get('cedula_juridica')?.touched && formulario.get('cedula_juridica')?.invalid) {
-            <small>Ingrese una cédula jurídica válida.</small>
+            <small>La cédula debe tener 10 dígitos y comenzar con 3, sin guiones.</small>
             }
         </div>
 
@@ -21,7 +21,10 @@
 
         <div class="campo">
             <label for="telefono">Teléfono</label>
-            <input id="telefono" type="text" formControlName="telefono" placeholder="Número de teléfono">
+            <input id="telefono" type="text" formControlName="telefono" placeholder="Ej. 8888-8888">
+            @if (formulario.get('telefono')?.touched && formulario.get('telefono')?.invalid) {
+            <small>El teléfono debe tener el formato 0000-0000.</small>
+            }
         </div>
 
         <div class="campo">

@@ -343,3 +343,43 @@ tbody tr:hover {
     background-color: #fdeaea;
     border-color: #f5caca;
 }
+
+.acciones-modal {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 14px;
+    margin-top: 28px;
+}
+
+.acciones-modal button {
+    min-width: 105px;
+    height: 46px;
+    padding: 0 20px;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.acciones-modal .btn-cancelar {
+    background-color: #eee8f6;
+    color: #6042a0;
+    border: 1px solid #eee8f6;
+}
+
+.acciones-modal .btn-cancelar:hover {
+    background-color: #e2d8f1;
+}
+
+.acciones-modal .btn-eliminar {
+    background-color: #fdeaea;
+    color: #dc3545;
+    border: 1px solid #f5caca;
+}
+
+.acciones-modal .btn-eliminar:hover {
+    background-color: #dc3545;
+    color: white;
+}
