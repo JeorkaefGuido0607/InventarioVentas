@@ -1,0 +1,150 @@
+<main class="modulo">
+  <a class="volver" routerLink="/home">← Volver al inicio</a>
+
+  <header class="modulo-header">
+    <div>
+      <h1>Ventas</h1>
+      <p>Historial de ventas. Las ventas no se borran: un administrador puede anularlas y el stock se devuelve.</p>
+    </div>
+    <div class="acciones-header">
+      <a class="btn-primary enlace-boton" routerLink="/ventas/nueva">+ Nueva venta</a>
+    </div>
+  </header>
+
+  @if (error()) {
+  <div class="mensaje-error" role="alert">
+    <span>{{ error() }}</span>
+    <button type="button" class="cerrar-mensaje" aria-label="Cerrar mensaje" (click)="error.set('')">×</button>
+  </div>
+  }
+  @if (exito()) {
+  <p class="mensaje-exito" role="status">{{ exito() }}</p>
+  }
+
+  <section class="tarjeta" aria-label="Filtros de ventas">
+    <form class="filtros" (submit)="$event.preventDefault(); buscar()">
+      <div class="campo-filtro">
+        <label for="desde">Desde</label>
+        <input id="desde" type="date" [(ngModel)]="filtros.desde" name="desde">
+      </div>
+      <div class="campo-filtro">
+        <label for="hasta">Hasta</label>
+        <input id="hasta" type="date" [(ngModel)]="filtros.hasta" name="hasta">
+      </div>
+      <div class="campo-filtro">
+        <label for="cliente">Cliente</label>
+        <input id="cliente" type="search" [(ngModel)]="filtros.cliente" name="cliente" placeholder="Nombre del cliente">
+      </div>
+      <div class="campo-filtro">
+        <label for="metodo">Método de pago</label>
+        <select id="metodo" [(ngModel)]="filtros.metodo_pago" name="metodo">
+          <option value="">Todos</option>
+          @for (metodo of metodosPago; track metodo) {
+          <option [value]="metodo">{{ metodo }}</option>
+          }
+        </select>
+      </div>
+      <div class="campo-filtro">
+        <label for="estado">Estado</label>
+        <select id="estado" [(ngModel)]="filtros.estado" name="estado">
+          <option value="">Todos</option>
+          <option value="Completada">Completada</option>
+          <option value="Anulada">Anulada</option>
+        </select>
+      </div>
+      <button type="submit" class="btn-primary">Buscar</button>
+      <button type="button" class="btn-secundario" (click)="limpiar()">Limpiar</button>
+    </form>
+  </section>
+
+  <section class="tarjeta">
+    @if (cargando()) {
+    <p class="mensaje" role="status">Cargando ventas...</p>
+    } @else {
+    <div class="tabla-contenedor">
+      <table>
+        <caption>{{ total() }} ventas encontradas</caption>
+        <thead>
+          <tr>
+            <th scope="col">N.º</th>
+            <th scope="col">Fecha</th>
+            <th scope="col">Cliente</th>
+            <th scope="col">Vendedor</th>
+            <th scope="col">Método</th>
+            <th scope="col" class="numero-celda">Total</th>
+            <th scope="col">Estado</th>
+            <th scope="col">Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (venta of ventas(); track venta.id) {
+          <tr>
+            <td><strong>#{{ venta.id }}</strong></td>
+            <td>{{ venta.fecha | date: 'dd/MM/yyyy HH:mm' }}</td>
+            <td>{{ venta.cliente_nombre || 'Cliente de contado' }}</td>
+            <td>{{ venta.vendedor_nombre }}</td>
+            <td>{{ venta.metodo_pago }}</td>
+            <td class="numero-celda"><strong>{{ venta.total | moneda }}</strong></td>
+            <td>
+              <span class="estado" [class.ok]="venta.estado === 'Completada'" [class.mal]="venta.estado === 'Anulada'">
+                {{ venta.estado }}
+              </span>
+            </td>
+            <td>
+              <button type="button" class="accion" (click)="verDetalle(venta)">
+                Ver<span class="sr-only"> venta {{ venta.id }}</span>
+              </button>
+              @if (puedeAnular && venta.estado === 'Completada') {
+              <button type="button" class="accion peligro" (click)="ventaAnular.set(venta)">
+                Anular<span class="sr-only"> venta {{ venta.id }}</span>
+              </button>
+              }
+            </td>
+          </tr>
+          } @empty {
+          <tr>
+            <td colspan="8" class="vacio">No se encontraron ventas.</td>
+          </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+
+    <nav class="paginacion" aria-label="Paginación de ventas">
+      <span class="paginacion-info">Página {{ pagina() }} de {{ totalPaginas() }}</span>
+      <div class="paginacion-botones">
+        <button type="button" class="btn-secundario" [disabled]="pagina() === 1" (click)="cambiarPagina(-1)">← Anterior</button>
+        <span class="pagina-actual" aria-current="page">{{ pagina() }}</span>
+        <button type="button" class="btn-secundario" [disabled]="pagina() >= totalPaginas()" (click)="cambiarPagina(1)">Siguiente →</button>
+      </div>
+    </nav>
+    }
+  </section>
+
+  @if (ventaDetalle(); as venta) {
+  <div class="modal-overlay">
+    <div class="modal ancho" role="dialog" aria-modal="true" aria-labelledby="titulo-comprobante">
+      <app-comprobante-venta [venta]="venta" />
+      <div class="modal-acciones">
+        <button type="button" class="btn-secundario" (click)="ventaDetalle.set(null)">Cerrar</button>
+      </div>
+    </div>
+  </div>
+  }
+
+  @if (ventaAnular(); as venta) {
+  <div class="modal-overlay">
+    <div class="modal" role="alertdialog" aria-modal="true" aria-labelledby="titulo-anular" aria-describedby="texto-anular">
+      <h2 id="titulo-anular">Anular venta #{{ venta.id }}</h2>
+      <p id="texto-anular">
+        Se marcará como anulada y se devolverán al inventario las unidades vendidas.
+        Total de la venta: <strong>{{ venta.total | moneda }}</strong>. Esta acción no se puede deshacer.
+      </p>
+      <div class="modal-acciones">
+        <button type="button" class="btn-secundario" (click)="ventaAnular.set(null)">Cancelar</button>
+        <button type="button" class="btn-peligro" (click)="confirmarAnulacion()">Sí, anular</button>
+      </div>
+    </div>
+  </div>
+  }
+</main>

@@ -1,0 +1,76 @@
+<div class="form-container">
+  <h2 id="titulo-frm-cliente">{{ cliente ? 'Editar cliente' : 'Nuevo cliente' }}</h2>
+
+  <form [formRoot]="frm" aria-labelledby="titulo-frm-cliente" novalidate>
+
+    <div class="fila-campos">
+      <div class="form-group">
+        <label for="cedula">Cédula *</label>
+        <input id="cedula" type="text" inputmode="numeric" [formField]="frm.cedula" placeholder="Ej. 101110111"
+          [attr.aria-invalid]="frm.cedula().touched() && frm.cedula().invalid()" aria-describedby="err-cedula">
+        <app-errores-campo [campo]="frm.cedula()" idError="err-cedula" />
+      </div>
+
+      <div class="form-group">
+        <label for="telefono">Teléfono</label>
+        <input id="telefono" type="tel" [formField]="frm.telefono" placeholder="8888-1234"
+          [attr.aria-invalid]="frm.telefono().touched() && frm.telefono().invalid()" aria-describedby="err-telefono">
+        <app-errores-campo [campo]="frm.telefono()" idError="err-telefono" />
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="nombre_completo">Nombre completo *</label>
+      <input id="nombre_completo" type="text" autocomplete="name" [formField]="frm.nombre_completo"
+        placeholder="Ej. María Pérez Rojas"
+        [attr.aria-invalid]="frm.nombre_completo().touched() && frm.nombre_completo().invalid()"
+        aria-describedby="err-nombre">
+      <app-errores-campo [campo]="frm.nombre_completo()" idError="err-nombre" />
+    </div>
+
+    <div class="form-group">
+      <label for="correo">Correo electrónico</label>
+      <input id="correo" type="email" autocomplete="email" [formField]="frm.correo" placeholder="correo@ejemplo.com"
+        [attr.aria-invalid]="frm.correo().touched() && frm.correo().invalid()" aria-describedby="err-correo">
+      <app-errores-campo [campo]="frm.correo()" idError="err-correo" />
+    </div>
+
+    <div class="form-group">
+      <label for="direccion">Dirección</label>
+      <textarea id="direccion" rows="3" [formField]="frm.direccion" placeholder="Provincia, cantón, señas"
+        [attr.aria-invalid]="frm.direccion().touched() && frm.direccion().invalid()"
+        aria-describedby="err-direccion"></textarea>
+      <app-errores-campo [campo]="frm.direccion()" idError="err-direccion" />
+    </div>
+
+    <fieldset class="ubicacion">
+      <legend>Ubicación (opcional)</legend>
+
+      <div class="fila-campos">
+        <div class="form-group">
+          <label for="latitud">Latitud</label>
+          <input id="latitud" type="text" inputmode="decimal" [formField]="frm.latitud" placeholder="9.932500"
+            [attr.aria-invalid]="frm.latitud().touched() && frm.latitud().invalid()" aria-describedby="err-latitud">
+          <app-errores-campo [campo]="frm.latitud()" idError="err-latitud" />
+        </div>
+
+        <div class="form-group">
+          <label for="longitud">Longitud</label>
+          <input id="longitud" type="text" inputmode="decimal" [formField]="frm.longitud" placeholder="-84.079600"
+            [attr.aria-invalid]="frm.longitud().touched() && frm.longitud().invalid()" aria-describedby="err-longitud">
+          <app-errores-campo [campo]="frm.longitud()" idError="err-longitud" />
+        </div>
+      </div>
+
+      <button type="button" class="btn-ubicacion" (click)="usarUbicacion()" [disabled]="ubicando()">
+        📍 {{ ubicando() ? 'Obteniendo ubicación...' : 'Usar mi ubicación actual' }}
+      </button>
+      <p class="ayuda" role="status">{{ mensajeUbicacion() }}</p>
+    </fieldset>
+
+    <div class="form-actions">
+      <button type="button" class="btn-cancelar" (click)="cancelar()">Cancelar</button>
+      <button type="submit" class="btn-guardar">{{ cliente ? 'Guardar cambios' : 'Registrar cliente' }}</button>
+    </div>
+  </form>
+</div>

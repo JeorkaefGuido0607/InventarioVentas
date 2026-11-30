@@ -1,0 +1,271 @@
+<main class="modulo">
+  <a class="volver" routerLink="/home">← Volver al inicio</a>
+
+  <header class="modulo-header">
+    <div>
+      <h1>Reportes</h1>
+      <p>Métricas de ventas e inventario. Pase el mouse (o el foco del teclado) sobre las barras para ver el detalle.</p>
+    </div>
+  </header>
+
+  <div class="pestanas" role="tablist" aria-label="Reportes disponibles">
+    @for (opcion of reportes; track opcion.id; let i = $index) {
+    <button type="button" role="tab" class="pestana" [id]="'tab-' + opcion.id"
+      [attr.aria-selected]="seleccionado().id === opcion.id" aria-controls="panel-reporte"
+      [tabindex]="seleccionado().id === opcion.id ? 0 : -1"
+      (click)="seleccionar(opcion)" (keydown)="teclaPestana($event, i)">
+      {{ opcion.titulo }}
+    </button>
+    }
+  </div>
+
+  <section id="panel-reporte" role="tabpanel" [attr.aria-labelledby]="'tab-' + seleccionado().id">
+
+    <div class="tarjeta">
+      <h2>{{ seleccionado().titulo }}</h2>
+      <p class="subtitulo">{{ seleccionado().descripcion }}</p>
+
+      <form class="filtros" (submit)="$event.preventDefault(); generar()">
+        @if (seleccionado().usaFechas) {
+        <div class="campo-filtro">
+          <label for="desde">Desde</label>
+          <input id="desde" type="date" [(ngModel)]="filtros.desde" name="desde" required>
+        </div>
+        <div class="campo-filtro">
+          <label for="hasta">Hasta</label>
+          <input id="hasta" type="date" [(ngModel)]="filtros.hasta" name="hasta" required>
+        </div>
+        }
+        @if (seleccionado().id === 'ventas-periodo') {
+        <div class="campo-filtro">
+          <label for="agrupar">Agrupar por</label>
+          <select id="agrupar" [(ngModel)]="filtros.agrupar" name="agrupar">
+            <option value="dia">Día</option>
+            <option value="mes">Mes</option>
+          </select>
+        </div>
+        }
+        @if (seleccionado().id === 'productos-mas-vendidos') {
+        <div class="campo-filtro">
+          <label for="limite">Cantidad de productos</label>
+          <select id="limite" [(ngModel)]="filtros.limite" name="limite">
+            <option [ngValue]="5">Top 5</option>
+            <option [ngValue]="10">Top 10</option>
+            <option [ngValue]="20">Top 20</option>
+          </select>
+        </div>
+        }
+        <button type="submit" class="btn-primary" [disabled]="cargando()">
+          {{ seleccionado().usaFechas ? 'Generar' : 'Actualizar' }}
+        </button>
+        <button type="button" class="btn-secundario" (click)="exportar()" [disabled]="descargando() || cargando()">
+          {{ descargando() ? 'Exportando...' : '⬇ Exportar CSV' }}
+        </button>
+      </form>
+    </div>
+
+    @if (error()) {
+    <div class="mensaje-error" role="alert">
+      <span>{{ error() }}</span>
+      <button type="button" class="cerrar-mensaje" aria-label="Cerrar mensaje" (click)="error.set('')">×</button>
+    </div>
+    }
+    @if (aviso()) {
+    <p class="mensaje-exito" role="status">{{ aviso() }}</p>
+    }
+
+    @if (cargando()) {
+    <p class="mensaje" role="status">Generando reporte...</p>
+    } @else if (datos()) {
+
+    <!-- Resumen en tarjetas -->
+    @if (periodo(); as r) {
+    <div class="indicadores">
+      <div class="indicador"><span class="etiqueta">Total vendido</span><p class="numero">{{ r.resumen.total | moneda }}</p></div>
+      <div class="indicador"><span class="etiqueta">Cantidad de ventas</span><p class="numero">{{ r.resumen.cantidad_ventas }}</p></div>
+      <div class="indicador"><span class="etiqueta">Ticket promedio</span><p class="numero">{{ r.resumen.ticket_promedio | moneda }}</p></div>
+    </div>
+    }
+    @if (categorias(); as r) {
+    <div class="indicadores">
+      <div class="indicador"><span class="etiqueta">Ingresos del período (sin IVA)</span><p class="numero">{{ r.resumen.ingresos | moneda }}</p></div>
+      <div class="indicador"><span class="etiqueta">Categorías con ventas</span><p class="numero">{{ r.data.length }}</p></div>
+    </div>
+    }
+    @if (inventario(); as r) {
+    <div class="indicadores">
+      <div class="indicador" [class.alerta]="r.resumen.productos_stock_bajo > 0">
+        <span class="etiqueta">Productos con stock bajo</span><p class="numero">{{ r.resumen.productos_stock_bajo }}</p>
+      </div>
+      <div class="indicador"><span class="etiqueta">Unidades en bodega</span><p class="numero">{{ r.resumen.unidades }}</p></div>
+      <div class="indicador"><span class="etiqueta">Valor al costo</span><p class="numero">{{ r.resumen.valor_costo | moneda }}</p></div>
+      <div class="indicador"><span class="etiqueta">Valor a precio de venta</span><p class="numero">{{ r.resumen.valor_venta | moneda }}</p></div>
+    </div>
+    }
+
+    <!-- Gráfico -->
+    <div class="tarjeta">
+      <h3 class="titulo-grafico">
+        @switch (seleccionado().id) {
+        @case ('ventas-periodo') { Total vendido por {{ filtros.agrupar === 'mes' ? 'mes' : 'día' }} }
+        @case ('productos-mas-vendidos') { Unidades vendidas por producto }
+        @case ('ventas-categoria') { Ingresos por categoría }
+        @case ('ventas-vendedor') { Total vendido por vendedor }
+        @case ('ventas-metodo-pago') { Total vendido por método de pago }
+        @case ('inventario') { Valor del inventario (costo) por categoría }
+        }
+      </h3>
+      <app-grafico-barras [datos]="grafico()" [titulo]="seleccionado().titulo"
+        [orientacion]="seleccionado().id === 'ventas-periodo' ? 'vertical' : 'horizontal'"
+        [formato]="seleccionado().id === 'productos-mas-vendidos' ? 'numero' : 'moneda'" />
+    </div>
+
+    <!-- Tabla con los datos -->
+    <div class="tarjeta">
+      <div class="tabla-contenedor">
+        @if (periodo(); as r) {
+        <table>
+          <caption>Detalle por período</caption>
+          <thead><tr>
+            <th scope="col">Período</th><th scope="col" class="numero-celda">Ventas</th>
+            <th scope="col" class="numero-celda">Monto neto</th><th scope="col" class="numero-celda">IVA</th>
+            <th scope="col" class="numero-celda">Total</th>
+          </tr></thead>
+          <tbody>
+            @for (f of r.data; track f.periodo) {
+            <tr>
+              <td>{{ f.periodo }}</td><td class="numero-celda">{{ f.cantidad_ventas }}</td>
+              <td class="numero-celda">{{ f.monto_neto | moneda }}</td><td class="numero-celda">{{ f.impuesto | moneda }}</td>
+              <td class="numero-celda"><strong>{{ f.total | moneda }}</strong></td>
+            </tr>
+            }
+          </tbody>
+        </table>
+        }
+
+        @if (productos(); as r) {
+        <table>
+          <caption>Productos más vendidos</caption>
+          <thead><tr>
+            <th scope="col">#</th><th scope="col">Producto</th><th scope="col">Categoría</th>
+            <th scope="col" class="numero-celda">Unidades</th><th scope="col" class="numero-celda">Ventas</th>
+            <th scope="col" class="numero-celda">Ingresos</th>
+          </tr></thead>
+          <tbody>
+            @for (f of r.data; track f.producto_id; let i = $index) {
+            <tr>
+              <td>{{ i + 1 }}</td><td><strong>{{ f.nombre }}</strong><small>{{ f.codigo }}</small></td>
+              <td>{{ f.categoria }}</td><td class="numero-celda">{{ f.unidades_vendidas }}</td>
+              <td class="numero-celda">{{ f.cantidad_ventas }}</td><td class="numero-celda">{{ f.ingresos | moneda }}</td>
+            </tr>
+            } @empty {
+            <tr><td colspan="6" class="vacio">Sin ventas en el período.</td></tr>
+            }
+          </tbody>
+        </table>
+        }
+
+        @if (categorias(); as r) {
+        <table>
+          <caption>Ventas por categoría</caption>
+          <thead><tr>
+            <th scope="col">Categoría</th><th scope="col" class="numero-celda">Unidades</th>
+            <th scope="col" class="numero-celda">Ingresos</th><th scope="col" class="numero-celda">Participación</th>
+          </tr></thead>
+          <tbody>
+            @for (f of r.data; track f.categoria_id) {
+            <tr>
+              <td><strong>{{ f.categoria }}</strong></td><td class="numero-celda">{{ f.unidades_vendidas }}</td>
+              <td class="numero-celda">{{ f.ingresos | moneda }}</td><td class="numero-celda">{{ f.porcentaje }} %</td>
+            </tr>
+            } @empty {
+            <tr><td colspan="4" class="vacio">Sin ventas en el período.</td></tr>
+            }
+          </tbody>
+        </table>
+        }
+
+        @if (vendedores(); as r) {
+        <table>
+          <caption>Desempeño por vendedor</caption>
+          <thead><tr>
+            <th scope="col">Vendedor</th><th scope="col" class="numero-celda">Ventas</th>
+            <th scope="col" class="numero-celda">Total</th><th scope="col" class="numero-celda">Ticket promedio</th>
+          </tr></thead>
+          <tbody>
+            @for (f of r.data; track f.usuario_id) {
+            <tr>
+              <td><strong>{{ f.nombre_completo }}</strong><small>{{ f.username }}</small></td>
+              <td class="numero-celda">{{ f.cantidad_ventas }}</td><td class="numero-celda">{{ f.total | moneda }}</td>
+              <td class="numero-celda">{{ f.ticket_promedio | moneda }}</td>
+            </tr>
+            } @empty {
+            <tr><td colspan="4" class="vacio">Sin ventas en el período.</td></tr>
+            }
+          </tbody>
+        </table>
+        }
+
+        @if (metodos(); as r) {
+        <table>
+          <caption>Ventas por método de pago</caption>
+          <thead><tr>
+            <th scope="col">Método</th><th scope="col" class="numero-celda">Ventas</th><th scope="col" class="numero-celda">Total</th>
+          </tr></thead>
+          <tbody>
+            @for (f of r.data; track f.metodo_pago) {
+            <tr>
+              <td><strong>{{ f.metodo_pago }}</strong></td><td class="numero-celda">{{ f.cantidad_ventas }}</td>
+              <td class="numero-celda">{{ f.total | moneda }}</td>
+            </tr>
+            } @empty {
+            <tr><td colspan="3" class="vacio">Sin ventas en el período.</td></tr>
+            }
+          </tbody>
+        </table>
+        }
+
+        @if (inventario(); as r) {
+        <table>
+          <caption>Productos con stock bajo (se exportan en el CSV)</caption>
+          <thead><tr>
+            <th scope="col">Producto</th><th scope="col">Categoría</th><th scope="col">Proveedor</th>
+            <th scope="col" class="numero-celda">Stock</th><th scope="col" class="numero-celda">Mínimo</th>
+            <th scope="col" class="numero-celda">Sugerido reabastecer</th>
+          </tr></thead>
+          <tbody>
+            @for (f of r.stock_bajo; track f.producto_id) {
+            <tr>
+              <td><strong>{{ f.nombre }}</strong><small>{{ f.codigo }}</small></td><td>{{ f.categoria }}</td>
+              <td>{{ f.proveedor || '—' }}</td><td class="numero-celda">{{ f.stock }}</td>
+              <td class="numero-celda">{{ f.stock_minimo }}</td><td class="numero-celda"><strong>{{ f.sugerido_reabastecer }}</strong></td>
+            </tr>
+            } @empty {
+            <tr><td colspan="6" class="vacio">Ningún producto está por debajo del mínimo.</td></tr>
+            }
+          </tbody>
+        </table>
+
+        <table class="tabla-separada">
+          <caption>Valorización por categoría</caption>
+          <thead><tr>
+            <th scope="col">Categoría</th><th scope="col" class="numero-celda">Productos</th>
+            <th scope="col" class="numero-celda">Unidades</th><th scope="col" class="numero-celda">Valor costo</th>
+            <th scope="col" class="numero-celda">Valor venta</th><th scope="col" class="numero-celda">Ganancia potencial</th>
+          </tr></thead>
+          <tbody>
+            @for (f of r.valorizacion; track f.categoria_id) {
+            <tr>
+              <td><strong>{{ f.categoria }}</strong></td><td class="numero-celda">{{ f.productos }}</td>
+              <td class="numero-celda">{{ f.unidades }}</td><td class="numero-celda">{{ f.valor_costo | moneda }}</td>
+              <td class="numero-celda">{{ f.valor_venta | moneda }}</td><td class="numero-celda">{{ f.ganancia_potencial | moneda }}</td>
+            </tr>
+            }
+          </tbody>
+        </table>
+        }
+      </div>
+    </div>
+    }
+  </section>
+</main>

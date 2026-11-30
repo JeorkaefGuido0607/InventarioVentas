@@ -48,6 +48,17 @@ export interface Cotizacion {
   total: number;
 }
 
+export interface Cliente {
+  id: number;
+  cedula: string;
+  nombre_completo: string;
+  telefono: string | null;
+  correo: string | null;
+  direccion: string | null;
+  latitud: number | null;
+  longitud: number | null;
+}
+
 export interface VentaCreada {
   id: number;
   total: number;

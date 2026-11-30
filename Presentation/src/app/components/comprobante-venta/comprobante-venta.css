@@ -1,0 +1,156 @@
+:host {
+  display: block;
+  color: #29243a;
+}
+
+.encabezado {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+h2 {
+  color: #30205d;
+  font-size: 21px;
+  margin: 0 0 4px;
+}
+
+.encabezado p {
+  margin: 0;
+  color: #5f5a6b;
+  font-size: 13px;
+}
+
+.estado {
+  padding: 5px 11px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: bold;
+  background: #e4f5e9;
+  color: #1b6e2f;
+}
+
+.estado.anulada {
+  background: #fde8e8;
+  color: #a31f1f;
+}
+
+.datos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 12px;
+  margin: 0 0 18px;
+  padding: 14px;
+  background: #f7f5fb;
+  border-radius: 10px;
+}
+
+dt {
+  color: #5f5a6b;
+  font-size: 12px;
+}
+
+dd {
+  margin: 3px 0 0;
+  color: #30205d;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.tabla-contenedor {
+  position: relative;
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th {
+  background: #f3effa;
+  color: #30205d;
+  font-size: 13px;
+  padding: 10px 12px;
+  text-align: left;
+}
+
+td {
+  padding: 10px 12px;
+  border-bottom: 1px solid #eee;
+  font-size: 14px;
+  color: #444;
+}
+
+td small {
+  display: block;
+  color: #5f5a6b;
+  font-size: 12px;
+}
+
+.num {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.totales {
+  margin: 16px 0 0 auto;
+  max-width: 300px;
+}
+
+.totales div {
+  display: flex;
+  justify-content: space-between;
+  padding: 5px 0;
+}
+
+.totales dd {
+  margin: 0;
+  font-weight: normal;
+}
+
+.totales .total {
+  border-top: 2px solid #30205d;
+  margin-top: 6px;
+  padding-top: 9px;
+}
+
+.totales .total dt,
+.totales .total dd {
+  color: #30205d;
+  font-size: 17px;
+  font-weight: bold;
+}
+
+.imprimir {
+  margin-top: 16px;
+  border: 1px solid #d8c9f2;
+  background: #eee8fa;
+  color: #49317e;
+  padding: 9px 14px;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.imprimir:focus-visible {
+  outline: 3px solid #8b68dc;
+  outline-offset: 2px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+@media print {
+  .imprimir {
+    display: none;
+  }
+}

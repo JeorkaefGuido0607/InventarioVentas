@@ -1,0 +1,126 @@
+<main class="modulo">
+  <a class="volver" routerLink="/home">← Volver al inicio</a>
+
+  <header class="modulo-header">
+    <div>
+      <h1>Inventario</h1>
+      <p>Kardex de movimientos. El stock solo cambia por entradas, salidas, ajustes, ventas y anulaciones.</p>
+    </div>
+    <button type="button" class="btn-primary" (click)="registrar()" [disabled]="productos().length === 0">
+      + Registrar movimiento
+    </button>
+  </header>
+
+  @if (error()) {
+  <div class="mensaje-error" role="alert">
+    <span>{{ error() }}</span>
+    <button type="button" class="cerrar-mensaje" aria-label="Cerrar mensaje" (click)="error.set('')">×</button>
+  </div>
+  }
+  @if (exito()) {
+  <p class="mensaje-exito" role="status">{{ exito() }}</p>
+  }
+
+  @if (stockBajo().length > 0) {
+  <section class="tarjeta alerta-stock" aria-labelledby="titulo-stock-bajo">
+    <h2 id="titulo-stock-bajo"><span aria-hidden="true">⚠️</span> {{ stockBajo().length }} productos con stock bajo</h2>
+    <ul>
+      @for (p of stockBajo(); track p.id) {
+      <li><strong>{{ p.nombre }}</strong>: {{ p.stock }} unidades (mínimo {{ p.stock_minimo }})</li>
+      }
+    </ul>
+  </section>
+  }
+
+  <section class="tarjeta" aria-label="Filtros de movimientos">
+    <form class="filtros" (submit)="$event.preventDefault(); buscar()">
+      <div class="campo-filtro">
+        <label for="producto">Producto</label>
+        <select id="producto" [(ngModel)]="filtros.producto_id" name="producto">
+          <option value="">Todos</option>
+          @for (p of productos(); track p.id) {
+          <option [value]="p.id">{{ p.nombre }}</option>
+          }
+        </select>
+      </div>
+      <div class="campo-filtro">
+        <label for="tipo">Tipo</label>
+        <select id="tipo" [(ngModel)]="filtros.tipo" name="tipo">
+          <option value="">Todos</option>
+          @for (tipo of tipos; track tipo) {
+          <option [value]="tipo">{{ tipo }}</option>
+          }
+        </select>
+      </div>
+      <div class="campo-filtro">
+        <label for="desde">Desde</label>
+        <input id="desde" type="date" [(ngModel)]="filtros.desde" name="desde">
+      </div>
+      <div class="campo-filtro">
+        <label for="hasta">Hasta</label>
+        <input id="hasta" type="date" [(ngModel)]="filtros.hasta" name="hasta">
+      </div>
+      <button type="submit" class="btn-primary">Buscar</button>
+      <button type="button" class="btn-secundario" (click)="limpiar()">Limpiar</button>
+    </form>
+  </section>
+
+  <section class="tarjeta">
+    @if (cargando()) {
+    <p class="mensaje" role="status">Cargando movimientos...</p>
+    } @else {
+    <div class="tabla-contenedor">
+      <table>
+        <caption>{{ total() }} movimientos</caption>
+        <thead>
+          <tr>
+            <th scope="col">Fecha</th>
+            <th scope="col">Producto</th>
+            <th scope="col">Tipo</th>
+            <th scope="col" class="numero-celda">Cantidad</th>
+            <th scope="col" class="numero-celda">Stock anterior</th>
+            <th scope="col" class="numero-celda">Stock nuevo</th>
+            <th scope="col">Motivo</th>
+            <th scope="col">Usuario</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (m of movimientos(); track m.id) {
+          <tr>
+            <td>{{ m.fecha | date: 'dd/MM/yyyy HH:mm' }}</td>
+            <td>
+              <strong>{{ m.producto_nombre }}</strong>
+              <small>{{ m.producto_codigo }}</small>
+            </td>
+            <td>
+              <span class="estado" [class.ok]="diferencia(m) > 0" [class.mal]="diferencia(m) < 0"
+                [class.neutro]="diferencia(m) === 0">{{ m.tipo }}</span>
+            </td>
+            <td class="numero-celda">
+              {{ diferencia(m) > 0 ? '+' : '' }}{{ diferencia(m) }}
+            </td>
+            <td class="numero-celda">{{ m.stock_anterior }}</td>
+            <td class="numero-celda"><strong>{{ m.stock_nuevo }}</strong></td>
+            <td>{{ m.motivo }}</td>
+            <td>{{ m.usuario_nombre || '—' }}</td>
+          </tr>
+          } @empty {
+          <tr>
+            <td colspan="8" class="vacio">No hay movimientos con esos filtros.</td>
+          </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+
+    <nav class="paginacion" aria-label="Paginación de movimientos">
+      <span class="paginacion-info">Página {{ pagina() }} de {{ totalPaginas() }}</span>
+      <div class="paginacion-botones">
+        <button type="button" class="btn-secundario" [disabled]="pagina() === 1" (click)="cambiarPagina(-1)">← Anterior</button>
+        <span class="pagina-actual" aria-current="page">{{ pagina() }}</span>
+        <button type="button" class="btn-secundario" [disabled]="pagina() >= totalPaginas()" (click)="cambiarPagina(1)">Siguiente →</button>
+      </div>
+    </nav>
+    }
+  </section>
+</main>

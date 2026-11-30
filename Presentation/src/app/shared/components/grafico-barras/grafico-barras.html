@@ -1,0 +1,79 @@
+@if (datos().length === 0) {
+<p class="sin-datos">No hay datos para el período seleccionado.</p>
+} @else if (orientacion() === 'vertical') {
+<figure class="grafico vertical" [attr.aria-label]="resumen()">
+  <div class="area">
+    <div class="eje-y" aria-hidden="true">
+      @for (guia of guias(); track $index) {
+      <span>{{ textoEje(guia) }}</span>
+      }
+    </div>
+
+    <div class="plano">
+      <div class="guias" aria-hidden="true">
+        @for (guia of guias(); track $index) {
+        <span></span>
+        }
+      </div>
+
+      <ul class="barras">
+        @for (dato of datos(); track dato.etiqueta; let i = $index) {
+        <li class="columna" tabindex="0"
+          [attr.aria-label]="dato.etiqueta + ': ' + texto(dato.valor) + (dato.detalle ? ', ' + dato.detalle : '')"
+          (mouseenter)="activa.set(i)" (mouseleave)="activa.set(null)"
+          (focus)="activa.set(i)" (blur)="activa.set(null)">
+          <span class="barra" [style.height.%]="porcentaje(dato.valor, escala())"
+            [class.atenuada]="activa() !== null && activa() !== i">
+            @if (activa() === i) {
+            <span class="tooltip" role="tooltip">
+              <strong>{{ dato.etiqueta }}</strong>
+              {{ texto(dato.valor) }}
+              @if (dato.detalle) {
+              <small>{{ dato.detalle }}</small>
+              }
+            </span>
+            }
+          </span>
+        </li>
+        }
+      </ul>
+    </div>
+  </div>
+
+  <div class="eje-x" aria-hidden="true">
+    @for (dato of datos(); track dato.etiqueta; let i = $index) {
+    <span>{{ i % cadaCuanto() === 0 ? dato.etiqueta : '' }}</span>
+    }
+  </div>
+  <figcaption class="sr-only">{{ titulo() }}</figcaption>
+</figure>
+} @else {
+<figure class="grafico horizontal" [attr.aria-label]="resumen()">
+  <ul class="filas">
+    @for (dato of datos(); track dato.etiqueta; let i = $index) {
+    <li class="fila" tabindex="0"
+      [attr.aria-label]="dato.etiqueta + ': ' + texto(dato.valor) + (dato.detalle ? ', ' + dato.detalle : '')"
+      (mouseenter)="activa.set(i)" (mouseleave)="activa.set(null)"
+      (focus)="activa.set(i)" (blur)="activa.set(null)">
+      <span class="nombre" [title]="dato.etiqueta">{{ dato.etiqueta }}</span>
+      <span class="pista">
+        <span class="barra" [style.width.%]="porcentaje(dato.valor, maximo())"
+          [class.atenuada]="activa() !== null && activa() !== i"></span>
+      </span>
+      <span class="valor">{{ texto(dato.valor) }}</span>
+
+      @if (activa() === i) {
+      <span class="tooltip" role="tooltip">
+        <strong>{{ dato.etiqueta }}</strong>
+        {{ texto(dato.valor) }}
+        @if (dato.detalle) {
+        <small>{{ dato.detalle }}</small>
+        }
+      </span>
+      }
+    </li>
+    }
+  </ul>
+  <figcaption class="sr-only">{{ titulo() }}</figcaption>
+</figure>
+}

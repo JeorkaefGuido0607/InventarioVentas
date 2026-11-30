@@ -1,11 +1,12 @@
-import { Component, inject, signal } from '@angular/core';
+import { Component, OnInit, inject, signal } from '@angular/core';
 import { CurrencyPipe } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { HttpErrorResponse } from '@angular/common/http';
-import { Cotizacion, ItemCarrito, MetodoPago, Producto } from '../../core/modelos';
+import { Cliente, Cotizacion, ItemCarrito, MetodoPago, Producto } from '../../core/modelos';
 import { ProductosService } from '../../core/productos.service';
 import { VentasService } from '../../core/ventas.service';
 import { EscanerService } from '../../core/escaner.service';
+import { ClientesService } from '../../core/clientes.service';
 
 @Component({
     selector: 'app-ventas',
@@ -13,10 +14,29 @@ import { EscanerService } from '../../core/escaner.service';
     templateUrl: './ventas.html',
     styleUrl: './ventas.css',
 })
-export class Ventas {
+export class Ventas implements OnInit {
     private productosApi = inject(ProductosService);
     private ventasApi = inject(VentasService);
+    private clientesApi = inject(ClientesService);
     escaner = inject(EscanerService);
+
+    // Clientes para el selector; null = cliente de contado
+    clientes = signal<Cliente[]>([]);
+    clienteId = signal<number | null>(null);
+
+    async ngOnInit() {
+        try {
+            const r = await this.clientesApi.listar(0, 100);
+            this.clientes.set(r.data);
+        } catch {
+            // Si no se pueden cargar, la venta sigue funcionando como cliente de contado
+            this.clientes.set([]);
+        }
+    }
+
+    cambiarCliente(valor: string) {
+        this.clienteId.set(valor ? Number(valor) : null);
+    }
 
     readonly metodos: MetodoPago[] = ['Efectivo', 'Tarjeta', 'SINPE Móvil', 'Transferencia'];
 
@@ -155,11 +175,14 @@ export class Ventas {
         this.exito.set('');
 
         try {
-            const venta = await this.ventasApi.registrar(this.carrito(), this.metodo(), this.observaciones());
-            this.exito.set(`Venta #${venta.id} registrada correctamente.`);
+            const venta = await this.ventasApi.registrar(
+                this.carrito(), this.metodo(), this.observaciones(), this.clienteId());
+            const cliente = this.clientes().find((c) => c.id === this.clienteId());
+            this.exito.set(`Venta #${venta.id} registrada correctamente${cliente ? ' a ' + cliente.nombre_completo : ''}.`);
             this.carrito.set([]);
             this.cotizacion.set(null);
             this.observaciones.set('');
+            this.clienteId.set(null);
         } catch (e) {
             this.mensaje.set(this.textoError(e));
         } finally {

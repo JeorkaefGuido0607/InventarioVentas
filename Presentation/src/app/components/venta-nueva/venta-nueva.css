@@ -1,0 +1,158 @@
+.venta-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  gap: 22px;
+  align-items: start;
+}
+
+.columna-resumen {
+  position: sticky;
+  top: 20px;
+}
+
+.tarjeta h2 {
+  margin-bottom: 14px;
+}
+
+.aviso {
+  min-height: 18px;
+  margin: 12px 0 0;
+  color: #49317e;
+  font-size: 13px;
+}
+
+.resultados {
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 0;
+  border: 1px solid #eee8f5;
+  border-radius: 10px;
+}
+
+.resultados li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  border-bottom: 1px solid #eee8f5;
+}
+
+.resultados li:last-child {
+  border-bottom: none;
+}
+
+.resultados strong {
+  color: #30205d;
+  font-size: 14px;
+}
+
+.resultados small {
+  display: block;
+  color: #5f5a6b;
+  font-size: 12px;
+  margin-top: 3px;
+}
+
+.cantidad {
+  width: 80px;
+  height: 36px;
+  padding: 0 8px;
+  border: 1px solid #cfc8dc;
+  border-radius: 7px;
+  font-size: 14px;
+}
+
+.form-venta {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.campo label {
+  color: #30205d;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.campo input,
+.campo select,
+.campo textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #cfc8dc;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 14px;
+  color: #333;
+  background: #fff;
+}
+
+.campo [aria-invalid="true"] {
+  border-color: #b3261e;
+}
+
+.ayuda {
+  color: #5f5a6b;
+  font-size: 12px;
+}
+
+.totales {
+  margin: 6px 0 0;
+  padding: 14px;
+  background: #f7f5fb;
+  border-radius: 10px;
+}
+
+.totales div {
+  display: flex;
+  justify-content: space-between;
+  padding: 4px 0;
+  font-size: 14px;
+}
+
+.totales dt {
+  color: #5f5a6b;
+}
+
+.totales dd {
+  margin: 0;
+  color: #30205d;
+}
+
+.totales .total {
+  border-top: 2px solid #30205d;
+  margin-top: 6px;
+  padding-top: 10px;
+}
+
+.totales .total dt,
+.totales .total dd {
+  color: #30205d;
+  font-size: 18px;
+  font-weight: bold;
+}
+
+.btn-bloque {
+  width: 100%;
+}
+
+.columna-productos {
+  min-width: 0;
+}
+
+@media (max-width: 980px) {
+  .venta-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .columna-resumen {
+    position: static;
+  }
+}
