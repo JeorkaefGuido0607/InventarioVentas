@@ -1,0 +1,28 @@
+.inventario { padding: 16px; background: #f5f0ff; min-height: 100vh; }
+header { display: flex; justify-content: space-between; align-items: center; }
+h1 { margin: 0; color: #6535a5; font-size: 26px; }
+a { color: #7542b8; font-weight: 600; }
+
+button { padding: 10px 14px; font-size: 16px; border: 0; border-radius: 10px; background: #7542b8; color: #fff; }
+button:disabled { opacity: 0.6; }
+
+.buscador { display: flex; gap: 8px; margin: 16px 0; }
+input, select { padding: 12px; font-size: 16px; border: 1px solid #b9a5d6; border-radius: 10px; background: #fff; }
+.buscador input { flex: 1; }
+select, #cantidad, #motivo { width: 100%; box-sizing: border-box; margin-top: 4px; }
+label { display: block; margin-top: 16px; font-weight: 600; }
+
+ul { list-style: none; padding: 0; margin: 0 0 16px; display: flex; flex-direction: column; gap: 10px; }
+li { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px; background: #fff; border-radius: 14px; box-shadow: 0 2px 8px rgba(91, 45, 145, 0.12); }
+.linea { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.detalle { color: #6b6280; font-size: 13px; margin: 0; }
+
+.producto { padding: 14px; margin-top: 8px; background: #fff; border-radius: 14px; box-shadow: 0 2px 8px rgba(91, 45, 145, 0.12); }
+.producto.bajo { border-left: 5px solid #c62828; }
+.producto h2 { margin: 0 0 4px; font-size: 18px; }
+.producto p { margin: 4px 0; }
+
+.ayuda { margin: 6px 0 0; color: #6b6280; font-size: 13px; }
+.registrar { width: 100%; margin-top: 20px; padding: 14px; font-weight: 600; }
+.mensaje { color: #c62828; }
+.exito { color: #2e7d32; font-weight: 600; }
