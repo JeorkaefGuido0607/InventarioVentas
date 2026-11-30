@@ -20,8 +20,19 @@ export class Login {
   error = signal('');
 
   async entrar() {
-    if (!this.username().trim() || !this.password()) {
-      this.error.set('Escribe tu usuario y contraseña.');
+    const sinUsuario = !this.username().trim();
+    const sinClave = !this.password();
+
+    if (sinUsuario && sinClave) {
+      this.error.set('El usuario y la contraseña no pueden estar vacíos.');
+      return;
+    }
+    if (sinUsuario) {
+      this.error.set('El usuario no puede estar vacío.');
+      return;
+    }
+    if (sinClave) {
+      this.error.set('La contraseña no puede estar vacía.');
       return;
     }
 

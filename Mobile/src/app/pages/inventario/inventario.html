@@ -1,86 +1,70 @@
 <main class="inventario">
   <header>
     <h1>Inventario</h1>
-    <a routerLink="/inicio">Inicio</a>
+    <a class="boton-inicio" routerLink="/inicio">
+      <span class="material-symbols-rounded">home</span>Inicio
+    </a>
   </header>
 
   <form class="buscador" (submit)="enviar($event)">
-    <input
-      name="q"
-      type="search"
-      placeholder="Nombre o código del producto"
-      autocomplete="off"
-      [value]="busqueda()"
-      (input)="busqueda.set($any($event.target).value)"
-    />
+    <input name="q" type="search" placeholder="Nombre o código del producto" autocomplete="off" [value]="busqueda()"
+      (input)="busqueda.set($any($event.target).value)" />
     <button type="submit">Buscar</button>
   </form>
 
   @if (resultados().length) {
-    <ul class="resultados">
-      @for (p of resultados(); track p.id) {
-        <li>
-          <div class="linea">
-            <strong>{{ p.nombre }}</strong>
-            <span class="detalle">{{ p.codigo }} · Stock: {{ p.stock }}</span>
-          </div>
-          <button type="button" (click)="seleccionar(p)">Elegir</button>
-        </li>
-      }
-    </ul>
+  <ul class="resultados">
+    @for (p of resultados(); track p.id) {
+    <li>
+      <div class="linea">
+        <strong>{{ p.nombre }}</strong>
+        <span class="detalle">{{ p.codigo }} · Stock: {{ p.stock }}</span>
+      </div>
+      <button type="button" (click)="seleccionar(p)">Elegir</button>
+    </li>
+    }
+  </ul>
   }
 
   @if (producto(); as p) {
-    <section class="producto" [class.bajo]="p.stock_bajo">
-      <h2>{{ p.nombre }}</h2>
-      <p class="detalle">{{ p.codigo }} · {{ p.categoria_nombre }}</p>
-      <p>Stock actual: <strong>{{ p.stock }}</strong> (mínimo {{ p.stock_minimo }})</p>
-    </section>
+  <section class="producto" [class.bajo]="p.stock_bajo">
+    <h2>{{ p.nombre }}</h2>
+    <p class="detalle">{{ p.codigo }} · {{ p.categoria_nombre }}</p>
+    <p>Stock actual: <strong>{{ p.stock }}</strong> (mínimo {{ p.stock_minimo }})</p>
+  </section>
 
-    <label for="tipo">Tipo de movimiento</label>
-    <select id="tipo" (change)="cambiarTipo($any($event.target).value)">
-      @for (t of tipos; track t) {
-        <option [value]="t" [selected]="t === tipo()">{{ t }}</option>
-      }
-    </select>
+  <label for="tipo">Tipo de movimiento</label>
+  <select id="tipo" (change)="cambiarTipo($any($event.target).value)">
+    @for (t of tipos; track t) {
+    <option [value]="t" [selected]="t === tipo()">{{ t }}</option>
+    }
+  </select>
 
-    <p class="ayuda">
-      @switch (tipo()) {
-        @case ('Entrada') { Suma unidades al stock (por ejemplo, una compra al proveedor). }
-        @case ('Salida') { Resta unidades del stock (por ejemplo, producto dañado). }
-        @default { Fija el stock al número que indiques (conteo físico). }
-      }
-    </p>
+  <p class="ayuda">
+    @switch (tipo()) {
+    @case ('Entrada') { Suma unidades al stock (por ejemplo, una compra al proveedor). }
+    @case ('Salida') { Resta unidades del stock (por ejemplo, producto dañado). }
+    @default { Fija el stock al número que indiques (conteo físico). }
+    }
+  </p>
 
-    <label for="cantidad">Cantidad</label>
-    <input
-      id="cantidad"
-      type="number"
-      inputmode="numeric"
-      min="0"
-      [value]="cantidad()"
-      (input)="cantidad.set($any($event.target).value)"
-    />
+  <label for="cantidad">Cantidad</label>
+  <input id="cantidad" type="number" inputmode="numeric" min="0" [value]="cantidad()"
+    (input)="cantidad.set($any($event.target).value)" />
 
-    <label for="motivo">Motivo</label>
-    <input
-      id="motivo"
-      type="text"
-      maxlength="255"
-      placeholder="Ej.: Compra a proveedor"
-      [value]="motivo()"
-      (input)="motivo.set($any($event.target).value)"
-    />
+  <label for="motivo">Motivo</label>
+  <input id="motivo" type="text" maxlength="255" placeholder="Ej.: Compra a proveedor" [value]="motivo()"
+    (input)="motivo.set($any($event.target).value)" />
 
-    <button type="button" class="registrar" (click)="registrar()" [disabled]="cargando()">
-      {{ cargando() ? 'Guardando...' : 'Registrar movimiento' }}
-    </button>
+  <button type="button" class="registrar" (click)="registrar()" [disabled]="cargando()">
+    {{ cargando() ? 'Guardando...' : 'Registrar movimiento' }}
+  </button>
   }
 
   @if (mensaje()) {
-    <p class="mensaje" role="alert">{{ mensaje() }}</p>
+  <p class="mensaje" role="alert">{{ mensaje() }}</p>
   }
   @if (exito()) {
-    <p class="exito" role="status">{{ exito() }}</p>
+  <p class="exito" role="status">{{ exito() }}</p>
   }
 </main>
