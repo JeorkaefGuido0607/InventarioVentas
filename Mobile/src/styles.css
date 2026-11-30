@@ -12,3 +12,18 @@
   -webkit-font-feature-settings: 'liga';
   -webkit-font-smoothing: antialiased;
 }
+a.boton-inicio {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 8px 14px;
+  background: #7542b8;
+  color: #fff !important;
+  border-radius: 999px;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 14px;
+}
+a.boton-inicio .material-symbols-rounded {
+  font-size: 20px;
+}
