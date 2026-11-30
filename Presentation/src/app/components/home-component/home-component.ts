@@ -31,15 +31,27 @@ export class HomeComponent implements OnInit {
 
   public usuarioActual = this.srvTokens.decodeToken() ?? {};
 
+  // El Vendedor solo consulta categorías, productos y proveedores; los demás roles los gestionan
+  private readonly esVendedor = this.usuarioActual.rol === 'Vendedor';
+
   private readonly opciones: OpcionMenu[] = [
-    { ruta: '/admin', icono: '👥', titulo: 'Usuarios', descripcion: 'Gestiona y supervisa los usuarios del sistema.', roles: ['Admin'] },
+    { ruta: '/usuarios', icono: '👥', titulo: 'Usuarios', descripcion: 'Gestiona y supervisa los usuarios del sistema.', roles: ['Admin'] },
     { ruta: '/ventas', icono: '🛒', titulo: 'Ventas', descripcion: 'Registra ventas, consulta el historial y emite comprobantes.', roles: ['Admin', 'Vendedor'] },
     { ruta: '/clientes', icono: '🧑‍🤝‍🧑', titulo: 'Clientes', descripcion: 'Administra la cartera de clientes.', roles: ['Admin', 'Vendedor'] },
     { ruta: '/inventario', icono: '📦', titulo: 'Inventario', descripcion: 'Registra entradas, salidas y ajustes y consulta el kardex.', roles: ['Admin', 'Bodeguero'] },
     { ruta: '/reportes', icono: '📊', titulo: 'Reportes', descripcion: 'Métricas de ventas e inventario con gráficos y exportación CSV.', roles: ['Admin', 'Bodeguero'] },
-    { ruta: '/categorias', icono: '🏷️', titulo: 'Categorías', descripcion: 'Consulta las categorías de productos registradas.', roles: ['Admin', 'Vendedor', 'Bodeguero'] },
-    { ruta: '/productos', icono: '🛍️', titulo: 'Productos', descripcion: 'Consulta y administra los productos del inventario.', roles: ['Admin', 'Vendedor', 'Bodeguero'] },
-    { ruta: '/proveedores', icono: '🏢', titulo: 'Proveedores', descripcion: 'Consulta y administra la información de los proveedores.', roles: ['Admin', 'Vendedor', 'Bodeguero'] },
+    {
+      ruta: '/categorias', icono: '🏷️', titulo: 'Categorías', roles: ['Admin', 'Vendedor', 'Bodeguero'],
+      descripcion: this.esVendedor ? 'Consulta las categorías de productos registradas.' : 'Gestiona las categorías de productos del sistema.'
+    },
+    {
+      ruta: '/productos', icono: '🛍️', titulo: 'Productos', roles: ['Admin', 'Vendedor', 'Bodeguero'],
+      descripcion: this.esVendedor ? 'Consulta los productos disponibles en el inventario.' : 'Gestiona los productos registrados en el inventario.'
+    },
+    {
+      ruta: '/proveedores', icono: '🏢', titulo: 'Proveedores', roles: ['Admin', 'Vendedor', 'Bodeguero'],
+      descripcion: this.esVendedor ? 'Consulta la información de los proveedores registrados.' : 'Gestiona la información de los proveedores.'
+    },
   ];
 
   public readonly menu = this.opciones.filter(o => o.roles.includes(this.usuarioActual.rol));

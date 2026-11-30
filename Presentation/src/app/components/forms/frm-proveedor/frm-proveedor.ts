@@ -1,6 +1,6 @@
 import { Component, inject, signal } from '@angular/core';
 import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
-import { FormField, FormRoot, email, form, maxLength, minLength, required } from '@angular/forms/signals';
+import { FormField, FormRoot, email, form, maxLength, minLength, pattern, required } from '@angular/forms/signals';
 import { Proveedor } from '../../../shared/services/proveedor';
 import { ErroresCampo } from '../../../shared/components/errores-campo/errores-campo';
 
@@ -39,12 +39,11 @@ export class FrmProveedor {
 
   public readonly formulario = form(this.modelo, (p) => {
     required(p.cedula_juridica, { message: 'La cédula jurídica es obligatoria.' });
-    minLength(p.cedula_juridica, 5, { message: 'Debe tener al menos 5 caracteres.' });
-    maxLength(p.cedula_juridica, 20, { message: 'Máximo 20 caracteres.' });
+    pattern(p.cedula_juridica, /^3\d{9}$/, { message: 'La cédula debe tener 10 dígitos y comenzar con 3, sin guiones.' });
     required(p.nombre, { message: 'El nombre es obligatorio.' });
     minLength(p.nombre, 3, { message: 'El nombre debe tener entre 3 y 150 caracteres.' });
     maxLength(p.nombre, 150, { message: 'El nombre debe tener entre 3 y 150 caracteres.' });
-    maxLength(p.telefono, 20, { message: 'Máximo 20 caracteres.' });
+    pattern(p.telefono, /^\d{4}-\d{4}$/, { message: 'El teléfono debe tener el formato 0000-0000.' });
     email(p.correo, { message: 'Ingrese un correo electrónico válido.' });
     maxLength(p.correo, 150, { message: 'Máximo 150 caracteres.' });
     maxLength(p.direccion, 255, { message: 'Máximo 255 caracteres.' });

@@ -5,7 +5,7 @@
 
         <div class="campo">
             <label for="cedula_juridica">Cédula jurídica *</label>
-            <input id="cedula_juridica" type="text" [formField]="formulario.cedula_juridica" placeholder="Ej. 3-101-123456"
+            <input id="cedula_juridica" type="text" [formField]="formulario.cedula_juridica" placeholder="Ej. 3101123456"
                 aria-describedby="err-cedula"
                 [attr.aria-invalid]="formulario.cedula_juridica().touched() && formulario.cedula_juridica().invalid()">
             <app-errores-campo [campo]="formulario.cedula_juridica()" idError="err-cedula" />
@@ -21,8 +21,9 @@
 
         <div class="campo">
             <label for="telefono">Teléfono</label>
-            <input id="telefono" type="tel" [formField]="formulario.telefono" placeholder="Número de teléfono"
-                aria-describedby="err-telefono">
+            <input id="telefono" type="tel" [formField]="formulario.telefono" placeholder="Ej. 8888-8888"
+                aria-describedby="err-telefono"
+                [attr.aria-invalid]="formulario.telefono().touched() && formulario.telefono().invalid()">
             <app-errores-campo [campo]="formulario.telefono()" idError="err-telefono" />
         </div>
 

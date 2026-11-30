@@ -17,69 +17,69 @@ export class AdminComponent implements OnInit {
   public usuarioAEliminar: Usuario | null = null;
 
   public usuarios: Usuario[] = [];
-public totalUsuarios = 0;
-public cargando = false;
-public mensajeError = '';
+  public totalUsuarios = 0;
+  public cargando = false;
+  public mensajeError = '';
 
-public paginaActual = 1;
-public registrosPorPagina = 10;
+  public paginaActual = 1;
+  public registrosPorPagina = 10;
 
-public filtrosActuales: {
-  nombre?: string;
-  username?: string;
-} = {};
+  public filtrosActuales: {
+    nombre?: string;
+    username?: string;
+  } = {};
 
-public get totalPaginas(): number {
-  return Math.max(
-    1,
-    Math.ceil(this.totalUsuarios / this.registrosPorPagina)
-  );
-}
+  public get totalPaginas(): number {
+    return Math.max(
+      1,
+      Math.ceil(this.totalUsuarios / this.registrosPorPagina)
+    );
+  }
 
   ngOnInit(): void {
     this.listarUsuarios();
   }
 
-public listarUsuarios(): void {
-  this.cargando = true;
-  this.mensajeError = '';
+  public listarUsuarios(): void {
+    this.cargando = true;
+    this.mensajeError = '';
 
-  const offset = (this.paginaActual - 1) * this.registrosPorPagina;
+    const offset = (this.paginaActual - 1) * this.registrosPorPagina;
 
-  this.srvUsuario.listar(
-    offset,
-    this.registrosPorPagina,
-    this.filtrosActuales
-  ).subscribe({
-    next: (respuesta) => {
-      this.usuarios = respuesta.data;
-      this.totalUsuarios = respuesta.pagination.total;
-      this.cargando = false;
+    this.srvUsuario.listar(
+      offset,
+      this.registrosPorPagina,
+      this.filtrosActuales
+    ).subscribe({
+      next: (respuesta) => {
+        this.usuarios = respuesta.data;
+        this.totalUsuarios = respuesta.pagination.total;
+        this.cargando = false;
 
-      this.detector.markForCheck();
-    },
-    error: (error) => {
-      console.error('Error al consultar usuarios:', error);
-      this.mensajeError = 'No fue posible cargar los usuarios.';
-      this.cargando = false;
+        this.detector.markForCheck();
+      },
+      error: (error) => {
+        console.error('Error al consultar usuarios:', error);
+        this.mensajeError = 'No fue posible cargar los usuarios.';
+        this.cargando = false;
 
-      this.detector.markForCheck();
-    }
-  });
-}
+        this.detector.markForCheck();
+      }
+    });
+  }
 
   public buscarUsuarios(valor: string, tipo: string): void {
-  const termino = valor.trim();
+    const termino = valor.trim();
 
-  this.filtrosActuales = termino
-    ? tipo === 'nombre'
-      ? { nombre: termino }
-      : { username: termino }
-    : {};
+    this.filtrosActuales = termino
+      ? tipo === 'nombre'
+        ? { nombre: termino }
+        : { username: termino }
+      : {};
 
-  this.paginaActual = 1;
-  this.listarUsuarios();
-}
+    this.paginaActual = 1;
+    this.listarUsuarios();
+  }
 
   public editarUsuario(usuario: Usuario): void {
     const dialogRef = this.dialogo.open(FrmUsuario, {
