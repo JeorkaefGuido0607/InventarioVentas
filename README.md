@@ -3,10 +3,13 @@
 Proyecto final de **Desarrollo de Software IV**, basado en la arquitectura del proyecto de clase *CitasMedicas*.
 El sistema tiene una plataforma web administrativa (`Presentation/`, Angular), una app móvil (`Mobile/`, Angular + Capacitor), la API REST en dos capas (`Business/` y `Data/`) y la base de datos MySQL (`db_dump/`). Todo menos la app móvil corre con Docker.
 
-Documentación:
+Documentación (carpeta [`Docs/`](Docs/)):
 
-- [Documento técnico](docs/Documento-tecnico.md): arquitectura, diagrama de componentes, modelo E-R, diseño de la API e instalación con Docker.
-- [Manual de usuario](docs/Manual-de-usuario.md): uso de cada módulo por rol.
+- [Documento técnico](Docs/Documento_Tecnico_InventarioVentas.pdf): introducción, arquitectura, diagrama de componentes, modelo de datos, diseño de la API, seguridad, pruebas y despliegue.
+- [Manual de instalación y configuración Docker](Docs/Manual_Instalacion_Docker_InventarioVentas.pdf): instalación paso a paso, verificación y solución de problemas.
+- [Diagrama entidad-relación (Chen)](Docs/Diagrama_ER_Chen.pdf)
+- [Modelo relacional](Docs/Modelo_Relacional.pdf)
+- [Manual de usuario](Docs/Manual_Usuario.pdf): acceso, administración y uso de los módulos del sistema.
 
 ```
 ┌───────────────────────────┐   ┌───────────────────────────┐
@@ -229,7 +232,7 @@ Los reportes aceptan `desde` y `hasta` (`AAAA-MM-DD`; por defecto los últimos 3
 InventarioVentas
 ├── docker-compose.yml
 ├── db_password.txt
-├── docs/                          ← documento técnico y manual de usuario
+├── Docs/                          ← documentación en PDF (técnico, Docker, E-R, relacional, usuario)
 ├── Presentation/                  ← plataforma web (puerto 4200)
 │   ├── Dockerfile, nginx.conf, .dockerignore, angular.json, package.json
 │   └── src/
