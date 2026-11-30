@@ -24,25 +24,35 @@ export class FrmLogin {
   private readonly router = inject(Router);
 
   public mostrarError = signal(false);
+  public intentoEnviar = signal(false);
 
   objLogin = signal<LoginForm>({
     username: '',
     password: ''
   });
 
+  public validarCampos(): void {
+    this.intentoEnviar.set(true);
+    this.mostrarError.set(false);
+  }
+
   frmLogin = form(this.objLogin, (s) => {
     required(s.username, { message: 'Usuario es requerido' });
     required(s.password, { message: 'Contraseña es requerida' });
   },
-  {
-    submission: {
-      action: async () => {
-        this.loggin(this.objLogin());
+    {
+      submission: {
+        action: async () => {
+          this.intentoEnviar.set(true);
+          this.mostrarError.set(false);
+          this.loggin(this.objLogin());
+        }
       }
-    }
-  });
+    });
 
   loggin(datos: LoginForm) {
+    this.mostrarError.set(false);
+
     this.srvAuth.login(datos).subscribe({
       next: (respuesta) => {
         this.srvAuth.doLogin(respuesta);

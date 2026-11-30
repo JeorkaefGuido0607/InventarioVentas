@@ -15,13 +15,27 @@
         <input matInput type="password" [formField]="frmLogin.password">
       </mat-form-field>
 
+      @if (
+      intentoEnviar() &&
+      (
+      (frmLogin.username().value() !== '' && frmLogin.password().value() === '') ||
+      (frmLogin.username().value() === '' && frmLogin.password().value() !== '')
+      )
+      ) {
+      <p class="error">
+        Debe completar todos los campos.
+      </p>
+      }
+
       @if (mostrarError()) {
-        <p class="error">Usuario o contraseña incorrectos.</p>
+      <p class="error">
+        Usuario o contraseña incorrectos.
+      </p>
       }
     </mat-card-content>
 
     <mat-card-actions>
-      <button mat-raised-button type="submit">
+      <button mat-raised-button type="submit" (click)="validarCampos()">
         Iniciar sesión
       </button>
     </mat-card-actions>
