@@ -1,0 +1,66 @@
+<article class="comprobante">
+  <header class="encabezado">
+    <div>
+      <h2 id="titulo-comprobante">Venta #{{ venta().id }}</h2>
+      <p>{{ venta().fecha | date: 'dd/MM/yyyy HH:mm' }}</p>
+    </div>
+    <span class="estado" [class.anulada]="venta().estado === 'Anulada'">{{ venta().estado }}</span>
+  </header>
+
+  <dl class="datos">
+    <div>
+      <dt>Cliente</dt>
+      <dd>{{ venta().cliente_nombre || 'Cliente de contado' }}</dd>
+    </div>
+    <div>
+      <dt>Vendedor</dt>
+      <dd>{{ venta().vendedor_nombre }}</dd>
+    </div>
+    <div>
+      <dt>Método de pago</dt>
+      <dd>{{ venta().metodo_pago }}</dd>
+    </div>
+    @if (venta().observaciones) {
+    <div>
+      <dt>Observaciones</dt>
+      <dd>{{ venta().observaciones }}</dd>
+    </div>
+    }
+  </dl>
+
+  <div class="tabla-contenedor">
+    <table>
+      <caption class="sr-only">Productos de la venta {{ venta().id }}</caption>
+      <thead>
+        <tr>
+          <th scope="col">Producto</th>
+          <th scope="col" class="num">Cantidad</th>
+          <th scope="col" class="num">Precio</th>
+          <th scope="col" class="num">Subtotal</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (linea of venta().detalle ?? []; track linea.producto_id) {
+        <tr>
+          <td>
+            {{ linea.producto }}
+            <small>{{ linea.codigo }}</small>
+          </td>
+          <td class="num">{{ linea.cantidad }}</td>
+          <td class="num">{{ linea.precio_unitario | moneda }}</td>
+          <td class="num">{{ linea.subtotal | moneda }}</td>
+        </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+
+  <dl class="totales">
+    <div><dt>Subtotal</dt><dd>{{ venta().subtotal | moneda }}</dd></div>
+    <div><dt>Descuento</dt><dd>− {{ venta().descuento | moneda }}</dd></div>
+    <div><dt>IVA (13 %)</dt><dd>{{ venta().impuesto | moneda }}</dd></div>
+    <div class="total"><dt>Total</dt><dd>{{ venta().total | moneda }}</dd></div>
+  </dl>
+
+  <button type="button" class="imprimir" (click)="imprimir()">🖨️ Imprimir comprobante</button>
+</article>

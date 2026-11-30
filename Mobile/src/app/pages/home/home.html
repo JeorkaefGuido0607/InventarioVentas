@@ -32,6 +32,18 @@
       </a>
       }
 
+      <!-- Clientes (la API solo permite Admin y Vendedor) -->
+      @if (auth.usuario()?.rol !== 'Bodeguero') {
+      <a class="tarjeta" routerLink="/clientes">
+        <div class="icono-tarjeta">
+          <span class="material-symbols-rounded">group</span>
+        </div>
+        <h4>Clientes</h4>
+        <p>Registrar con ubicación GPS</p>
+        <span class="material-symbols-rounded flecha">arrow_forward</span>
+      </a>
+      }
+
       <a class="tarjeta" routerLink="/productos">
         <div class="icono-tarjeta">
           <span class="material-symbols-rounded">inventory_2</span>

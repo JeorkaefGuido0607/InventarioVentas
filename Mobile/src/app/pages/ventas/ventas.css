@@ -202,6 +202,12 @@ li {
     font-weight: 600;
 }
 
+.nuevo-cliente {
+    display: inline-block;
+    margin-top: 6px;
+    font-size: 13px;
+}
+
 #obs {
     width: 100%;
     box-sizing: border-box;

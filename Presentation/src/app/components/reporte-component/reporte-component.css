@@ -1,0 +1,37 @@
+.pestanas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.pestana {
+  border: 1px solid #d8c9f2;
+  background: white;
+  color: #49317e;
+  padding: 10px 16px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.pestana:hover {
+  background: #eee8fa;
+}
+
+.pestana[aria-selected="true"] {
+  background: #6042a0;
+  border-color: #6042a0;
+  color: white;
+}
+
+.titulo-grafico {
+  color: #30205d;
+  font-size: 16px;
+  margin: 0 0 40px;
+}
+
+.tabla-separada {
+  margin-top: 30px;
+}

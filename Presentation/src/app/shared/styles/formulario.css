@@ -1,0 +1,196 @@
+/* Estilos comunes de los formularios en diálogo (Signal Forms) */
+
+:host {
+  display: block;
+  max-height: 85vh;
+  overflow-y: auto;
+  font-family: Arial, sans-serif;
+}
+
+.form-container {
+  padding: 25px;
+  width: 100%;
+  background: #fff;
+}
+
+h2 {
+  color: #30205d;
+  margin: 0 0 22px;
+  font-size: 22px;
+}
+
+.fila-campos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 0 16px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 16px;
+  gap: 7px;
+}
+
+.form-group label {
+  color: #30205d;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  padding: 11px 12px;
+  border: 1px solid #cfc8dc;
+  border-radius: 7px;
+  font-family: inherit;
+  font-size: 14px;
+  color: #333;
+  background: #fff;
+  box-sizing: border-box;
+  outline: none;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  border-color: #6042a0;
+  box-shadow: 0 0 0 3px #6042a033;
+}
+
+.form-group input[aria-invalid="true"],
+.form-group select[aria-invalid="true"],
+.form-group textarea[aria-invalid="true"] {
+  border-color: #b3261e;
+}
+
+textarea {
+  resize: vertical;
+  min-height: 80px;
+}
+
+.ayuda {
+  color: #5f5a6b;
+  font-size: 12px;
+}
+
+.error {
+  color: #b3261e;
+  font-size: 12px;
+}
+
+.checkbox-group label {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  cursor: pointer;
+}
+
+.checkbox-group input {
+  width: 16px;
+  height: 16px;
+  accent-color: #6042a0;
+}
+
+fieldset.ubicacion {
+  border: 1px solid #e4def0;
+  border-radius: 10px;
+  padding: 14px 16px 4px;
+  margin: 0 0 8px;
+}
+
+fieldset.ubicacion legend {
+  color: #30205d;
+  font-weight: 600;
+  font-size: 14px;
+  padding: 0 6px;
+}
+
+.btn-ubicacion {
+  border: 1px solid #d8c9f2;
+  background: #eee8fa;
+  color: #49317e;
+  padding: 9px 14px;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.btn-ubicacion:hover:not(:disabled) {
+  background: #ded4f0;
+}
+
+.btn-ubicacion:disabled {
+  opacity: .6;
+  cursor: wait;
+}
+
+.btn-ubicacion:focus-visible {
+  outline: 3px solid #8b68dc;
+  outline-offset: 2px;
+}
+
+.error-general {
+  padding: 11px 14px;
+  border-radius: 8px;
+  background: #fdeaea;
+  color: #8c1d1d;
+  font-size: 14px;
+  margin-bottom: 16px;
+}
+
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 22px;
+}
+
+.form-actions button {
+  border: none;
+  padding: 11px 18px;
+  border-radius: 7px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.form-actions button:focus-visible {
+  outline: 3px solid #8b68dc;
+  outline-offset: 2px;
+}
+
+.btn-cancelar {
+  background: #eeeaf5;
+  color: #493873;
+}
+
+.btn-cancelar:hover {
+  background: #ded7eb;
+}
+
+.btn-guardar {
+  background: #6042a0;
+  color: white;
+}
+
+.btn-guardar:hover {
+  background: #493078;
+}
+
+@media (max-width: 500px) {
+  .form-container {
+    padding: 18px;
+  }
+
+  .form-actions {
+    flex-direction: column-reverse;
+  }
+
+  .form-actions button {
+    width: 100%;
+  }
+}

@@ -1,0 +1,62 @@
+<div class="formulario-container">
+    <h2 id="titulo-frm-proveedor">{{ esEdicion ? 'Editar proveedor' : 'Registrar proveedor' }}</h2>
+
+    <form [formRoot]="formulario" aria-labelledby="titulo-frm-proveedor" novalidate>
+
+        <div class="campo">
+            <label for="cedula_juridica">Cédula jurídica *</label>
+            <input id="cedula_juridica" type="text" [formField]="formulario.cedula_juridica" placeholder="Ej. 3-101-123456"
+                aria-describedby="err-cedula"
+                [attr.aria-invalid]="formulario.cedula_juridica().touched() && formulario.cedula_juridica().invalid()">
+            <app-errores-campo [campo]="formulario.cedula_juridica()" idError="err-cedula" />
+        </div>
+
+        <div class="campo">
+            <label for="nombre">Nombre del proveedor *</label>
+            <input id="nombre" type="text" [formField]="formulario.nombre" placeholder="Nombre del proveedor"
+                aria-describedby="err-nombre"
+                [attr.aria-invalid]="formulario.nombre().touched() && formulario.nombre().invalid()">
+            <app-errores-campo [campo]="formulario.nombre()" idError="err-nombre" />
+        </div>
+
+        <div class="campo">
+            <label for="telefono">Teléfono</label>
+            <input id="telefono" type="tel" [formField]="formulario.telefono" placeholder="Número de teléfono"
+                aria-describedby="err-telefono">
+            <app-errores-campo [campo]="formulario.telefono()" idError="err-telefono" />
+        </div>
+
+        <div class="campo">
+            <label for="correo">Correo electrónico</label>
+            <input id="correo" type="email" [formField]="formulario.correo" placeholder="correo@ejemplo.com"
+                aria-describedby="err-correo"
+                [attr.aria-invalid]="formulario.correo().touched() && formulario.correo().invalid()">
+            <app-errores-campo [campo]="formulario.correo()" idError="err-correo" />
+        </div>
+
+        <div class="campo">
+            <label for="direccion">Dirección</label>
+            <textarea id="direccion" [formField]="formulario.direccion" placeholder="Dirección del proveedor"
+                aria-describedby="err-direccion"></textarea>
+            <app-errores-campo [campo]="formulario.direccion()" idError="err-direccion" />
+        </div>
+
+        <div class="campo checkbox">
+            <label>
+                <input type="checkbox" [formField]="formulario.activo">
+                Proveedor activo
+            </label>
+        </div>
+
+        <div class="acciones">
+            <button type="button" class="btn-cancelar" (click)="cancelar()">
+                Cancelar
+            </button>
+
+            <button type="submit" class="btn-guardar">
+                {{ esEdicion ? 'Guardar cambios' : 'Registrar proveedor' }}
+            </button>
+        </div>
+
+    </form>
+</div>

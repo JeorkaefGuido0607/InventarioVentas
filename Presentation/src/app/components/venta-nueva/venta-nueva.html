@@ -1,0 +1,170 @@
+<main class="modulo">
+  <a class="volver" routerLink="/ventas">← Volver al historial de ventas</a>
+
+  <header class="modulo-header">
+    <div>
+      <h1>Nueva venta</h1>
+      <p>Busque productos por código de barras o nombre. El precio, el descuento y el IVA (13 %) los calcula el servidor.</p>
+    </div>
+  </header>
+
+  @if (ventaRegistrada(); as venta) {
+  <section class="tarjeta" aria-labelledby="titulo-comprobante">
+    <p class="mensaje-exito" role="status">Venta registrada correctamente. El stock ya fue descontado.</p>
+    <app-comprobante-venta [venta]="venta" />
+    <div class="modal-acciones">
+      <a class="btn-secundario enlace-boton" routerLink="/ventas">Ir al historial</a>
+      <button type="button" class="btn-primary" (click)="nuevaVenta()">Registrar otra venta</button>
+    </div>
+  </section>
+  } @else {
+
+  @if (error()) {
+  <div class="mensaje-error" role="alert">
+    <span>{{ error() }}</span>
+    <button type="button" class="cerrar-mensaje" aria-label="Cerrar mensaje" (click)="error.set('')">×</button>
+  </div>
+  }
+
+  <div class="venta-layout">
+    <div class="columna-productos">
+      <section class="tarjeta" aria-labelledby="titulo-buscar">
+        <h2 id="titulo-buscar">Agregar productos</h2>
+        <form class="filtros" role="search" (submit)="$event.preventDefault(); buscar()">
+          <div class="campo-filtro">
+            <label for="buscarProducto">Código de barras o nombre</label>
+            <input id="buscarProducto" type="search" autocomplete="off" placeholder="Escanee o escriba y presione Enter"
+              [value]="textoBusqueda()" (input)="textoBusqueda.set($any($event.target).value)">
+          </div>
+          <button type="submit" class="btn-primary" [disabled]="buscando()">
+            {{ buscando() ? 'Buscando...' : 'Buscar' }}
+          </button>
+        </form>
+
+        <p class="aviso" role="status">{{ mensajeBusqueda() }}</p>
+
+        @if (resultados().length > 0) {
+        <ul class="resultados" aria-label="Resultados de la búsqueda">
+          @for (producto of resultados(); track producto.id) {
+          <li>
+            <div>
+              <strong>{{ producto.nombre }}</strong>
+              <small>{{ producto.codigo }} · {{ producto.precio_venta | moneda }} · stock {{ producto.stock }}</small>
+            </div>
+            <button type="button" class="accion" [disabled]="producto.stock === 0" (click)="agregar(producto)">
+              {{ producto.stock === 0 ? 'Sin stock' : 'Agregar' }}<span class="sr-only"> {{ producto.nombre }}</span>
+            </button>
+          </li>
+          }
+        </ul>
+        }
+      </section>
+
+      <section class="tarjeta" aria-labelledby="titulo-carrito">
+        <h2 id="titulo-carrito">Productos de la venta</h2>
+        <p class="subtitulo">{{ carrito().length }} {{ carrito().length === 1 ? 'producto' : 'productos' }} ·
+          {{ unidades() }} {{ unidades() === 1 ? 'unidad' : 'unidades' }}</p>
+
+        <div class="tabla-contenedor">
+          <table>
+            <caption class="sr-only">Productos agregados a la venta</caption>
+            <thead>
+              <tr>
+                <th scope="col">Producto</th>
+                <th scope="col" class="numero-celda">Precio</th>
+                <th scope="col">Cantidad</th>
+                <th scope="col" class="numero-celda">Subtotal</th>
+                <th scope="col"><span class="sr-only">Quitar</span></th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (item of carrito(); track item.producto.id) {
+              <tr>
+                <td>
+                  <strong>{{ item.producto.nombre }}</strong>
+                  <small>{{ item.producto.codigo }} · disponibles {{ item.producto.stock }}</small>
+                </td>
+                <td class="numero-celda">{{ item.producto.precio_venta | moneda }}</td>
+                <td>
+                  <label class="sr-only" [for]="'cantidad-' + item.producto.id">Cantidad de {{ item.producto.nombre }}</label>
+                  <input class="cantidad" type="number" min="1" [max]="item.producto.stock" [id]="'cantidad-' + item.producto.id"
+                    [value]="item.cantidad" (change)="cambiarCantidad(item, $any($event.target).value)">
+                </td>
+                <td class="numero-celda">{{ item.producto.precio_venta * item.cantidad | moneda }}</td>
+                <td>
+                  <button type="button" class="accion peligro" (click)="quitar(item)">
+                    Quitar<span class="sr-only"> {{ item.producto.nombre }}</span>
+                  </button>
+                </td>
+              </tr>
+              } @empty {
+              <tr>
+                <td colspan="5" class="vacio">Todavía no hay productos en la venta.</td>
+              </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <aside class="columna-resumen">
+      <section class="tarjeta" aria-labelledby="titulo-pago">
+        <h2 id="titulo-pago">Datos de la venta</h2>
+
+        <form [formRoot]="frm" class="form-venta" novalidate>
+          <div class="campo">
+            <label for="cliente">Cliente</label>
+            <select id="cliente" [formField]="frm.cliente_id">
+              <option value="">Cliente de contado</option>
+              @for (cliente of clientes(); track cliente.id) {
+              <option [value]="cliente.id.toString()">{{ cliente.nombre_completo }} ({{ cliente.cedula }})</option>
+              }
+            </select>
+          </div>
+
+          <div class="campo">
+            <label for="metodo_pago">Método de pago *</label>
+            <select id="metodo_pago" [formField]="frm.metodo_pago" aria-describedby="err-metodo">
+              @for (metodo of metodosPago; track metodo) {
+              <option [value]="metodo">{{ metodo }}</option>
+              }
+            </select>
+            <app-errores-campo [campo]="frm.metodo_pago()" idError="err-metodo" />
+          </div>
+
+          <div class="campo">
+            <label for="descuento">Descuento (%)</label>
+            <input id="descuento" type="number" step="1" [formField]="frm.descuento_porcentaje"
+              (change)="recalcular()" aria-describedby="ayuda-descuento err-descuento"
+              [attr.aria-invalid]="frm.descuento_porcentaje().touched() && frm.descuento_porcentaje().invalid()">
+            <span class="ayuda" id="ayuda-descuento">Máximo 50 %.</span>
+            <app-errores-campo [campo]="frm.descuento_porcentaje()" idError="err-descuento" />
+          </div>
+
+          <div class="campo">
+            <label for="observaciones">Observaciones</label>
+            <textarea id="observaciones" rows="2" [formField]="frm.observaciones" aria-describedby="err-obs"></textarea>
+            <app-errores-campo [campo]="frm.observaciones()" idError="err-obs" />
+          </div>
+
+          <dl class="totales" aria-live="polite">
+            @if (cotizacion(); as c) {
+            <div><dt>Subtotal</dt><dd>{{ c.subtotal | moneda }}</dd></div>
+            <div><dt>Descuento</dt><dd>− {{ c.descuento | moneda }}</dd></div>
+            <div><dt>IVA (13 %)</dt><dd>{{ c.impuesto | moneda }}</dd></div>
+            <div class="total"><dt>Total</dt><dd>{{ c.total | moneda }}</dd></div>
+            } @else {
+            <div class="total"><dt>Total</dt><dd>{{ calculando() ? 'Calculando...' : '₡0,00' }}</dd></div>
+            }
+          </dl>
+
+          <button type="submit" class="btn-primary btn-bloque" [disabled]="carrito().length === 0 || guardando()">
+            {{ guardando() ? 'Registrando...' : 'Registrar venta' }}
+          </button>
+        </form>
+      </section>
+    </aside>
+  </div>
+  }
+</main>

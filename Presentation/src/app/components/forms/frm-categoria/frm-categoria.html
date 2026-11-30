@@ -1,0 +1,49 @@
+<div class="form-container">
+  <h2 id="titulo-frm-categoria">{{ categoria ? 'Editar categoría' : 'Nueva categoría' }}</h2>
+
+  <form [formRoot]="formulario" aria-labelledby="titulo-frm-categoria" novalidate>
+
+    <div class="form-group">
+      <label for="nombre">Nombre de la categoría *</label>
+      <input
+        id="nombre"
+        type="text"
+        [formField]="formulario.nombre"
+        placeholder="Ej. Electrónicos"
+        aria-describedby="err-nombre"
+        [attr.aria-invalid]="formulario.nombre().touched() && formulario.nombre().invalid()"
+      />
+      <app-errores-campo [campo]="formulario.nombre()" idError="err-nombre" />
+    </div>
+
+    <div class="form-group">
+      <label for="descripcion">Descripción</label>
+      <textarea
+        id="descripcion"
+        [formField]="formulario.descripcion"
+        rows="4"
+        placeholder="Descripción de la categoría"
+        aria-describedby="err-descripcion"
+      ></textarea>
+      <app-errores-campo [campo]="formulario.descripcion()" idError="err-descripcion" />
+    </div>
+
+    <div class="form-group checkbox-group">
+      <label>
+        <input type="checkbox" [formField]="formulario.activo" />
+        Categoría activa
+      </label>
+    </div>
+
+    <div class="form-actions">
+      <button type="button" class="btn-cancelar" (click)="cancelar()">
+        Cancelar
+      </button>
+
+      <button type="submit" class="btn-guardar">
+        {{ categoria ? 'Guardar cambios' : 'Crear categoría' }}
+      </button>
+    </div>
+
+  </form>
+</div>

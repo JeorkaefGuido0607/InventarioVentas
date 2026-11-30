@@ -1,0 +1,6 @@
+# Las dependencias y el build se generan dentro del contenedor.
+# Copiar el node_modules local (instalado en Windows) rompe la imagen.
+node_modules
+dist
+.angular
+.vscode
