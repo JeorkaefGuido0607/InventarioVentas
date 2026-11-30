@@ -1,0 +1,105 @@
+<main class="ventas">
+    <header>
+        <h1>Nueva venta</h1>
+        <a routerLink="/inicio">Inicio</a>
+    </header>
+
+    @if (escaner.disponible) {
+    <button type="button" class="camara" (click)="escanear()">Escanear con la cámara</button>
+    }
+
+    <form class="buscador" (submit)="enviar($event)">
+        <input name="q" type="search" placeholder="Nombre o código del producto" autocomplete="off" [value]="busqueda()"
+            (input)="busqueda.set($any($event.target).value)" />
+        <button type="submit">Buscar</button>
+    </form>
+
+    @if (mensaje()) {
+    <p class="mensaje" role="alert">{{ mensaje() }}</p>
+    }
+    @if (exito()) {
+    <div class="exito" role="status">
+        <span class="material-symbols-rounded">check_circle</span>
+
+        <div>
+            <strong>¡Venta realizada con éxito!</strong>
+            <p>{{ exito() }}</p>
+        </div>
+    </div>
+    }
+
+    @if (resultados().length) {
+    <ul class="resultados">
+        @for (p of resultados(); track p.id) {
+        <li>
+            <div class="linea">
+                <strong>{{ p.nombre }}</strong>
+                <span class="detalle">
+                    {{ p.precio_venta | currency: 'CRC' : '₡' : '1.0-2' }} · Stock: {{ p.stock }}
+                </span>
+            </div>
+            <button type="button" (click)="agregar(p)">Agregar</button>
+        </li>
+        }
+    </ul>
+    }
+
+    <h2>Carrito</h2>
+
+    @if (carrito().length === 0) {
+    <p class="vacio">Aún no hay productos en la venta.</p>
+    } @else {
+    <ul class="carrito">
+        @for (i of carrito(); track i.producto.id) {
+        <li>
+            <div class="linea">
+                <strong>{{ i.producto.nombre }}</strong>
+                <span class="detalle">
+                    {{ i.producto.precio_venta | currency: 'CRC' : '₡' : '1.0-2' }} c/u
+                </span>
+            </div>
+            <div class="cantidad">
+                <button type="button" (click)="cambiar(i.producto.id, -1)" aria-label="Quitar uno">−</button>
+                <span>{{ i.cantidad }}</span>
+                <button type="button" (click)="cambiar(i.producto.id, 1)" aria-label="Agregar uno">+</button>
+            </div>
+        </li>
+        }
+    </ul>
+
+    <label for="metodo">Método de pago</label>
+    <select id="metodo" (change)="cambiarMetodo($any($event.target).value)">
+        @for (m of metodos; track m) {
+        <option [value]="m" [selected]="m === metodo()">{{ m }}</option>
+        }
+    </select>
+    @if (metodo() !== 'Efectivo') {
+    <label for="obs">
+        {{ metodo() === 'SINPE Móvil' ? 'Número o referencia de SINPE (opcional)' : 'Observaciones (opcional)' }}
+    </label>
+    <input id="obs" type="text" maxlength="255" [value]="observaciones()"
+        (input)="observaciones.set($any($event.target).value)" />
+    }
+
+    @if (cotizacion(); as c) {
+    <dl class="totales">
+        <div>
+            <dt>Subtotal</dt>
+            <dd>{{ c.subtotal | currency: 'CRC' : '₡' : '1.0-2' }}</dd>
+        </div>
+        <div>
+            <dt>IVA ({{ c.iva_porcentaje }} %)</dt>
+            <dd>{{ c.impuesto | currency: 'CRC' : '₡' : '1.0-2' }}</dd>
+        </div>
+        <div class="total">
+            <dt>Total</dt>
+            <dd>{{ c.total | currency: 'CRC' : '₡' : '1.0-2' }}</dd>
+        </div>
+    </dl>
+    }
+
+    <button type="button" class="confirmar" (click)="confirmar()" [disabled]="cargando()">
+        {{ cargando() ? 'Guardando...' : 'Confirmar venta' }}
+    </button>
+    }
+</main>

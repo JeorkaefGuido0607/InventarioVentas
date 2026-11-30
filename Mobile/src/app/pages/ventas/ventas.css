@@ -1,0 +1,209 @@
+.exito {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    margin: 14px 0;
+    padding: 16px;
+
+    background: #eaf7ef;
+    border: 1px solid #b9e3c8;
+    border-radius: 14px;
+
+    color: #237a43;
+    box-shadow: 0 2px 8px rgba(35, 122, 67, 0.08);
+}
+
+.exito .material-symbols-rounded {
+    font-size: 30px;
+    color: #269653;
+}
+
+.exito strong {
+    display: block;
+    font-size: 15px;
+    margin-bottom: 4px;
+}
+
+.exito p {
+    margin: 0;
+    font-size: 13px;
+    color: #39734f;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+h1 {
+    margin: 0;
+    color: #6535a5;
+    font-size: 26px;
+}
+
+h2 {
+    color: #6535a5;
+    font-size: 18px;
+    margin: 24px 0 8px;
+}
+
+a {
+    color: #7542b8;
+    font-weight: 600;
+}
+
+button {
+    padding: 10px 14px;
+    font-size: 16px;
+    border: 0;
+    border-radius: 10px;
+    background: #7542b8;
+    color: #fff;
+}
+
+button:disabled {
+    opacity: 0.6;
+}
+
+.camara {
+    width: 100%;
+    margin: 16px 0 0;
+    padding: 14px;
+    font-weight: 600;
+}
+
+.buscador {
+    display: flex;
+    gap: 8px;
+    margin: 16px 0;
+}
+
+input,
+select {
+    padding: 12px;
+    font-size: 16px;
+    border: 1px solid #b9a5d6;
+    border-radius: 10px;
+    background: #fff;
+}
+
+.buscador input {
+    flex: 1;
+}
+
+select {
+    width: 100%;
+    box-sizing: border-box;
+    margin-top: 4px;
+}
+
+label {
+    display: block;
+    margin-top: 16px;
+    font-weight: 600;
+}
+
+ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 12px;
+    background: #fff;
+    border-radius: 14px;
+    box-shadow: 0 2px 8px rgba(91, 45, 145, 0.12);
+}
+
+.linea {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+}
+
+.detalle {
+    color: #6b6280;
+    font-size: 13px;
+}
+
+.cantidad {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.cantidad button {
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    font-size: 20px;
+}
+
+.cantidad span {
+    min-width: 24px;
+    text-align: center;
+    font-weight: 700;
+}
+
+.totales {
+    margin: 16px 0;
+    padding: 14px;
+    background: #fff;
+    border-radius: 14px;
+}
+
+.totales div {
+    display: flex;
+    justify-content: space-between;
+    padding: 4px 0;
+}
+
+.totales dt,
+.totales dd {
+    margin: 0;
+}
+
+.totales .total {
+    border-top: 1px solid #e3d9f5;
+    margin-top: 6px;
+    padding-top: 10px;
+    font-size: 20px;
+    font-weight: 700;
+    color: #6535a5;
+}
+
+.confirmar {
+    width: 100%;
+    padding: 14px;
+    font-weight: 600;
+}
+
+.vacio {
+    color: #6b6280;
+}
+
+.mensaje {
+    color: #c62828;
+}
+
+.exito {
+    color: #2e7d32;
+    font-weight: 600;
+}
+
+#obs {
+    width: 100%;
+    box-sizing: border-box;
+    margin-top: 4px;
+}

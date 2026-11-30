@@ -20,3 +20,35 @@ export interface Paginado<T> {
   data: T[];
   pagination: { offset: number; limit: number; total: number };
 }
+
+export type MetodoPago = 'Efectivo' | 'Tarjeta' | 'SINPE Móvil' | 'Transferencia';
+
+export interface ItemCarrito {
+  producto: Producto;
+  cantidad: number;
+}
+
+export interface LineaVenta {
+  producto_id: number;
+  codigo: string;
+  producto: string;
+  cantidad: number;
+  precio_unitario: number;
+  subtotal: number;
+}
+
+export interface Cotizacion {
+  metodo_pago: string;
+  descuento_porcentaje: number;
+  iva_porcentaje: number;
+  detalle: LineaVenta[];
+  subtotal: number;
+  descuento: number;
+  impuesto: number;
+  total: number;
+}
+
+export interface VentaCreada {
+  id: number;
+  total: number;
+}
