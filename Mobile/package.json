@@ -21,6 +21,7 @@
     "@capacitor/android": "^8.6.2",
     "@capacitor/core": "^8.6.2",
     "@capacitor/preferences": "^8.0.1",
+    "material-symbols": "^0.49.0",
     "rxjs": "~7.8.0",
     "tslib": "^2.3.0"
   },

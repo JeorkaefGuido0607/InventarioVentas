@@ -1,3 +1,4 @@
+
 <main class="inicio">
 
   <!-- Encabezado -->
@@ -7,7 +8,8 @@
       <p>Panel principal</p>
     </div>
 
-    <button class="icono-salir" type="button" (click)="salir()" title="Cerrar sesión">
+    <button class="icono-salir" type="button"
+      (click)="salir()" title="Cerrar sesión">
       <span class="material-symbols-rounded">logout</span>
     </button>
   </header>
@@ -29,6 +31,7 @@
 
     <div class="tarjetas">
 
+      <!-- Productos -->
       <a class="tarjeta" routerLink="/productos">
         <div class="icono-tarjeta">
           <span class="material-symbols-rounded">inventory_2</span>
@@ -42,6 +45,21 @@
         </span>
       </a>
 
+      <!-- Ventas -->
+      <a class="tarjeta" routerLink="/ventas">
+        <div class="icono-tarjeta">
+          <span class="material-symbols-rounded">point_of_sale</span>
+        </div>
+
+        <h4>Nueva venta</h4>
+        <p>Registrar una venta</p>
+
+        <span class="material-symbols-rounded flecha">
+          arrow_forward
+        </span>
+      </a>
+
+      <!-- Escáner -->
       <a class="tarjeta" routerLink="/escaner">
         <div class="icono-tarjeta">
           <span class="material-symbols-rounded">barcode_scanner</span>
@@ -57,6 +75,5 @@
 
     </div>
   </section>
-
 
 </main>
