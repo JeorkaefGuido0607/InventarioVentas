@@ -1,12 +1,22 @@
-# Sistema de Inventario y Ventas — Back-end
+# Sistema de Inventario y Ventas
 
 Proyecto final de **Desarrollo de Software IV**, basado en la arquitectura del proyecto de clase *CitasMedicas*.
-Esta entrega contiene el back-end: la **capa de datos**, la **capa de negocio** (API REST) y la base de datos MySQL, todo en contenedores Docker.
+El sistema tiene una plataforma web administrativa (`Presentation/`, Angular), una app móvil (`Mobile/`, Angular + Capacitor), la API REST en dos capas (`Business/` y `Data/`) y la base de datos MySQL (`db_dump/`). Todo menos la app móvil corre con Docker.
+
+Documentación:
+
+- [Documento técnico](docs/Documento-tecnico.md): arquitectura, diagrama de componentes, modelo E-R, diseño de la API e instalación con Docker.
+- [Manual de usuario](docs/Manual-de-usuario.md): uso de cada módulo por rol.
 
 ```
-Cliente web / app móvil
-        │  HTTP + JWT
-        ▼
+┌───────────────────────────┐   ┌───────────────────────────┐
+│ Plataforma web  :4200     │   │ App móvil (Android)       │
+│ Presentation (Angular 22) │   │ Mobile (Angular+Capacitor)│
+│ servida por nginx         │   │ cámara: escáner de código │
+└─────────────┬─────────────┘   └─────────────┬─────────────┘
+              │          HTTP + JWT           │
+              └───────────────┬───────────────┘
+                              ▼
 ┌──────────────────────┐   HTTP (red interna)   ┌──────────────────────┐   SQL    ┌──────────────┐
 │ web_negocio  :9090   │ ─────────────────────► │ web_datos  :8080     │ ───────► │ db  :3307    │
 │ Business (Slim)      │                        │ Data (Slim+Eloquent) │          │ MySQL 9.7    │
@@ -18,6 +28,8 @@ Cliente web / app móvil
 
 | Capa | Responsabilidad |
 |---|---|
+| **Presentation** (`/Presentation`) | Plataforma web administrativa: login, dashboard de métricas, usuarios, productos, categorías, proveedores, clientes, ventas, inventario (kardex) y reportes con gráficos y exportación CSV. |
+| **Mobile** (`/Mobile`) | App Android para vendedores: login, consulta de productos, escáner de códigos de barras con la cámara, clientes con ubicación GPS y registro de ventas con selección de cliente. |
 | **Business** (`/Business`) | API pública: autenticación JWT, autorización por roles, validación (`respect/validation`), reglas de negocio, cálculo de ventas (IVA 13 %), reportes y exportación CSV, Swagger y pruebas unitarias. |
 | **Data** (`/Data`) | Persistencia: modelos Eloquent, consultas paginadas, transacciones, procedimientos almacenados y consultas de reportes. Solo la llama la capa de negocio. |
 | **Base de datos** (`/db_dump`) | Scripts SQL: esquema con llaves primarias/foráneas y restricciones, procedimientos almacenados y datos iniciales. |
@@ -32,7 +44,7 @@ Requisitos: Docker Desktop.
 docker compose up -d --build
 ```
 
-- La primera vez tarda unos minutos (descarga imágenes e instala dependencias con Composer).
+- La primera vez tarda unos minutos (descarga imágenes, instala dependencias con Composer y compila Angular).
 - MySQL ejecuta los scripts de `db_dump/` solo la **primera vez** que se crea el volumen. `web_datos` espera a que la base de datos esté lista (*healthcheck*).
 - Si se cambian los scripts SQL, hay que borrar el volumen para que se vuelvan a ejecutar:
 
@@ -43,6 +55,7 @@ docker compose up -d
 
 | Servicio | Contenedor | URL |
 |---|---|---|
+| Plataforma web | `inv_web_presentacion` | http://localhost:4200 |
 | API de negocio | `inv_web_negocio` | http://localhost:9090/api |
 | Swagger UI | `inv_web_negocio` | http://localhost:9090/api/docs |
 | Capa de datos | `inv_web_datos` | http://localhost:8080/api |
@@ -72,6 +85,32 @@ docker exec inv_web_negocio composer test
 - **Swagger UI:** http://localhost:9090/api/docs → `POST /api/auth/login` → copiar el token → botón **Authorize**.
 - **REST Client (VS Code):** archivos en `Business/RESTRequest/`. Cada archivo hace su propio login (`# @name login`) y usa el token automáticamente.
 
+### Plataforma web sin Docker (desarrollo)
+
+Requisitos: Node.js 24 y pnpm (se activa con `corepack enable pnpm`). La API debe estar corriendo en Docker.
+
+```bash
+cd Presentation
+pnpm install
+pnpm start        # http://localhost:4200
+```
+
+La dirección de la API está en `src/environments/environment.ts` (build de producción, el que usa Docker) y en `environment.development.ts` (`pnpm start`). Angular cambia uno por otro con `fileReplacements` de `angular.json`; los servicios siempre importan `environment.ts`.
+
+Si se va a construir la imagen de Docker después de instalar dependencias localmente, `Presentation/.dockerignore` evita que se copie el `node_modules` de Windows. `Presentation/nginx.conf` hace que recargar una ruta como `/ventas` no dé 404.
+
+### App móvil
+
+```bash
+cd Mobile
+pnpm install
+pnpm run build
+npx cap sync android
+npx cap open android   # se ejecuta desde Android Studio
+```
+
+En el emulador la API se alcanza en `http://10.0.2.2:9090/api` (`Mobile/src/app/core/api.config.ts`). En un teléfono físico hay que poner la IP de la computadora en la red local.
+
 ---
 
 ## 2. Base de datos
@@ -81,7 +120,7 @@ docker exec inv_web_negocio composer test
 | `roles`, `usuarios` | Seguridad. Contraseñas con `password_hash` (bcrypt). |
 | `categorias`, `proveedores` | Catálogos de productos. |
 | `productos` | Módulo principal. Código de barras único, precios, stock y stock mínimo. `CHECK (stock >= 0)`. |
-| `clientes` | Incluye `latitud`/`longitud` para la ubicación capturada con el GPS de la app móvil. |
+| `clientes` | Incluye `latitud`/`longitud`. En la app móvil se capturan con el GPS del teléfono (`@capacitor/geolocation`); en la web, con la geolocalización del navegador. |
 | `ventas`, `detalle_ventas` | Encabezado (montos, método de pago, estado) y líneas. |
 | `movimientos_inventario` | Bitácora (kardex): cada cambio de stock con stock anterior y nuevo, usuario y motivo. |
 
@@ -190,6 +229,26 @@ Los reportes aceptan `desde` y `hasta` (`AAAA-MM-DD`; por defecto los últimos 3
 InventarioVentas
 ├── docker-compose.yml
 ├── db_password.txt
+├── docs/                          ← documento técnico y manual de usuario
+├── Presentation/                  ← plataforma web (puerto 4200)
+│   ├── Dockerfile, nginx.conf, .dockerignore, angular.json, package.json
+│   └── src/
+│       ├── environments/  URL de la API (producción y desarrollo)
+│       └── app/
+│           ├── app.routes.ts   rutas con guards; ventas, clientes, inventario y reportes con carga diferida
+│           ├── components/     una carpeta por pantalla + forms/ (diálogos con Signal Forms)
+│           └── shared/
+│               ├── services/   un servicio HTTP por módulo
+│               ├── helpers/    authGuard, roleGuard, jwtInterceptor
+│               ├── components/ grafico-barras, errores-campo
+│               ├── models/     interfaces de la API
+│               ├── pipes/      moneda (colones)
+│               └── styles/     estilos comunes de módulos y formularios
+├── Mobile/                        ← app Android (Angular + Capacitor)
+│   ├── capacitor.config.ts, android/
+│   └── src/app/
+│       ├── core/       api.config, auth, guard, interceptor, servicios de productos, ventas, clientes, escáner y ubicación (GPS)
+│       └── pages/      login, home, productos, escaner, clientes, ventas
 ├── db_dump/                       ← se ejecutan en orden al crear el volumen
 │   ├── 01_esquema.sql
 │   ├── 02_procedimientos.sql

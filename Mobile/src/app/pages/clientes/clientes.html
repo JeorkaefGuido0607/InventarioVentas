@@ -1,0 +1,122 @@
+<main class="clientes">
+  <header>
+    <h1>
+      <a routerLink="/inicio" class="volver" aria-label="Volver al inicio">
+        <span class="material-symbols-rounded" aria-hidden="true">arrow_back</span>
+      </a>
+      Clientes
+    </h1>
+  </header>
+
+  @if (mensaje()) {
+  <p class="mensaje" role="alert">{{ mensaje() }}</p>
+  }
+  @if (exito()) {
+  <p class="exito" role="status">{{ exito() }}</p>
+  }
+
+  @if (editando() === null) {
+  <!-- Lista -->
+  <form class="buscador" (submit)="buscar($event)">
+    <input name="q" type="search" placeholder="Buscar por nombre" aria-label="Buscar cliente por nombre"
+      [value]="busqueda()" (input)="busqueda.set($any($event.target).value)" />
+    <button type="submit">Buscar</button>
+  </form>
+
+  <button type="button" class="principal" (click)="nuevo()">
+    <span class="material-symbols-rounded" aria-hidden="true">person_add</span>
+    Nuevo cliente
+  </button>
+
+  <p class="conteo">{{ total() }} clientes</p>
+
+  <ul class="lista">
+    @for (c of clientes(); track c.id) {
+    <li>
+      <div class="linea">
+        <strong>{{ c.nombre_completo }}</strong>
+        <span class="detalle">{{ c.cedula }} · {{ c.telefono || 'Sin teléfono' }}</span>
+        @if (c.latitud !== null && c.longitud !== null) {
+        <a class="mapa" [href]="ubicacion.mapa(c.latitud, c.longitud)" target="_blank" rel="noopener">
+          <span class="material-symbols-rounded" aria-hidden="true">location_on</span> Ver en mapa
+        </a>
+        } @else {
+        <span class="detalle">Sin ubicación</span>
+        }
+      </div>
+      <button type="button" class="secundario" (click)="editar(c)">Editar</button>
+    </li>
+    } @empty {
+    @if (!cargando()) {
+    <li class="vacio">No hay clientes.</li>
+    }
+    }
+  </ul>
+  } @else {
+  <!-- Formulario -->
+  <section class="tarjeta" aria-labelledby="titulo-form">
+    <h2 id="titulo-form">{{ editando() === 'nuevo' ? 'Nuevo cliente' : 'Editar cliente' }}</h2>
+
+    <form [formRoot]="frm" novalidate>
+      <label for="cedula">Cédula *</label>
+      <input id="cedula" type="text" inputmode="numeric" [formField]="frm.cedula" placeholder="101110111" />
+      @if (frm.cedula().touched() && frm.cedula().invalid()) {
+      <small class="error" role="alert">{{ frm.cedula().errors()[0].message }}</small>
+      }
+
+      <label for="nombre">Nombre completo *</label>
+      <input id="nombre" type="text" autocomplete="name" [formField]="frm.nombre_completo" placeholder="María Pérez Rojas" />
+      @if (frm.nombre_completo().touched() && frm.nombre_completo().invalid()) {
+      <small class="error" role="alert">{{ frm.nombre_completo().errors()[0].message }}</small>
+      }
+
+      <label for="telefono">Teléfono</label>
+      <input id="telefono" type="tel" [formField]="frm.telefono" placeholder="8888-1234" />
+      @if (frm.telefono().touched() && frm.telefono().invalid()) {
+      <small class="error" role="alert">{{ frm.telefono().errors()[0].message }}</small>
+      }
+
+      <label for="correo">Correo</label>
+      <input id="correo" type="email" autocomplete="email" [formField]="frm.correo" placeholder="correo@ejemplo.com" />
+      @if (frm.correo().touched() && frm.correo().invalid()) {
+      <small class="error" role="alert">{{ frm.correo().errors()[0].message }}</small>
+      }
+
+      <label for="direccion">Dirección</label>
+      <input id="direccion" type="text" [formField]="frm.direccion" placeholder="Provincia, cantón, señas" />
+
+      <!-- GPS -->
+      <div class="gps">
+        <p class="gps-titulo">Ubicación del cliente</p>
+        @if (coordenadas(); as p) {
+        <p class="coordenadas">
+          {{ p.latitud }}, {{ p.longitud }}
+          @if (p.precision) {
+          <span class="detalle">(± {{ p.precision }} m)</span>
+          }
+        </p>
+        <a class="mapa" [href]="ubicacion.mapa(p.latitud, p.longitud)" target="_blank" rel="noopener">Ver en mapa</a>
+        } @else {
+        <p class="detalle">Sin ubicación. Use el GPS estando en el local del cliente.</p>
+        }
+
+        <div class="gps-acciones">
+          <button type="button" (click)="capturarUbicacion()" [disabled]="ubicando()">
+            <span class="material-symbols-rounded" aria-hidden="true">my_location</span>
+            {{ ubicando() ? 'Buscando señal...' : (coordenadas() ? 'Actualizar ubicación' : 'Capturar ubicación GPS') }}
+          </button>
+          @if (coordenadas()) {
+          <button type="button" class="secundario" (click)="quitarUbicacion()">Quitar</button>
+          }
+        </div>
+        <p class="aviso" role="status">{{ avisoGps() }}</p>
+      </div>
+
+      <div class="acciones">
+        <button type="button" class="secundario" (click)="cancelar()">Cancelar</button>
+        <button type="submit" [disabled]="guardando()">{{ guardando() ? 'Guardando...' : 'Guardar' }}</button>
+      </div>
+    </form>
+  </section>
+  }
+</main>

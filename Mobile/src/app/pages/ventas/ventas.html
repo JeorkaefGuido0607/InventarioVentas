@@ -67,6 +67,15 @@
         }
     </ul>
 
+    <label for="cliente">Cliente</label>
+    <select id="cliente" (change)="cambiarCliente($any($event.target).value)">
+        <option value="" [selected]="clienteId() === null">Cliente de contado</option>
+        @for (c of clientes(); track c.id) {
+        <option [value]="c.id" [selected]="c.id === clienteId()">{{ c.nombre_completo }} ({{ c.cedula }})</option>
+        }
+    </select>
+    <a class="nuevo-cliente" routerLink="/clientes">¿No está en la lista? Registrar cliente</a>
+
     <label for="metodo">Método de pago</label>
     <select id="metodo" (change)="cambiarMetodo($any($event.target).value)">
         @for (m of metodos; track m) {

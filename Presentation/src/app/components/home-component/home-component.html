@@ -3,67 +3,38 @@
   <!-- Menú lateral -->
   <aside class="sidebar">
     <div class="brand">
-      <div class="brand-icon">IV</div>
+      <div class="brand-icon" aria-hidden="true">IV</div>
       <div>
-        <h2>InventarioVentas</h2>
+        <p class="brand-nombre">InventarioVentas</p>
         <span>Panel de gestión</span>
       </div>
     </div>
 
-    <div class="menu-section">
+    <nav class="menu-section" aria-label="Menú principal">
       <span class="menu-title">MENÚ PRINCIPAL</span>
 
-      <a routerLink="/home" routerLinkActive="active">
-        <span class="menu-icon">🏠</span>
+      <a routerLink="/home" routerLinkActive="active" ariaCurrentWhenActive="page">
+        <span class="menu-icon" aria-hidden="true">🏠</span>
         Inicio
       </a>
 
-      @if (usuarioActual.rol === 'Admin') {
-      <a routerLink="/admin">
-        <span class="menu-icon">👥</span>
-        Usuarios
+      @for (opcion of menu; track opcion.ruta) {
+      <a [routerLink]="opcion.ruta" routerLinkActive="active" ariaCurrentWhenActive="page">
+        <span class="menu-icon" aria-hidden="true">{{ opcion.icono }}</span>
+        {{ opcion.titulo }}
       </a>
       }
-
-      @if (usuarioActual.rol === 'Vendedor') {
-      <a routerLink="/vendedor">
-        <span class="menu-icon">🛒</span>
-        Ventas
-      </a>
-      }
-
-      @if (usuarioActual.rol === 'Bodeguero') {
-      <a routerLink="/bodeguero">
-        <span class="menu-icon">📦</span>
-        Inventario
-      </a>
-      }
-
-      <a routerLink="/categorias" routerLinkActive="active">
-        <span class="menu-icon">🏷️</span>
-        Categorías
-      </a>
-
-      <a routerLink="/productos" routerLinkActive="active">
-        <span class="menu-icon">🛍️</span>
-        Productos
-      </a>
-
-      <a routerLink="/proveedores" routerLinkActive="active">
-        <span class="menu-icon">🏢</span>
-        Proveedores
-      </a>
-    </div>
+    </nav>
 
     <div class="sidebar-footer">
-      <span class="avatar">{{ usuarioActual.username?.charAt(0)?.toUpperCase() }}</span>
+      <span class="avatar" aria-hidden="true">{{ usuarioActual.username?.charAt(0)?.toUpperCase() }}</span>
 
       <div class="user-details">
         <strong>{{ usuarioActual.username }}</strong>
         <small>{{ usuarioActual.rol }}</small>
       </div>
 
-      <button class="logout-button" (click)="cerrarSesion()" title="Cerrar sesión">
+      <button class="logout-button" (click)="cerrarSesion()" title="Cerrar sesión" aria-label="Cerrar sesión">
         ↪
       </button>
     </div>
@@ -74,12 +45,12 @@
 
     <header class="topbar">
       <div>
-        <h3>Panel principal</h3>
+        <p class="topbar-titulo">Panel principal</p>
         <span>Sistema de gestión de inventario y ventas</span>
       </div>
 
       <div class="user-info">
-        <span class="avatar">{{ usuarioActual.username?.charAt(0)?.toUpperCase() }}</span>
+        <span class="avatar" aria-hidden="true">{{ usuarioActual.username?.charAt(0)?.toUpperCase() }}</span>
         <div>
           <strong>{{ usuarioActual.username }}</strong>
           <small>{{ usuarioActual.rol }}</small>
@@ -87,67 +58,111 @@
       </div>
     </header>
 
-    <section class="welcome">
+    <section class="welcome" aria-labelledby="titulo-bienvenida">
       <span class="welcome-label">INVENTARIOVENTAS</span>
-      <h1>¡Bienvenido, {{ usuarioActual.nombre || usuarioActual.username }}!</h1>
+      <h1 id="titulo-bienvenida">¡Bienvenido, {{ usuarioActual.nombre || usuarioActual.username }}!</h1>
       <p>Nos alegra tenerte de vuelta. Desde aquí puedes gestionar tus actividades en el sistema.</p>
     </section>
 
-    <section class="dashboard-heading">
-      <h2>Resumen general</h2>
-      <p>Selecciona una opción para comenzar a trabajar.</p>
+    <!-- Dashboard de métricas -->
+    <section class="metricas" aria-labelledby="titulo-metricas">
+      <div class="dashboard-heading">
+        <h2 id="titulo-metricas">Indicadores clave</h2>
+        @if (dashboard(); as d) {
+        <p>Datos al {{ d.fecha + 'T12:00:00' | date: 'longDate' }}</p>
+        }
+      </div>
+
+      @if (cargando()) {
+      <p class="estado-carga" role="status">Cargando indicadores...</p>
+      } @else if (error()) {
+      <p class="estado-error" role="alert">{{ error() }}</p>
+      } @else if (dashboard(); as d) {
+      <div class="kpis">
+        <article class="kpi">
+          <span class="kpi-etiqueta">Ventas de hoy</span>
+          <p class="kpi-valor">{{ d.ventas_hoy.total | moneda }}</p>
+          <span class="kpi-nota">{{ d.ventas_hoy.cantidad }} {{ d.ventas_hoy.cantidad === 1 ? 'venta' : 'ventas' }}</span>
+        </article>
+
+        <article class="kpi">
+          <span class="kpi-etiqueta">Ventas del mes</span>
+          <p class="kpi-valor">{{ d.ventas_mes.total | moneda }}</p>
+          <span class="kpi-nota">{{ d.ventas_mes.cantidad }} ventas · ticket promedio {{ d.ventas_mes.ticket_promedio | moneda }}</span>
+        </article>
+
+        <article class="kpi">
+          <span class="kpi-etiqueta">Valor del inventario (costo)</span>
+          <p class="kpi-valor">{{ d.inventario.valor_inventario | moneda }}</p>
+          <span class="kpi-nota">{{ d.inventario.productos_activos }} productos activos</span>
+        </article>
+
+        <article class="kpi" [class.kpi-alerta]="d.inventario.productos_stock_bajo > 0">
+          <span class="kpi-etiqueta">Productos con stock bajo</span>
+          <p class="kpi-valor">
+            @if (d.inventario.productos_stock_bajo > 0) {
+            <span aria-hidden="true">⚠️</span>
+            }
+            {{ d.inventario.productos_stock_bajo }}
+          </p>
+          <span class="kpi-nota">{{ d.clientes_registrados }} clientes registrados</span>
+        </article>
+      </div>
+
+      <div class="paneles">
+        <article class="panel panel-ancho">
+          <h3>Ventas de los últimos 7 días</h3>
+          <p class="panel-sub">Total vendido por día (ventas completadas)</p>
+          <app-grafico-barras [datos]="ventas7Dias()" titulo="Ventas de los últimos 7 días" />
+        </article>
+
+        <article class="panel">
+          <h3>Más vendidos del mes</h3>
+          <p class="panel-sub">Unidades vendidas</p>
+          <app-grafico-barras [datos]="topProductos()" titulo="Productos más vendidos del mes"
+            orientacion="horizontal" formato="numero" />
+        </article>
+
+        <article class="panel">
+          <h3>Últimas ventas</h3>
+          <p class="panel-sub">Las 5 más recientes</p>
+          <ul class="ultimas">
+            @for (venta of d.ultimas_ventas; track venta.id) {
+            <li>
+              <div>
+                <strong>#{{ venta.id }} · {{ venta.cliente }}</strong>
+                <small>{{ venta.fecha | date: 'dd/MM/yyyy HH:mm' }}</small>
+              </div>
+              <div class="ultimas-monto">
+                <span>{{ venta.total | moneda }}</span>
+                <small [class.anulada]="venta.estado === 'Anulada'">{{ venta.estado }}</small>
+              </div>
+            </li>
+            } @empty {
+            <li class="sin-ventas">Todavía no hay ventas registradas.</li>
+            }
+          </ul>
+        </article>
+      </div>
+      }
     </section>
 
-    <section class="cards">
+    <section aria-labelledby="titulo-accesos">
+      <div class="dashboard-heading">
+        <h2 id="titulo-accesos">Accesos rápidos</h2>
+        <p>Selecciona una opción para comenzar a trabajar.</p>
+      </div>
 
-      @if (usuarioActual.rol === 'Admin') {
-      <a class="dashboard-card" routerLink="/admin">
-        <div class="card-icon">👥</div>
-        <h3>Usuarios</h3>
-        <p>Gestiona y supervisa los usuarios del sistema.</p>
-        <span>Acceder →</span>
-      </a>
-      }
-
-      @if (usuarioActual.rol === 'Vendedor') {
-      <a class="dashboard-card" routerLink="/vendedor">
-        <div class="card-icon">🛒</div>
-        <h3>Ventas</h3>
-        <p>Accede a las operaciones comerciales y clientes.</p>
-        <span>Acceder →</span>
-      </a>
-      }
-
-      @if (usuarioActual.rol === 'Bodeguero') {
-      <a class="dashboard-card" routerLink="/bodeguero">
-        <div class="card-icon">📦</div>
-        <h3>Inventario</h3>
-        <p>Consulta y administra las operaciones de inventario.</p>
-        <span>Acceder →</span>
-      </a>
-      }
-
-      <a class="dashboard-card" routerLink="/categorias">
-        <div class="card-icon">🏷️</div>
-        <h3>Categorías</h3>
-        <p>Consulta las categorías de productos registradas.</p>
-        <span>Acceder →</span>
-      </a>
-
-      <a class="dashboard-card" routerLink="/productos">
-        <div class="card-icon">🛍️</div>
-        <h3>Productos</h3>
-        <p>Consulta y administra los productos del inventario.</p>
-        <span>Acceder →</span>
-      </a>
-
-      <a class="dashboard-card" routerLink="/proveedores">
-        <div class="card-icon">🏢</div>
-        <h3>Proveedores</h3>
-        <p>Consulta y administra la información de los proveedores.</p>
-        <span>Acceder →</span>
-      </a>
-
+      <div class="cards">
+        @for (opcion of menu; track opcion.ruta) {
+        <a class="dashboard-card" [routerLink]="opcion.ruta">
+          <div class="card-icon" aria-hidden="true">{{ opcion.icono }}</div>
+          <h3>{{ opcion.titulo }}</h3>
+          <p>{{ opcion.descripcion }}</p>
+          <span aria-hidden="true">Acceder →</span>
+        </a>
+        }
+      </div>
     </section>
 
   </main>

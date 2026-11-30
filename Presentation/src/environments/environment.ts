@@ -1,3 +1,5 @@
+// Configuración de producción (build de Docker: pnpm build).
+// El navegador del usuario llama a la API publicada por Docker en el puerto 9090.
 export const environment = {
- servidor: 'http://10.0.2.2:9090/api'
+  servidor: 'http://localhost:9090/api'
 };

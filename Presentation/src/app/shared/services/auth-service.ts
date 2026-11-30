@@ -1,7 +1,7 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable, inject, signal} from '@angular/core';
 import { LoginForm, LoginResponse } from '../models/interfaces';
-import { environment } from '../../../environments/environment.development';
+import { environment } from '../../../environments/environment';
 import { TokenService } from './token-service';
 import { UserModel } from '../models/user-model';
 import { Router } from '@angular/router';

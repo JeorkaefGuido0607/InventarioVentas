@@ -1,0 +1,118 @@
+<main class="modulo">
+  <a class="volver" routerLink="/home">← Volver al inicio</a>
+
+  <header class="modulo-header">
+    <div>
+      <h1>Clientes</h1>
+      <p>Registra y consulta los clientes a los que se les vende.</p>
+    </div>
+    <button type="button" class="btn-primary" (click)="abrirFormulario()">+ Nuevo cliente</button>
+  </header>
+
+  @if (error()) {
+  <div class="mensaje-error" role="alert">
+    <span>{{ error() }}</span>
+    <button type="button" class="cerrar-mensaje" aria-label="Cerrar mensaje" (click)="error.set('')">×</button>
+  </div>
+  }
+  @if (exito()) {
+  <p class="mensaje-exito" role="status">{{ exito() }}</p>
+  }
+
+  <section class="tarjeta" aria-label="Búsqueda de clientes">
+    <form class="filtros" (submit)="$event.preventDefault(); buscar()">
+      <div class="campo-filtro">
+        <label for="filtroNombre">Nombre</label>
+        <input id="filtroNombre" type="search" [(ngModel)]="filtroNombre" name="nombre" placeholder="Escribe el nombre...">
+      </div>
+      <div class="campo-filtro">
+        <label for="filtroCedula">Cédula</label>
+        <input id="filtroCedula" type="search" inputmode="numeric" [(ngModel)]="filtroCedula" name="cedula"
+          placeholder="Número de cédula">
+      </div>
+      <button type="submit" class="btn-primary">Buscar</button>
+    </form>
+  </section>
+
+  <section class="tarjeta">
+    @if (cargando()) {
+    <p class="mensaje" role="status">Cargando clientes...</p>
+    } @else {
+    <div class="tabla-contenedor">
+      <table>
+        <caption>{{ total() }} clientes registrados</caption>
+        <thead>
+          <tr>
+            <th scope="col">Cédula</th>
+            <th scope="col">Nombre</th>
+            <th scope="col">Contacto</th>
+            <th scope="col">Dirección</th>
+            <th scope="col">Ubicación</th>
+            <th scope="col">Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (cliente of clientes(); track cliente.id) {
+          <tr>
+            <td>{{ cliente.cedula }}</td>
+            <td><strong>{{ cliente.nombre_completo }}</strong></td>
+            <td>
+              {{ cliente.telefono || 'Sin teléfono' }}
+              <small>{{ cliente.correo || 'Sin correo' }}</small>
+            </td>
+            <td>{{ cliente.direccion || '—' }}</td>
+            <td>
+              @if (cliente.latitud !== null && cliente.longitud !== null) {
+              <a [href]="mapa(cliente)" target="_blank" rel="noopener">
+                Ver en mapa<span class="sr-only"> de {{ cliente.nombre_completo }} (abre en otra pestaña)</span>
+              </a>
+              } @else {
+              <span>Sin ubicación</span>
+              }
+            </td>
+            <td>
+              <button type="button" class="accion" (click)="abrirFormulario(cliente)">
+                Editar<span class="sr-only"> {{ cliente.nombre_completo }}</span>
+              </button>
+              @if (puedeEliminar) {
+              <button type="button" class="accion peligro" (click)="clienteEliminar.set(cliente)">
+                Eliminar<span class="sr-only"> {{ cliente.nombre_completo }}</span>
+              </button>
+              }
+            </td>
+          </tr>
+          } @empty {
+          <tr>
+            <td colspan="6" class="vacio">No se encontraron clientes.</td>
+          </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+
+    <nav class="paginacion" aria-label="Paginación de clientes">
+      <span class="paginacion-info">Página {{ pagina() }} de {{ totalPaginas() }}</span>
+      <div class="paginacion-botones">
+        <button type="button" class="btn-secundario" [disabled]="pagina() === 1" (click)="cambiarPagina(-1)">← Anterior</button>
+        <span class="pagina-actual" aria-current="page">{{ pagina() }}</span>
+        <button type="button" class="btn-secundario" [disabled]="pagina() >= totalPaginas()" (click)="cambiarPagina(1)">Siguiente →</button>
+      </div>
+    </nav>
+    }
+  </section>
+
+  @if (clienteEliminar(); as cliente) {
+  <div class="modal-overlay">
+    <div class="modal" role="alertdialog" aria-modal="true" aria-labelledby="titulo-eliminar" aria-describedby="texto-eliminar">
+      <h2 id="titulo-eliminar">Eliminar cliente</h2>
+      <p id="texto-eliminar">
+        ¿Desea eliminar a <strong>{{ cliente.nombre_completo }}</strong>? Si tiene ventas registradas, no se podrá eliminar.
+      </p>
+      <div class="modal-acciones">
+        <button type="button" class="btn-secundario" (click)="clienteEliminar.set(null)">Cancelar</button>
+        <button type="button" class="btn-peligro" (click)="confirmarEliminacion()">Sí, eliminar</button>
+      </div>
+    </div>
+  </div>
+  }
+</main>

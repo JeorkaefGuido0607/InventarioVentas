@@ -1,50 +1,36 @@
 <div class="form-container">
-  <h2>{{ categoria ? 'Editar categoría' : 'Nueva categoría' }}</h2>
+  <h2 id="titulo-frm-categoria">{{ categoria ? 'Editar categoría' : 'Nueva categoría' }}</h2>
 
-  <form [formGroup]="formulario" (ngSubmit)="guardar()">
+  <form [formRoot]="formulario" aria-labelledby="titulo-frm-categoria" novalidate>
 
     <div class="form-group">
-      <label for="nombre">Nombre de la categoría</label>
+      <label for="nombre">Nombre de la categoría *</label>
       <input
         id="nombre"
         type="text"
-        formControlName="nombre"
+        [formField]="formulario.nombre"
         placeholder="Ej. Electrónicos"
+        aria-describedby="err-nombre"
+        [attr.aria-invalid]="formulario.nombre().touched() && formulario.nombre().invalid()"
       />
-
-      @if (formulario.get('nombre')?.touched && formulario.get('nombre')?.errors) {
-        <small class="error">
-          @if (formulario.get('nombre')?.hasError('required')) {
-            El nombre es obligatorio.
-          } @else if (formulario.get('nombre')?.hasError('minlength')) {
-            Debe tener al menos 3 caracteres.
-          } @else if (formulario.get('nombre')?.hasError('maxlength')) {
-            No puede superar los 100 caracteres.
-          } @else if (formulario.get('nombre')?.hasError('pattern')) {
-            El nombre contiene caracteres no permitidos.
-          }
-        </small>
-      }
+      <app-errores-campo [campo]="formulario.nombre()" idError="err-nombre" />
     </div>
 
     <div class="form-group">
       <label for="descripcion">Descripción</label>
       <textarea
         id="descripcion"
-        formControlName="descripcion"
+        [formField]="formulario.descripcion"
         rows="4"
-        maxlength="255"
         placeholder="Descripción de la categoría"
+        aria-describedby="err-descripcion"
       ></textarea>
-
-      @if (formulario.get('descripcion')?.touched && formulario.get('descripcion')?.hasError('maxlength')) {
-        <small class="error">La descripción no puede superar los 255 caracteres.</small>
-      }
+      <app-errores-campo [campo]="formulario.descripcion()" idError="err-descripcion" />
     </div>
 
     <div class="form-group checkbox-group">
       <label>
-        <input type="checkbox" formControlName="activo" />
+        <input type="checkbox" [formField]="formulario.activo" />
         Categoría activa
       </label>
     </div>
