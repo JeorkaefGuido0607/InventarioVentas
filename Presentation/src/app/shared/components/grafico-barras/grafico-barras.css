@@ -18,8 +18,6 @@
   margin: 0;
 }
 
-/* ---------- Vertical ---------- */
-
 .area {
   display: flex;
   gap: 8px;
@@ -123,8 +121,6 @@
   overflow: visible;
 }
 
-/* ---------- Horizontal ---------- */
-
 .filas {
   list-style: none;
   margin: 0;
@@ -182,8 +178,6 @@
   white-space: nowrap;
 }
 
-/* ---------- Tooltip ---------- */
-
 .tooltip {
   position: absolute;
   bottom: calc(100% + 6px);
@@ -212,7 +206,6 @@
 .tooltip small {
   color: #d9d0ee;
 }
-
 
 .sr-only {
   position: absolute;

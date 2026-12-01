@@ -9,7 +9,6 @@ export const authInterceptor: HttpInterceptorFn = (req, next) => {
   const router = inject(Router);
   const esLogin = req.url.includes('/auth/login');
 
-  // Si hay token y no es la llamada del login, lo agrega a la petición
   const token = auth.token();
   const peticion = token && !esLogin
     ? req.clone({ setHeaders: { Authorization: `Bearer ${token}` } })
@@ -17,7 +16,6 @@ export const authInterceptor: HttpInterceptorFn = (req, next) => {
 
   return next(peticion).pipe(
     catchError((error) => {
-      // 401 = token vencido o inválido: cierra la sesión y vuelve al login
       if (error.status === 401 && !esLogin) {
         auth.logout();
         router.navigate(['/login']);

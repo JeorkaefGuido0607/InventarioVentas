@@ -20,7 +20,6 @@ export class Ventas implements OnInit {
     private clientesApi = inject(ClientesService);
     escaner = inject(EscanerService);
 
-    // Clientes para el selector; null = cliente de contado
     clientes = signal<Cliente[]>([]);
     clienteId = signal<number | null>(null);
 
@@ -29,7 +28,6 @@ export class Ventas implements OnInit {
             const r = await this.clientesApi.listar(0, 100);
             this.clientes.set(r.data);
         } catch {
-            // Si no se pueden cargar, la venta sigue funcionando como cliente de contado
             this.clientes.set([]);
         }
     }
@@ -55,7 +53,6 @@ export class Ventas implements OnInit {
         this.buscar();
     }
 
-    // Si el texto es un código (solo números) busca por código; si no, por nombre
     async buscar() {
         const texto = this.busqueda().trim();
         this.mensaje.set('');
@@ -131,7 +128,6 @@ export class Ventas implements OnInit {
         await this.recalcular();
     }
 
-    // delta = +1 o -1. Si la cantidad llega a 0, quita el producto
     async cambiar(id: number, delta: number) {
         this.mensaje.set('');
         const actual = this.carrito().find((i) => i.producto.id === id);
@@ -154,7 +150,6 @@ export class Ventas implements OnInit {
         await this.recalcular();
     }
 
-    // Pide al servidor los totales (subtotal, IVA y total)
     private async recalcular() {
         if (this.carrito().length === 0) {
             this.cotizacion.set(null);
@@ -190,7 +185,6 @@ export class Ventas implements OnInit {
         }
     }
 
-    // Convierte la respuesta de error de la API en un texto para mostrar
     private textoError(e: unknown): string {
         const cuerpo = (e as HttpErrorResponse).error;
         if (cuerpo?.errores) return Object.values(cuerpo.errores).join(' ');

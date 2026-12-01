@@ -7,17 +7,10 @@ use App\Services\DataServiceInterface;
 use GuzzleHttp\Psr7\Response;
 use Psr\Http\Message\ResponseInterface;
 
-/**
- * Doble de prueba de la capa de datos: no hace peticiones HTTP.
- * Se le programan respuestas por "MÉTODO ruta" y registra cada llamada
- * para poder verificar qué envió el servicio de negocio.
- */
 final class FakeDataService implements DataServiceInterface
 {
-    /** @var array<string, array{0:int,1:array}> */
     private array $respuestas = [];
 
-    /** @var array<int, array{metodo:string, ruta:string, query:array, body:?array}> */
     public array $llamadas = [];
 
     public function responder(string $metodo, string $ruta, int $status, array $body): self
@@ -51,7 +44,6 @@ final class FakeDataService implements DataServiceInterface
         return $this->llamadas === [] ? null : $this->llamadas[array_key_last($this->llamadas)];
     }
 
-    /** Llamadas que no son GET (las que escriben en la base de datos) */
     public function escrituras(): array
     {
         return array_values(array_filter($this->llamadas, static fn (array $l) => $l['metodo'] !== 'GET'));

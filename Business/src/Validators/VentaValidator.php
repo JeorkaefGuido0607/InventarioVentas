@@ -5,10 +5,6 @@ namespace App\Validators;
 
 use Respect\Validation\ValidatorBuilder as v;
 
-/**
- * Valida el encabezado de la venta. Las líneas del detalle se validan en
- * VentaService porque dependen del stock y precio de cada producto.
- */
 final class VentaValidator extends BaseValidator {
     public const METODOS_PAGO = ['Efectivo', 'Tarjeta', 'SINPE Móvil', 'Transferencia'];
     public const DESCUENTO_MAXIMO = 50;

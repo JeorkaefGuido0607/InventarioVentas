@@ -24,7 +24,6 @@ final class UsuarioService extends CrudService
         return ApiResult::desde($this->dataService->get('roles'));
     }
 
-    /** Un administrador no puede quitarse su propio rol ni desactivarse */
     protected function reglasActualizar(string $id, array $data, array $usuario): array
     {
         if ((int) $id !== $this->usuarioId($usuario)) {

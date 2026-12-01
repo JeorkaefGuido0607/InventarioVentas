@@ -39,7 +39,6 @@ export class FrmCliente {
     longitud: this.cliente?.longitud?.toString() ?? '',
   });
 
-  // Mismas reglas que ClienteValidator en la capa de negocio
   public readonly frm = form(this.modelo, (c) => {
     required(c.cedula, { message: 'La cédula es obligatoria.' });
     pattern(c.cedula, /^(?:[1-9][0-9]{8}|1[0-9]{11})$/, {
@@ -79,7 +78,6 @@ export class FrmCliente {
     }
   });
 
-  // Usa el GPS/geolocalización del navegador para llenar latitud y longitud
   public usarUbicacion(): void {
     if (!('geolocation' in navigator)) {
       this.mensajeUbicacion.set('El navegador no permite obtener la ubicación.');
@@ -111,7 +109,6 @@ export class FrmCliente {
     this.dialogRef.close();
   }
 
-  // Los campos vacíos se envían como null para que la API los acepte como "sin dato"
   private datos(): Partial<Cliente> {
     const m = this.modelo();
     const texto = (v: string) => (v.trim() === '' ? null : v.trim());

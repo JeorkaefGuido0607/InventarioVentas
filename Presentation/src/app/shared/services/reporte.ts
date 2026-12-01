@@ -26,7 +26,6 @@ export class ReporteService {
     return this.http.get<T>(`${this.API_URL}/${reporte}`, { params: this.limpiar(filtros) });
   }
 
-  // Pide el CSV con el token (lo agrega el interceptor) y lo descarga en el navegador
   public descargarCsv(reporte: NombreReporte, filtros: FiltrosReporte = {}) {
     return this.http.get(`${this.API_URL}/${reporte}`, {
       params: { ...this.limpiar(filtros), formato: 'csv' },

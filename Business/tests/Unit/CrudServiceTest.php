@@ -12,7 +12,6 @@ use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use Tests\Fakes\FakeDataService;
 
-/** Comportamiento común de todos los módulos CRUD (se prueba con Categorías) */
 final class CrudServiceTest extends TestCase
 {
     private FakeDataService $data;

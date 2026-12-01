@@ -279,8 +279,6 @@ tbody tr:hover {
     font-size: 13px;
 }
 
-/* Botones de acciones */
-
 .action-button {
     width: 36px;
     height: 36px;
@@ -314,8 +312,6 @@ tbody tr:hover {
     background-color: #dc3545;
     transform: translateY(-2px);
 }
-
-/* Ventanas modales */
 
 .modal-overlay {
     position: fixed;

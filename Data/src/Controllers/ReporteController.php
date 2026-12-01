@@ -12,7 +12,6 @@ use Psr\Http\Message\ServerRequestInterface as Request;
 
 class ReporteController extends BaseController {
 
-    /** @return array{0:string,1:string}|null */
     private function rango(Request $request): ?array {
         $params = $request->getQueryParams();
         $to = trim((string) ($params['hasta'] ?? ''));
@@ -31,21 +30,18 @@ class ReporteController extends BaseController {
         return $this->json($response, ['error' => 'Rango de fechas inválido. Use AAAA-MM-DD y desde <= hasta.'], 422);
     }
 
-    /** Ventas completadas dentro del rango (encabezado) */
     private function ventas(string $from, string $to): Builder {
         return $this->eloquent()->table('ventas')
             ->where('ventas.estado', 'Completada')
             ->whereBetween('ventas.fecha', ["{$from} 00:00:00", "{$to} 23:59:59"]);
     }
 
-    /** Líneas de detalle de las ventas completadas dentro del rango */
     private function lineas(string $from, string $to): Builder {
         return $this->ventas($from, $to)
             ->join('detalle_ventas', 'detalle_ventas.venta_id', '=', 'ventas.id')
             ->join('productos', 'productos.id', '=', 'detalle_ventas.producto_id');
     }
 
-    /** 1. Ventas por período (día o mes), con los días/meses sin ventas en 0 */
     public function ventasPeriodo(Request $request, Response $response, array $args): Response {
         $rango = $this->rango($request);
         if ($rango === null) {
@@ -99,7 +95,6 @@ class ReporteController extends BaseController {
         ], 200);
     }
 
-    /** 2. Productos más vendidos (por unidades) */
     public function productosMasVendidos(Request $request, Response $response, array $args): Response {
         $rango = $this->rango($request);
         if ($rango === null) {
@@ -138,7 +133,6 @@ class ReporteController extends BaseController {
         ], 200);
     }
 
-    /** 3. Ventas por categoría (con porcentaje de participación) */
     public function ventasCategoria(Request $request, Response $response, array $args): Response {
         $rango = $this->rango($request);
         if ($rango === null) {
@@ -172,7 +166,6 @@ class ReporteController extends BaseController {
         ], 200);
     }
 
-    /** 4. Desempeño por vendedor */
     public function ventasVendedor(Request $request, Response $response, array $args): Response {
         $rango = $this->rango($request);
         if ($rango === null) {
@@ -205,7 +198,6 @@ class ReporteController extends BaseController {
         ], 200);
     }
 
-    /** 5. Ventas por método de pago */
     public function ventasMetodoPago(Request $request, Response $response, array $args): Response {
         $rango = $this->rango($request);
         if ($rango === null) {
@@ -233,7 +225,6 @@ class ReporteController extends BaseController {
         ], 200);
     }
 
-    /** 6. Estado del inventario: productos en stock bajo y valorización por categoría */
     public function inventario(Request $request, Response $response, array $args): Response {
         $eloquent = $this->eloquent();
 
@@ -296,7 +287,6 @@ class ReporteController extends BaseController {
         ], 200);
     }
 
-    /** Indicadores clave (KPI) para el dashboard */
     public function dashboard(Request $request, Response $response, array $args): Response {
         $eloquent = $this->eloquent();
         $hoy = (string) $eloquent->connection()->selectOne('SELECT CURDATE() AS hoy')->hoy;

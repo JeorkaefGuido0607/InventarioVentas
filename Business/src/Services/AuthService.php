@@ -7,10 +7,6 @@ use App\Exceptions\ApiException;
 use App\Exceptions\ValidacionException;
 use Firebase\JWT\JWT;
 
-/**
- * Autenticación: verifica las credenciales en la capa de datos y emite
- * el JWT firmado (HS256) con el id, el usuario y el rol.
- */
 final class AuthService
 {
     public const EMISOR = 'inventario-ventas-business';
@@ -70,7 +66,6 @@ final class AuthService
         ];
     }
 
-    /** Datos del usuario autenticado a partir del token ya validado */
     public static function perfil(array $token): array
     {
         return [

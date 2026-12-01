@@ -15,7 +15,6 @@ export class ProductosService {
     );
   }
 
-  // Se usa con el escáner de códigos de barras
   porCodigo(codigo: string): Promise<Producto> {
     return firstValueFrom(
       this.http

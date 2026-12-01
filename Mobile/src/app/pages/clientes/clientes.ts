@@ -26,7 +26,6 @@ export class Clientes implements OnInit {
   private api = inject(ClientesService);
   ubicacion = inject(UbicacionService);
 
-  // Lista
   clientes = signal<Cliente[]>([]);
   total = signal(0);
   busqueda = signal('');
@@ -34,7 +33,6 @@ export class Clientes implements OnInit {
   mensaje = signal('');
   exito = signal('');
 
-  // Formulario: null = viendo la lista, 'nuevo' o el cliente que se edita
   editando = signal<Cliente | 'nuevo' | null>(null);
   guardando = signal(false);
   coordenadas = signal<{ latitud: number; longitud: number; precision?: number } | null>(null);
@@ -43,7 +41,6 @@ export class Clientes implements OnInit {
 
   modelo = signal<ClienteForm>({ ...VACIO });
 
-  // Mismas reglas que ClienteValidator de la API
   frm = form(this.modelo, (c) => {
     required(c.cedula, { message: 'La cédula es obligatoria.' });
     pattern(c.cedula, /^(?:[1-9][0-9]{8}|1[0-9]{11})$/, {
@@ -110,7 +107,6 @@ export class Clientes implements OnInit {
     this.editando.set(null);
   }
 
-  // Lee el GPS del teléfono y guarda las coordenadas en el formulario
   async capturarUbicacion() {
     this.ubicando.set(true);
     this.avisoGps.set('');

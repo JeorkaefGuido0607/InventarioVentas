@@ -8,17 +8,6 @@ use App\Exceptions\ValidacionException;
 use App\Validators\BaseValidator;
 use App\Validators\VentaValidator;
 
-/**
- * Reglas de negocio de las ventas:
- *  - el precio de cada línea es el precio de venta vigente del producto
- *    (el cliente nunca envía precios),
- *  - no se vende un producto inactivo ni más unidades de las disponibles,
- *  - IVA del 13 % sobre el monto con descuento (descuento máximo 50 %),
- *  - los montos se calculan en céntimos (enteros) para evitar errores de
- *    redondeo con decimales.
- * La capa de datos guarda la venta en una transacción y vuelve a
- * verificar el stock con bloqueo de filas.
- */
 final class VentaService extends CrudService
 {
     public const IVA_PORCENTAJE = 13;
@@ -35,7 +24,6 @@ final class VentaService extends CrudService
         return new VentaValidator();
     }
 
-    /** Registra la venta */
     public function crear(array $data, array $usuario = []): ApiResult
     {
         $venta = $this->armarVenta($data);
@@ -59,7 +47,6 @@ final class VentaService extends CrudService
         return ApiResult::desde($this->dataService->post('ventas', $this->aJson($payload)));
     }
 
-    /** Calcula la venta sin guardarla (carrito / vista previa de la factura) */
     public function cotizar(array $data): ApiResult
     {
         $venta = $this->armarVenta($data);
@@ -74,7 +61,6 @@ final class VentaService extends CrudService
         ]]);
     }
 
-    /** Solo se corrigen datos que no afectan montos ni inventario */
     public function actualizar(string $id, array $data, array $usuario = []): ApiResult
     {
         $noEditables = array_diff(array_keys($data), self::CAMPOS_EDITABLES);
@@ -89,7 +75,6 @@ final class VentaService extends CrudService
         return parent::actualizar($id, $data, $usuario);
     }
 
-    /** DELETE = anular: la capa de datos devuelve el stock y registra quién anuló */
     public function eliminar(string $id, array $usuario = []): ApiResult
     {
         $this->validarId($id);
@@ -100,13 +85,9 @@ final class VentaService extends CrudService
         ));
     }
 
-    /**
-     * Calcula subtotal, descuento, IVA y total.
-     * @param array<array{cantidad:int, precio_unitario:float|int}> $lineas
-     */
     public static function calcularTotales(array $lineas, float|int $descuentoPorcentaje = 0): array
     {
-        $subtotal = 0;   // en céntimos
+        $subtotal = 0;
         foreach ($lineas as $linea) {
             $subtotal += $linea['cantidad'] * (int) round($linea['precio_unitario'] * 100);
         }
@@ -124,10 +105,6 @@ final class VentaService extends CrudService
         ];
     }
 
-    /**
-     * Valida la venta completa y consulta en la capa de datos el cliente y
-     * cada producto (existencia, estado, stock y precio vigente).
-     */
     private function armarVenta(array $data): array
     {
         $errores = $this->validador()->validate($data);
@@ -198,7 +175,6 @@ final class VentaService extends CrudService
         ];
     }
 
-    /** @return array<string,string> */
     private function validarLineas(mixed $detalle): array
     {
         if (!is_array($detalle) || !array_is_list($detalle)) {

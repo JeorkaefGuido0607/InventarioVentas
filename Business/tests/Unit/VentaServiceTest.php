@@ -51,7 +51,7 @@ final class VentaServiceTest extends TestCase
 
         $this->assertEquals(10000, $totales['subtotal']);
         $this->assertEquals(1000, $totales['descuento']);
-        $this->assertEquals(1170, $totales['impuesto']);   // 13 % de 9000
+        $this->assertEquals(1170, $totales['impuesto']);
         $this->assertEquals(10170, $totales['total']);
     }
 
@@ -70,7 +70,7 @@ final class VentaServiceTest extends TestCase
             'cliente_id' => 1,
             'metodo_pago' => 'SINPE Móvil',
             'detalle' => [
-                ['producto_id' => 1, 'cantidad' => 2, 'precio_unitario' => 1],   // el precio enviado se ignora
+                ['producto_id' => 1, 'cantidad' => 2, 'precio_unitario' => 1],
                 ['producto_id' => 2, 'cantidad' => 1],
             ],
         ], $this->vendedor);

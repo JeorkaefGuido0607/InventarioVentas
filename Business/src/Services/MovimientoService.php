@@ -7,10 +7,6 @@ use App\Exceptions\ApiException;
 use App\Validators\BaseValidator;
 use App\Validators\MovimientoValidator;
 
-/**
- * Movimientos manuales de inventario (Entrada, Salida, Ajuste).
- * Los movimientos son una bitácora: no se modifican ni se eliminan.
- */
 final class MovimientoService extends CrudService
 {
     protected function recurso(): string
@@ -23,7 +19,6 @@ final class MovimientoService extends CrudService
         return new MovimientoValidator();
     }
 
-    /** Entrada y Salida requieren al menos 1 unidad; Ajuste admite 0 (producto agotado) */
     protected function reglasCrear(array $data, array $usuario): array
     {
         $tipo = $data['tipo'] ?? null;

@@ -14,7 +14,6 @@ class VentaController extends CrudController {
         return $this->container->get(VentaService::class);
     }
 
-    /** POST /api/ventas/cotizar: calcula la venta (precios, IVA, total) sin guardarla */
     public function cotizar(Request $request, Response $response, array $args): Response {
         $resultado = $this->container->get(VentaService::class)->cotizar($this->body($request));
 

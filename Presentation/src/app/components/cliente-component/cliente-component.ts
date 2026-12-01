@@ -119,7 +119,6 @@ export class ClienteComponent implements OnInit {
     return `https://www.openstreetmap.org/?mlat=${cliente.latitud}&mlon=${cliente.longitud}#map=17/${cliente.latitud}/${cliente.longitud}`;
   }
 
-  // Une el mensaje de la API ("error") o los de validación ("errores") en un texto
   private mensajeError(e: { error?: { error?: string; errores?: Record<string, string> } }, porDefecto: string): string {
     if (e.error?.errores) return Object.values(e.error.errores).join(' ');
     return e.error?.error ?? porDefecto;

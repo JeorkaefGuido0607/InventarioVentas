@@ -7,15 +7,8 @@ use App\Services\CrudService;
 use Psr\Http\Message\ResponseInterface as Response;
 use Psr\Http\Message\ServerRequestInterface as Request;
 
-/**
- * Controlador REST genérico: read, filter, create, update y delete.
- * Mismos métodos que los controladores de CitasMedicas, pero la lógica
- * (validación, reglas, llamada a la capa de datos) vive en el servicio.
- * Las excepciones las convierte en JSON el manejador central de errores.
- */
 abstract class CrudController extends BaseController {
 
-    /** Clase del servicio de negocio del módulo */
     abstract protected function servicio(): CrudService;
 
     public function read(Request $request, Response $response, array $args): Response {

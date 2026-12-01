@@ -232,7 +232,6 @@ class ClienteController extends BaseController {
             return $this->json($response, ['error' => 'Cliente no encontrado.'], 404);
         }
 
-        // Verificar si el cliente a eliminar tiene ventas registradas
         $ventasCount = $eloquent->table('ventas')
             ->where('cliente_id', $cliente->id)
             ->count();
@@ -246,7 +245,6 @@ class ClienteController extends BaseController {
         return $this->json($response, ['message' => 'Cliente eliminado exitosamente.'], 200);
     }
 
-    /** null si no viene, false si es inválida, float si es válida */
     private function coordenada(array $data, string $campo, int $limite): float|false|null {
         if (!array_key_exists($campo, $data) || $data[$campo] === null || $data[$campo] === '') {
             return null;

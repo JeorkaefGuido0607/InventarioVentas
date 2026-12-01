@@ -78,7 +78,6 @@
     <p class="mensaje" role="status">Generando reporte...</p>
     } @else if (datos()) {
 
-    <!-- Resumen en tarjetas -->
     @if (periodo(); as r) {
     <div class="indicadores">
       <div class="indicador"><span class="etiqueta">Total vendido</span><p class="numero">{{ r.resumen.total | moneda }}</p></div>
@@ -103,7 +102,6 @@
     </div>
     }
 
-    <!-- Gráfico -->
     <div class="tarjeta">
       <h3 class="titulo-grafico">
         @switch (seleccionado().id) {
@@ -120,7 +118,6 @@
         [formato]="seleccionado().id === 'productos-mas-vendidos' ? 'numero' : 'moneda'" />
     </div>
 
-    <!-- Tabla con los datos -->
     <div class="tarjeta">
       <div class="tabla-contenedor">
         @if (periodo(); as r) {

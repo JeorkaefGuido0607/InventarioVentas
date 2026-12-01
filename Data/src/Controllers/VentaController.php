@@ -18,7 +18,6 @@ class VentaController extends BaseController {
     private const METODOS_PAGO = ['Efectivo', 'Tarjeta', 'SINPE Móvil', 'Transferencia'];
     private const ESTADOS = ['Completada', 'Anulada'];
 
-    /** Consulta base: venta + nombre del cliente y del vendedor */
     private function consulta(): Builder {
         return Venta::query()
             ->select([
@@ -40,7 +39,6 @@ class VentaController extends BaseController {
             ->join('usuarios', 'ventas.usuario_id', '=', 'usuarios.id');
     }
 
-    /** Venta completa con sus líneas de detalle */
     private function ventaConDetalle(int $id): ?array {
         $venta = $this->consulta()->where('ventas.id', $id)->first();
 
@@ -143,13 +141,6 @@ class VentaController extends BaseController {
         return $this->paginado($response, $query, $offset, $limit, 'ventas.id');
     }
 
-    /**
-     * Registra la venta en una transacción:
-     *  1. bloquea las filas de los productos (SELECT ... FOR UPDATE),
-     *  2. verifica de nuevo el stock (otra venta pudo entrar en paralelo),
-     *  3. inserta encabezado, detalle y movimientos, y descuenta el stock.
-     * Los montos ya vienen calculados por la capa de negocio.
-     */
     public function create(Request $request, Response $response, array $args): Response {
         $data = $this->body($request);
 
@@ -227,7 +218,6 @@ class VentaController extends BaseController {
         return $this->json($response, ['data' => $this->ventaConDetalle($ventaId)], 201);
     }
 
-    /** Solo se pueden corregir datos que no afectan montos ni inventario */
     public function update(Request $request, Response $response, array $args): Response {
         $this->eloquent();
 
@@ -289,7 +279,6 @@ class VentaController extends BaseController {
         return $this->json($response, ['data' => $this->ventaConDetalle($id)], 200);
     }
 
-    /** DELETE no borra la venta: la anula y devuelve el stock (sp_anular_venta) */
     public function delete(Request $request, Response $response, array $args): Response {
         $eloquent = $this->eloquent();
 

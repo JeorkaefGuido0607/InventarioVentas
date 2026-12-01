@@ -9,14 +9,8 @@ use Psr\Http\Message\ServerRequestInterface;
 use Psr\Http\Server\MiddlewareInterface;
 use Psr\Http\Server\RequestHandlerInterface;
 
-/**
- * Autorización por roles. Se ejecuta después de JwtAuthentication, que
- * deja el token decodificado en el atributo 'token' de la petición.
- *   401 si no hay token, 403 si el rol no está entre los permitidos.
- */
 final class RoleMiddleware implements MiddlewareInterface
 {
-    /** @param string[] $roles */
     public function __construct(
         private ResponseFactoryInterface $responseFactory,
         private array $roles

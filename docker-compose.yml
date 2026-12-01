@@ -13,7 +13,6 @@ services:
             - mysql_data:/var/lib/mysql
         secrets:
             - db_password
-        # "healthy" solo cuando MySQL terminó de ejecutar los scripts de db_dump
         healthcheck:
             test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -uroot -p\"$$(cat /run/secrets/db_password)\" --silent"]
             interval: 5s

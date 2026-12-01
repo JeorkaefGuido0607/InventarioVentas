@@ -26,7 +26,6 @@ export class FrmCategoria {
     activo: this.categoria?.activo ?? true
   });
 
-  // Signal Form: las validaciones viven en el esquema y el estado de cada campo es un signal
   public readonly formulario = form(this.modelo, (c) => {
     required(c.nombre, { message: 'El nombre es obligatorio.' });
     minLength(c.nombre, 3, { message: 'Debe tener al menos 3 caracteres.' });

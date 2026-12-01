@@ -3,7 +3,6 @@ USE inventario_ventas;
 
 DELIMITER //
 
--- Registra un movimiento manual de inventario y actualiza el stock.
 CREATE PROCEDURE sp_registrar_movimiento(
     IN p_producto_id INT,
     IN p_usuario_id INT,
@@ -38,7 +37,6 @@ proc: BEGIN
 
     START TRANSACTION;
 
-    -- Bloquea la fila del producto para evitar condiciones de carrera
     SELECT stock INTO v_stock
     FROM productos
     WHERE id = p_producto_id
@@ -76,9 +74,6 @@ proc: BEGIN
     SET p_resultado = 'Movimiento registrado exitosamente.';
 END //
 
-
--- Anula una venta: devuelve el stock de cada producto, deja el rastro
--- en la bitácora y cambia el estado a 'Anulada'. No borra registros.
 CREATE PROCEDURE sp_anular_venta(
     IN p_venta_id INT,
     IN p_usuario_id INT,
@@ -112,7 +107,6 @@ proc: BEGIN
         LEAVE proc;
     END IF;
 
-    -- Bitácora (se registra antes de actualizar para guardar el stock anterior)
     INSERT INTO movimientos_inventario
         (producto_id, usuario_id, tipo, cantidad, stock_anterior, stock_nuevo, motivo, venta_id)
     SELECT d.producto_id, p_usuario_id, 'Anulación', d.cantidad, p.stock, p.stock + d.cantidad,
@@ -133,8 +127,6 @@ proc: BEGIN
     SET p_resultado = 'Venta anulada exitosamente.';
 END //
 
-
--- Detalle de una venta (líneas con el nombre del producto)
 CREATE PROCEDURE sp_obtener_detalle_venta(
     IN p_venta_id INT
 )

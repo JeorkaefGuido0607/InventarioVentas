@@ -31,7 +31,6 @@ export class FrmMovimiento {
   public readonly producto = computed(() =>
     this.productos.find(p => p.id === Number(this.modelo().producto_id)) ?? null);
 
-  // Vista previa de cómo quedará el stock (el cálculo definitivo lo hace el procedimiento almacenado)
   public readonly stockResultante = computed(() => {
     const p = this.producto();
     const { tipo, cantidad } = this.modelo();

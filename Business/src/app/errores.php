@@ -1,20 +1,6 @@
 <?php
 declare(strict_types=1);
 
-/*
- * Manejo centralizado de errores de la capa de negocio.
- * Los controladores y servicios no atrapan excepciones: las lanzan y aquí
- * se convierten en una respuesta JSON con el código HTTP correcto.
- *
- *   AuthorizationException (JWT)     → 401 { error }
- *   HttpNotFoundException            → 404 { error }
- *   HttpMethodNotAllowedException    → 405 { error, metodos_permitidos }
- *   ValidacionException              → 422/400 { errores: { campo: mensaje } }
- *   ServicioNoDisponibleException    → 502 { error }
- *   ApiException (otras de negocio)  → su propio código y cuerpo
- *   Cualquier otra                   → 500 { error } (+ detalle si APP_DEBUG=true)
- */
-
 use App\Exceptions\ApiException;
 use JimTools\JwtAuth\Exceptions\AuthorizationException;
 use Psr\Http\Message\ServerRequestInterface;
@@ -51,7 +37,7 @@ $errorMiddleware->setDefaultErrorHandler(
         }
 
         if ($status === 500) {
-            error_log((string) $exception);   // queda en `docker logs <contenedor>`
+            error_log((string) $exception);
 
             if ($displayErrorDetails) {
                 $payload['detalle'] = $exception->getMessage();

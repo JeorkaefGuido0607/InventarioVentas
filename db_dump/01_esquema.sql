@@ -10,7 +10,7 @@ CREATE TABLE roles (
 CREATE TABLE usuarios (
     id INT AUTO_INCREMENT PRIMARY KEY,
     username VARCHAR(50) NOT NULL UNIQUE,
-    password VARCHAR(255) NOT NULL,              -- hash bcrypt (password_hash)
+    password VARCHAR(255) NOT NULL,
     rol_id INT NOT NULL,
     nombre_completo VARCHAR(150) NOT NULL,
     correo VARCHAR(150) NOT NULL UNIQUE,
@@ -19,7 +19,6 @@ CREATE TABLE usuarios (
     CONSTRAINT fk_usuarios_roles FOREIGN KEY (rol_id) REFERENCES roles(id)
 );
 
--- Catálogos
 CREATE TABLE categorias (
     id INT AUTO_INCREMENT PRIMARY KEY,
     nombre VARCHAR(100) NOT NULL UNIQUE,
@@ -44,15 +43,14 @@ CREATE TABLE clientes (
     telefono VARCHAR(20),
     correo VARCHAR(150),
     direccion VARCHAR(255),
-    latitud DECIMAL(10,7),                       -- ubicación capturada con el GPS de la app móvil
+    latitud DECIMAL(10,7),
     longitud DECIMAL(10,7),
     creado_en TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
 
--- Módulo principal: productos e inventario
 CREATE TABLE productos (
     id INT AUTO_INCREMENT PRIMARY KEY,
-    codigo VARCHAR(50) NOT NULL UNIQUE,          -- código de barras / SKU (escaneable con la cámara)
+    codigo VARCHAR(50) NOT NULL UNIQUE,
     nombre VARCHAR(150) NOT NULL,
     descripcion TEXT,
     categoria_id INT NOT NULL,
@@ -72,11 +70,10 @@ CREATE TABLE productos (
     INDEX idx_productos_nombre (nombre)
 );
 
--- Ventas (encabezado y detalle)
 CREATE TABLE ventas (
     id INT AUTO_INCREMENT PRIMARY KEY,
-    cliente_id INT NULL,                          -- NULL = cliente de contado
-    usuario_id INT NOT NULL,                      -- vendedor que registró la venta
+    cliente_id INT NULL,
+    usuario_id INT NOT NULL,
     fecha DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
     metodo_pago ENUM('Efectivo', 'Tarjeta', 'SINPE Móvil', 'Transferencia') NOT NULL DEFAULT 'Efectivo',
     subtotal DECIMAL(12,2) NOT NULL,
@@ -105,7 +102,6 @@ CREATE TABLE detalle_ventas (
     CONSTRAINT chk_detalle_cantidad CHECK (cantidad > 0)
 );
 
--- Bitácora de movimientos de inventario (kardex)
 CREATE TABLE movimientos_inventario (
     id INT AUTO_INCREMENT PRIMARY KEY,
     producto_id INT NOT NULL,

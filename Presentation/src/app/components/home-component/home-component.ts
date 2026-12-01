@@ -31,7 +31,6 @@ export class HomeComponent implements OnInit {
 
   public usuarioActual = this.srvTokens.decodeToken() ?? {};
 
-  // El Vendedor solo consulta categorías, productos y proveedores; los demás roles los gestionan
   private readonly esVendedor = this.usuarioActual.rol === 'Vendedor';
 
   private readonly opciones: OpcionMenu[] = [

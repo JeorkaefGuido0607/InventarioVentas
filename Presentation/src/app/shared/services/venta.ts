@@ -28,17 +28,14 @@ export class VentaService {
     return this.http.get<{ data: Venta }>(`${this.API_URL}/${id}`);
   }
 
-  // Calcula subtotal, descuento, IVA y total sin guardar la venta
   public cotizar(venta: NuevaVenta) {
     return this.http.post<{ data: Cotizacion }>(`${this.API_URL}/cotizar`, venta);
   }
 
-  // Guarda la venta y descuenta el stock
   public registrar(venta: NuevaVenta) {
     return this.http.post<{ data: Venta }>(this.API_URL, venta);
   }
 
-  // DELETE no borra la venta: la anula y devuelve el stock (solo Admin)
   public anular(id: number) {
     return this.http.delete<{ message: string; data: Venta }>(`${this.API_URL}/${id}`);
   }

@@ -6,22 +6,12 @@ namespace App\Services;
 use App\Exceptions\ValidacionException;
 use App\Validators\BaseValidator;
 
-/**
- * Lógica común de los módulos CRUD de la capa de negocio:
- *  - valida identificadores, paginación y el cuerpo de la petición,
- *  - aplica las reglas de negocio propias de cada módulo (hooks),
- *  - delega la persistencia a la capa de datos por medio de DataService.
- *
- * $usuario es el payload del JWT (sub, username, rol...) del usuario
- * que hace la petición; se usa para auditoría y reglas por rol.
- */
 abstract class CrudService
 {
     public const LIMITE_MAXIMO = 100;
 
     public function __construct(protected DataServiceInterface $dataService) {}
 
-    /** Nombre del recurso en la capa de datos, ej. 'productos' */
     abstract protected function recurso(): string;
 
     abstract protected function validador(): BaseValidator;
@@ -87,34 +77,22 @@ abstract class CrudService
         return ApiResult::desde($this->dataService->delete($this->recurso() . '/' . rawurlencode($id)));
     }
 
-    // ------------------------------------------------------------------
-    // Hooks: cada servicio los sobrescribe con sus reglas de negocio
-    // ------------------------------------------------------------------
-
-    /** @return array<string,string> errores adicionales */
     protected function reglasCrear(array $data, array $usuario): array
     {
         return [];
     }
 
-    /** @return array<string,string> errores adicionales */
     protected function reglasActualizar(string $id, array $data, array $usuario): array
     {
         return [];
     }
 
-    /** Lanza ApiException si la eliminación no está permitida */
     protected function antesDeEliminar(string $id, array $usuario): void {}
 
-    /** Permite agregar datos al cuerpo antes de enviarlo (ej. usuario_id) */
     protected function prepararCrear(array $data, array $usuario): array
     {
         return $data;
     }
-
-    // ------------------------------------------------------------------
-    // Utilidades
-    // ------------------------------------------------------------------
 
     protected function validarId(string $id): void
     {

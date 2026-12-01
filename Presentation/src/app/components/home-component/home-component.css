@@ -16,7 +16,6 @@
   background: #f7f6fb;
 }
 
-/* Menú lateral */
 .sidebar {
   width: 260px;
   min-height: 100vh;
@@ -114,7 +113,6 @@
   flex-shrink: 0;
 }
 
-/* Contenido principal */
 .main-content {
   flex: 1;
   min-width: 0;
@@ -154,7 +152,6 @@
   opacity: 1;
 }
 
-/* Bienvenida */
 .welcome {
   margin-top: 35px;
   padding: 38px;
@@ -197,7 +194,6 @@
   margin: 0;
 }
 
-/* Tarjetas */
 .cards {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
@@ -250,7 +246,6 @@
   font-weight: bold;
 }
 
-/* Adaptación a pantallas pequeñas */
 @media (max-width: 760px) {
   .dashboard {
     flex-direction: column;
@@ -306,7 +301,6 @@
 .logout-button:hover {
   background: #59418d;
 }
-/* Indicadores clave (dashboard) */
 .metricas {
   margin-bottom: 10px;
 }

@@ -8,8 +8,6 @@ import { Cotizacion, ItemCarrito, MetodoPago, VentaCreada } from './modelos';
 export class VentasService {
   private http = inject(HttpClient);
 
-  // Solo se envía el id y la cantidad: el precio lo calcula el servidor
-  // clienteId null = venta de contado
   private cuerpo(items: ItemCarrito[], metodo: MetodoPago, observaciones = '', clienteId: number | null = null) {
     const nota = observaciones.trim();
     return {
@@ -20,7 +18,6 @@ export class VentasService {
     };
   }
 
-  // Calcula subtotal, IVA y total sin guardar la venta
   cotizar(items: ItemCarrito[], metodo: MetodoPago): Promise<Cotizacion> {
     return firstValueFrom(
       this.http
@@ -29,7 +26,6 @@ export class VentasService {
     );
   }
 
-  // Guarda la venta y descuenta el stock
   registrar(items: ItemCarrito[], metodo: MetodoPago, observaciones = '', clienteId: number | null = null): Promise<VentaCreada> {
     return firstValueFrom(
       this.http

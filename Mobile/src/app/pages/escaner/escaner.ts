@@ -32,7 +32,6 @@ export class Escaner {
       }
     } catch (e) {
       const texto = (e as { message?: string }).message ?? '';
-      // Si la persona cancela el escaneo, no es un error
       if (!texto.toLowerCase().includes('cancel')) {
         this.mensaje.set(texto || 'No se pudo usar la cámara.');
       }

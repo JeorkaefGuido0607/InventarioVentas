@@ -8,10 +8,6 @@ export interface Coordenadas {
   precision: number;
 }
 
-/**
- * Lee la ubicación con el GPS del teléfono (@capacitor/geolocation).
- * En el navegador el mismo plugin usa la geolocalización del navegador.
- */
 @Injectable({ providedIn: 'root' })
 export class UbicacionService {
   async obtener(): Promise<Coordenadas> {
@@ -37,7 +33,6 @@ export class UbicacionService {
     };
   }
 
-  // Enlace a OpenStreetMap para ver el punto guardado
   mapa(latitud: number, longitud: number): string {
     return `https://www.openstreetmap.org/?mlat=${latitud}&mlon=${longitud}#map=17/${latitud}/${longitud}`;
   }

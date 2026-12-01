@@ -189,7 +189,6 @@ tbody tr:hover {
     background: #f8cccc;
 }
 
-/* Fondo de la ventana */
 .modal-overlay {
     position: fixed;
     inset: 0;
@@ -202,7 +201,6 @@ tbody tr:hover {
     backdrop-filter: blur(3px);
 }
 
-/* Contenedor de confirmación */
 .modal-confirmacion {
     background: white;
     width: 100%;
@@ -214,7 +212,6 @@ tbody tr:hover {
     animation: aparecer 0.2s ease-out;
 }
 
-/* Icono */
 .modal-icon {
     width: 65px;
     height: 65px;
@@ -228,7 +225,6 @@ tbody tr:hover {
     font-size: 30px;
 }
 
-/* Textos */
 .modal-confirmacion h2 {
     color: #30205d;
     margin: 0 0 12px;
@@ -246,7 +242,6 @@ tbody tr:hover {
     font-size: 12px;
 }
 
-/* Botones */
 .modal-actions {
     display: flex;
     justify-content: center;
@@ -295,7 +290,6 @@ tbody tr:hover {
     }
 }
 
-/* Barra de búsqueda */
 .search-container {
     display: flex;
     align-items: flex-end;
@@ -343,7 +337,6 @@ tbody tr:hover {
     flex: 1;
 }
 
-/* Adaptación para celulares */
 @media (max-width: 600px) {
     .search-container {
         flex-direction: column;

@@ -18,7 +18,6 @@ final class ClienteService extends CrudService
         return new ClienteValidator();
     }
 
-    /** La latitud y la longitud (GPS de la app móvil) van siempre juntas */
     protected function reglasCrear(array $data, array $usuario): array
     {
         return $this->reglaCoordenadas($data);

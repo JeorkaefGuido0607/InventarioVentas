@@ -10,7 +10,6 @@
     box-sizing: border-box;
 }
 
-/* Encabezado */
 header {
     max-width: 1100px;
     margin: 0 auto 28px;
@@ -37,7 +36,6 @@ h1 {
     font-size: 30px;
 }
 
-/* Buscador */
 .busqueda {
     max-width: 1100px;
     margin: 0 auto 24px;
@@ -72,7 +70,6 @@ input::placeholder {
     color: #716482;
 }
 
-/* Botones */
 button {
     padding: 10px 18px;
     border: none;
@@ -95,7 +92,6 @@ button:disabled {
     color: #6042A0;
 }
 
-/* Lista de productos */
 ul {
     max-width: 1100px;
     margin: 0 auto;
@@ -106,7 +102,6 @@ ul {
     gap: 14px;
 }
 
-/* Tarjetas */
 li {
     display: flex;
     flex-direction: column;
@@ -119,12 +114,10 @@ li {
     box-sizing: border-box;
 }
 
-/* Stock bajo */
 li.bajo {
     border-left: 5px solid #E53935;
 }
 
-/* Nombre, precio y stock */
 .producto-superior {
     display: flex;
     justify-content: space-between;
@@ -157,27 +150,23 @@ li.bajo {
     font-size: 14px;
 }
 
-/* Código de barras y categoría */
 .detalle {
     color: #625875;
     font-size: 14px;
 }
 
-/* Mensaje cuando no hay productos */
 .sin-productos {
     padding: 20px;
     color: #716482;
     text-align: center;
 }
 
-/* Mensaje de error */
 .error {
     max-width: 1100px;
     margin: 0 auto 16px;
     color: #C62828;
 }
 
-/* Cargar más */
 .mas {
     max-width: 1100px;
     width: auto;
@@ -196,7 +185,6 @@ li.bajo {
     font-size: 21px;
 }
 
-/* Adaptación a celulares */
 @media (max-width: 600px) {
     .productos {
         padding: 16px;

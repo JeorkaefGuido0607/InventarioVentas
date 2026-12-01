@@ -1,7 +1,3 @@
-/*
- * Estilos comunes de las pantallas de módulo (ventas, clientes, inventario, reportes).
- * Siguen la misma línea visual que productos, categorías y proveedores.
- */
 
 :host {
   display: block;
@@ -130,8 +126,6 @@ textarea:focus-visible {
   color: #b3261e;
 }
 
-/* Filtros */
-
 .filtros {
   display: flex;
   align-items: flex-end;
@@ -169,8 +163,6 @@ textarea:focus-visible {
 .campo-filtro select:focus {
   border-color: #6042a0;
 }
-
-/* Botones */
 
 .btn-primary,
 .btn-secundario,
@@ -224,9 +216,6 @@ button:disabled {
   cursor: not-allowed;
 }
 
-/* Tablas */
-
-/* position: relative hace que los textos .sr-only de las celdas queden dentro del área con scroll */
 .tabla-contenedor {
   position: relative;
   overflow-x: auto;
@@ -339,8 +328,6 @@ tbody tr:hover {
   background: #f9d3d3;
 }
 
-/* Paginación */
-
 .paginacion {
   display: flex;
   justify-content: space-between;
@@ -372,8 +359,6 @@ tbody tr:hover {
   font-weight: bold;
   font-size: 13px;
 }
-
-/* Mensajes */
 
 .mensaje {
   padding: 15px;
@@ -412,8 +397,6 @@ tbody tr:hover {
   font-size: 18px;
   cursor: pointer;
 }
-
-/* Modales */
 
 .modal-overlay {
   position: fixed;

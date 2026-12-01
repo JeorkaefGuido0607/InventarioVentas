@@ -32,7 +32,6 @@ export class Inventario {
     this.buscar();
   }
 
-  // Si el texto es un código (solo números) busca por código; si no, por nombre
   async buscar() {
     const texto = this.busqueda().trim();
     this.mensaje.set('');
@@ -96,7 +95,6 @@ export class Inventario {
     this.cargando.set(true);
     try {
       await this.movimientosApi.registrar(p.id, this.tipo(), cantidad, this.motivo());
-      // Vuelve a consultar el producto para mostrar el stock actualizado
       const actualizado = await this.productosApi.porCodigo(p.codigo);
       this.producto.set(actualizado);
       this.exito.set(`Movimiento registrado. Stock actual: ${actualizado.stock}.`);
@@ -109,7 +107,6 @@ export class Inventario {
     }
   }
 
-  // Convierte la respuesta de error de la API en un texto para mostrar
   private textoError(e: unknown): string {
     const err = e as HttpErrorResponse;
     if (err.status === 403) return 'Tu rol no tiene permiso para registrar movimientos.';

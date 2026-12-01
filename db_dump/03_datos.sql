@@ -39,7 +39,6 @@ INSERT INTO clientes (cedula, nombre_completo, telefono, correo, direccion, lati
 ('155812345678', 'Roberto Carlos López Díaz', '8345-6677', 'rlopez@correo.cr', 'Matina, Limón', 10.0794, -83.2884),
 ('702890123', 'Daniela Wilson Grant', '8567-8899', 'dwilson@correo.cr', 'Limón, Los Corales', 9.985, -83.051);
 
--- El stock final queda = stock inicial - unidades vendidas (algunos productos quedan en stock bajo)
 INSERT INTO productos (codigo, nombre, descripcion, categoria_id, proveedor_id, precio_compra, precio_venta, stock, stock_minimo) VALUES
 ('7441001000011', 'Arroz 99% grano entero 2 kg', 'Arroz blanco de grano entero.', 1, 1, 1650.00, 2150.00, 60, 15),
 ('7441001000028', 'Frijoles negros 900 g', 'Frijol negro nacional seleccionado.', 1, 1, 1100.00, 1450.00, 40, 12),
@@ -66,7 +65,6 @@ INSERT INTO productos (codigo, nombre, descripcion, categoria_id, proveedor_id, 
 ('7441008000014', 'Platos desechables 25 u', 'Platos biodegradables.', 8, 3, 900.00, 1300.00, 16, 6),
 ('7441008000021', 'Bolsas para basura 10 u', 'Bolsas de 30 galones.', 8, 3, 750.00, 1100.00, 2, 6);
 
--- Inventario inicial (hace 95 días)
 INSERT INTO movimientos_inventario (producto_id, usuario_id, tipo, cantidad, stock_anterior, stock_nuevo, motivo, fecha) VALUES
 (1, 4, 'Entrada', 81, 0, 81, 'Inventario inicial', DATE_SUB(NOW(), INTERVAL 95 DAY)),
 (2, 4, 'Entrada', 63, 0, 63, 'Inventario inicial', DATE_SUB(NOW(), INTERVAL 95 DAY)),

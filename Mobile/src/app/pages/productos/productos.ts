@@ -25,17 +25,14 @@ export class Productos implements OnInit {
     this.buscar();
   }
 
-  // empieza desde cero
   async buscar() {
     this.productos.set([]);
     await this.cargar(0);
   }
 
-  // pide la siguiente página y la agrega a la lista
   async masResultados() {
     await this.cargar(this.productos().length);
   }
-  // Al borrar el campo por completo, vuelve la lista completa
 alEscribir(texto: string) {
   this.busqueda.set(texto);
   if (texto.trim() === '') {
@@ -43,7 +40,6 @@ alEscribir(texto: string) {
   }
 }
 
-//  borra el texto y recarga todos los productos
 limpiar() {
   this.busqueda.set('');
   this.buscar();

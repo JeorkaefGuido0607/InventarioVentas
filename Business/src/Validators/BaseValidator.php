@@ -3,16 +3,9 @@ declare (strict_types=1);
 
 namespace App\Validators;
 
-/**
- * Validador base. Es el mismo método validate() de MedicoValidator y
- * PacienteValidator de CitasMedicas, generalizado: cada validador concreto
- * solo define sus reglas y qué campos son opcionales.
- */
 abstract class BaseValidator {
-    /** @return array<string, array{regla: \Respect\Validation\ValidatorBuilder, mensaje: string}> */
     abstract protected function reglas(): array;
 
-    /** Campos que pueden omitirse o venir vacíos; si traen valor, se validan */
     protected function opcionales(): array {
         return [];
     }

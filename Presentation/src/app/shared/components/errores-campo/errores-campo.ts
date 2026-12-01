@@ -1,10 +1,6 @@
 import { Component, input } from '@angular/core';
 import { FieldState } from '@angular/forms/signals';
 
-/**
- * Muestra los mensajes de validación de un campo de Signal Forms
- * cuando el usuario ya lo tocó. El id permite enlazarlo con aria-describedby.
- */
 @Component({
   selector: 'app-errores-campo',
   template: `

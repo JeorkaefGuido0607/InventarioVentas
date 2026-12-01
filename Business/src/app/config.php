@@ -17,8 +17,6 @@ $container->set(DataService::class, function(ContainerInterface $container) {
     return new DataService($container->get('config'));
 });
 
-// Los servicios de negocio piden la interfaz; PHP-DI les inyecta DataService
-// (autowiring). En las pruebas unitarias se inyecta un doble en su lugar.
 $container->set(DataServiceInterface::class, function(ContainerInterface $container) {
     return $container->get(DataService::class);
 });

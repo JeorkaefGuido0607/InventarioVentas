@@ -9,16 +9,11 @@ use Psr\Http\Message\ServerRequestInterface as Request;
 
 final class ReporteController extends BaseController
 {
-    /** GET /api/reportes/dashboard: indicadores clave (KPI) */
     public function dashboard(Request $request, Response $response, array $args): Response
     {
         return $this->responder($response, $this->container->get(ReporteService::class)->dashboard());
     }
 
-    /**
-     * GET /api/reportes/{reporte}?desde=&hasta=[&agrupar=][&limite=][&formato=csv]
-     * Con formato=csv el reporte se descarga como archivo para Excel.
-     */
     public function generar(Request $request, Response $response, array $args): Response
     {
         $reporte = (string) $args['reporte'];

@@ -11,7 +11,6 @@ export function formatearColones(valor: number | null | undefined): string {
   return formato.format(Number(valor ?? 0));
 }
 
-// Muestra un monto en colones costarricenses: {{ total | moneda }}
 @Pipe({ name: 'moneda' })
 export class MonedaPipe implements PipeTransform {
   transform(valor: number | null | undefined): string {

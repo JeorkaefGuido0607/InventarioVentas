@@ -16,7 +16,6 @@
   }
 
   @if (editando() === null) {
-  <!-- Lista -->
   <form class="buscador" (submit)="buscar($event)">
     <input name="q" type="search" placeholder="Buscar por nombre" aria-label="Buscar cliente por nombre"
       [value]="busqueda()" (input)="busqueda.set($any($event.target).value)" />
@@ -53,7 +52,6 @@
     }
   </ul>
   } @else {
-  <!-- Formulario -->
   <section class="tarjeta" aria-labelledby="titulo-form">
     <h2 id="titulo-form">{{ editando() === 'nuevo' ? 'Nuevo cliente' : 'Editar cliente' }}</h2>
 
@@ -85,7 +83,6 @@
       <label for="direccion">Dirección</label>
       <input id="direccion" type="text" [formField]="frm.direccion" placeholder="Provincia, cantón, señas" />
 
-      <!-- GPS -->
       <div class="gps">
         <p class="gps-titulo">Ubicación del cliente</p>
         @if (coordenadas(); as p) {

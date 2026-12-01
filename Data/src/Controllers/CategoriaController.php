@@ -181,7 +181,6 @@ class CategoriaController extends BaseController {
             return $this->json($response, ['error' => 'Categoría no encontrada.'], 404);
         }
 
-        // Verificar si la categoría tiene productos asociados
         $productosCount = $eloquent->table('productos')
             ->where('categoria_id', $categoria->id)
             ->count();

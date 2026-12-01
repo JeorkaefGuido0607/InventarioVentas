@@ -26,13 +26,11 @@ abstract class BaseController {
         return is_array($data) ? $data : [];
     }
 
-    /** Devuelve el id de la ruta si es un entero positivo, o null si no lo es. */
     protected function idValido(array $args, string $clave = 'id'): ?int {
         $id = filter_var($args[$clave] ?? null, FILTER_VALIDATE_INT);
         return ($id === false || $id === null || $id < 1) ? null : $id;
     }
 
-    /** @return array{0:int,1:int}|null [offset, limit] o null si son inválidos */
     protected function paginacion(array $args): ?array {
         $offset = filter_var($args['offset'] ?? 0, FILTER_VALIDATE_INT);
         $limit = filter_var($args['limit'] ?? 20, FILTER_VALIDATE_INT);
@@ -47,10 +45,6 @@ abstract class BaseController {
         return $this->json($response, ['error' => 'El offset debe ser mayor o igual a 0 y el límite debe estar entre 1 y 100.'], 422);
     }
 
-    /**
-     * Ejecuta la consulta paginada y arma la respuesta estándar:
-     * { data: [...], pagination: { offset, limit, total } }
-     */
     protected function paginado(Response $response, EloquentBuilder|QueryBuilder $query, int $offset, int $limit, string $columnaConteo): Response {
         $total = (clone $query)->count($columnaConteo);
 
@@ -70,12 +64,10 @@ abstract class BaseController {
         ], 200);
     }
 
-    /** Error 1062: llave única duplicada */
     protected function esDuplicado(QueryException $exception): bool {
         return (int) ($exception->errorInfo[1] ?? 0) === 1062;
     }
 
-    /** Error 1452: la llave foránea apunta a un registro que no existe */
     protected function esLlaveForaneaInvalida(QueryException $exception): bool {
         return (int) ($exception->errorInfo[1] ?? 0) === 1452;
     }
@@ -90,7 +82,6 @@ abstract class BaseController {
         return $date !== false && $date->format('Y-m-d') === $fecha;
     }
 
-    /** Convierte '' en null y recorta espacios (para campos opcionales). */
     protected function opcional(array $data, string $campo): ?string {
         if (!array_key_exists($campo, $data) || $data[$campo] === null) {
             return null;

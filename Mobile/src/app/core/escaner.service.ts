@@ -4,12 +4,10 @@ import { BarcodeFormat, BarcodeScanner } from '@capacitor-mlkit/barcode-scanning
 
 @Injectable({ providedIn: 'root' })
 export class EscanerService {
-  // La cámara solo existe en la app de Android, en el navegador no se puede escanear
   get disponible(): boolean {
     return Capacitor.isNativePlatform();
   }
 
-  // Abre la cámara y devuelve el código leído o null si no se leyó nada
   async escanear(): Promise<string | null> {
     const { supported } = await BarcodeScanner.isSupported();
     if (!supported) {

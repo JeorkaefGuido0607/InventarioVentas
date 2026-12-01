@@ -4,16 +4,9 @@ import { formatearColones } from '../../pipes/moneda-pipe';
 export interface BarraDato {
   etiqueta: string;
   valor: number;
-  // Texto extra que aparece en el tooltip (p. ej. "12 ventas")
   detalle?: string;
 }
 
-/**
- * Gráfico de barras de una sola serie, hecho con HTML y CSS.
- * - vertical: series en el tiempo (ventas por día o mes)
- * - horizontal: rankings (productos, categorías, vendedores)
- * Cada barra muestra un tooltip al pasar el mouse o al enfocarla con el teclado.
- */
 @Component({
   selector: 'app-grafico-barras',
   templateUrl: './grafico-barras.html',
@@ -31,7 +24,6 @@ export class GraficoBarras {
     Math.max(0, ...this.datos().map(d => d.valor))
   );
 
-  // Escala "redonda" para las líneas guía del eje vertical
   protected readonly escala = computed(() => {
     const max = this.maximo();
     if (max <= 0) return 1;
@@ -45,7 +37,6 @@ export class GraficoBarras {
     return [1, 0.75, 0.5, 0.25, 0].map(f => tope * f);
   });
 
-  // Con muchas barras solo se rotulan algunas para que las etiquetas no se encimen
   protected readonly cadaCuanto = computed(() => Math.max(1, Math.ceil(this.datos().length / 10)));
 
   protected readonly resumen = computed(() => {
@@ -65,7 +56,6 @@ export class GraficoBarras {
       : new Intl.NumberFormat('es-CR').format(valor);
   }
 
-  // Etiqueta corta para el eje: 25 000 -> "25 k", 1 500 000 -> "1,5 M"
   protected textoEje(valor: number): string {
     const numero = new Intl.NumberFormat('es-CR', { maximumFractionDigits: 1 });
     const prefijo = this.formato() === 'moneda' ? '₡' : '';

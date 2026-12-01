@@ -22,7 +22,6 @@ type DatosReporte =
   | ReporteVentasPeriodo | ReporteProductosVendidos | ReporteVentasCategoria
   | ReporteVentasVendedor | ReporteMetodoPago | ReporteInventario;
 
-// Fecha local en formato AAAA-MM-DD (lo que espera la API)
 function isoLocal(fecha: Date): string {
   const desfase = fecha.getTimezoneOffset() * 60000;
   return new Date(fecha.getTime() - desfase).toISOString().slice(0, 10);
@@ -63,7 +62,6 @@ export class ReporteComponent implements OnInit {
     limite: 10
   };
 
-  // Vistas tipadas de los datos según el reporte seleccionado
   public readonly periodo = computed(() => this.seleccionado().id === 'ventas-periodo' ? this.datos() as ReporteVentasPeriodo : null);
   public readonly productos = computed(() => this.seleccionado().id === 'productos-mas-vendidos' ? this.datos() as ReporteProductosVendidos : null);
   public readonly categorias = computed(() => this.seleccionado().id === 'ventas-categoria' ? this.datos() as ReporteVentasCategoria : null);
@@ -110,7 +108,6 @@ export class ReporteComponent implements OnInit {
     this.generar();
   }
 
-  // Flechas izquierda/derecha para moverse entre pestañas (patrón ARIA de tabs)
   public teclaPestana(evento: KeyboardEvent, indice: number): void {
     const paso = evento.key === 'ArrowRight' ? 1 : evento.key === 'ArrowLeft' ? -1 : 0;
     if (paso === 0) return;

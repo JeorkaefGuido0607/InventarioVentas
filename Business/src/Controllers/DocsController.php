@@ -6,11 +6,6 @@ namespace App\Controllers;
 use Psr\Http\Message\ResponseInterface as Response;
 use Psr\Http\Message\ServerRequestInterface as Request;
 
-/**
- * Documentación de la API (Swagger / OpenAPI).
- *   GET /api/docs               → Swagger UI
- *   GET /api/docs/openapi.yaml  → especificación OpenAPI 3
- */
 final class DocsController extends BaseController
 {
     private const ESPECIFICACION = __DIR__ . '/../../docs/openapi.yaml';

@@ -51,7 +51,6 @@ export class FrmProveedor {
     submission: {
       action: async () => {
         const datos = this.modelo();
-        // Los campos opcionales vacíos se envían como null
         this.dialogRef.close({
           ...datos,
           telefono: datos.telefono.trim() || null,

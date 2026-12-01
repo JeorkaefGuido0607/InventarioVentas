@@ -3,7 +3,6 @@ import { DatePipe } from '@angular/common';
 import { Venta } from '../../shared/models/interfaces';
 import { MonedaPipe } from '../../shared/pipes/moneda-pipe';
 
-// Detalle de una venta con formato de factura (se usa en el historial y al registrar)
 @Component({
   imports: [DatePipe, MonedaPipe],
   selector: 'app-comprobante-venta',

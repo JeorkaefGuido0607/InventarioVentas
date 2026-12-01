@@ -13,7 +13,6 @@ abstract class BaseController {
 
     public function __construct(protected ContainerInterface $container) {}
 
-    /** Lee el cuerpo JSON de la petición (igual que en CitasMedicas) */
     protected function body(Request $request): array {
         $request->getBody()->rewind();
         $body = (string) $request->getBody();
@@ -27,7 +26,6 @@ abstract class BaseController {
         return $data;
     }
 
-    /** Payload del JWT del usuario autenticado (lo deja JwtAuthentication) */
     protected function usuario(Request $request): array {
         $token = $request->getAttribute('token');
         return is_array($token) ? $token : [];

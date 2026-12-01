@@ -32,7 +32,7 @@ $errorMiddleware->setDefaultErrorHandler(
         }
 
         if ($status === 500) {
-            error_log((string) $exception);   // queda en `docker logs <contenedor>`
+            error_log((string) $exception);
 
             if ($displayErrorDetails) {
                 $payload['detalle'] = $exception->getMessage();

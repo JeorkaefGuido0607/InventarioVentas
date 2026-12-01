@@ -13,17 +13,14 @@ GET {{uri}}
 Authorization: Bearer {{token}}
 ###
 
-### Venta con su detalle
 GET {{uri}}/1
 Authorization: Bearer {{token}}
 ###
 
-### Filtros: desde, hasta, estado, metodo_pago, cliente_id, usuario_id, cliente
 GET {{uri}}/filter/0/10?desde=2026-11-01&hasta=2026-11-30&estado=Completada
 Authorization: Bearer {{token}}
 ###
 
-### Calcular sin guardar (carrito): precios del catálogo, descuento e IVA 13 %
 POST {{uri}}/cotizar
 Authorization: Bearer {{token}}
 Content-Type: application/json
@@ -37,7 +34,6 @@ Content-Type: application/json
 }
 ###
 
-### Registrar venta (descuenta stock y deja el movimiento en la bitácora)
 POST {{uri}}
 Authorization: Bearer {{token}}
 Content-Type: application/json
@@ -53,7 +49,6 @@ Content-Type: application/json
 }
 ###
 
-### Venta de contado (sin cliente_id, método de pago por defecto: Efectivo)
 POST {{uri}}
 Authorization: Bearer {{token}}
 Content-Type: application/json
@@ -63,7 +58,6 @@ Content-Type: application/json
 }
 ###
 
-### Error 422: stock insuficiente
 POST {{uri}}
 Authorization: Bearer {{token}}
 Content-Type: application/json
@@ -73,7 +67,6 @@ Content-Type: application/json
 }
 ###
 
-### Corregir datos que no afectan montos
 PUT {{uri}}/1
 Authorization: Bearer {{token}}
 Content-Type: application/json
@@ -84,7 +77,6 @@ Content-Type: application/json
 }
 ###
 
-### Error 403: anular es solo para Admin (ver inventario_reportes.http, que entra como Admin)
 DELETE {{uri}}/1
 Authorization: Bearer {{token}}
 ###

@@ -36,13 +36,11 @@ export class VentaNueva implements OnInit {
   public readonly metodosPago = METODOS_PAGO;
   public readonly clientes = signal<Cliente[]>([]);
 
-  // Búsqueda de productos
   public readonly textoBusqueda = signal('');
   public readonly resultados = signal<Producto[]>([]);
   public readonly buscando = signal(false);
   public readonly mensajeBusqueda = signal('');
 
-  // Carrito y totales
   public readonly carrito = signal<ItemCarrito[]>([]);
   public readonly cotizacion = signal<Cotizacion | null>(null);
   public readonly calculando = signal(false);
@@ -61,7 +59,6 @@ export class VentaNueva implements OnInit {
     observaciones: ''
   });
 
-  // Signal Form del encabezado; las reglas coinciden con VentaValidator de la API
   public readonly frm = form(this.encabezado, (v) => {
     required(v.metodo_pago, { message: 'Seleccione el método de pago.' });
     required(v.descuento_porcentaje, { message: 'Indique el descuento (0 si no aplica).' });
@@ -81,7 +78,6 @@ export class VentaNueva implements OnInit {
     });
   }
 
-  // Busca por código de barras exacto y, si no aparece, por nombre
   public buscar(): void {
     const texto = this.textoBusqueda().trim();
     if (!texto) return;
@@ -150,7 +146,6 @@ export class VentaNueva implements OnInit {
     this.recalcular();
   }
 
-  // El servidor calcula precios, descuento e IVA; aquí solo se muestra el resultado
   public recalcular(): void {
     if (this.carrito().length === 0 || this.frm.descuento_porcentaje().invalid()) {
       this.cotizando?.unsubscribe();
@@ -159,7 +154,6 @@ export class VentaNueva implements OnInit {
       return;
     }
 
-    // Si hay un cálculo anterior en curso se cancela, para que una respuesta vieja no pise a la nueva
     this.cotizando?.unsubscribe();
     this.calculando.set(true);
     this.cotizando = this.srvVenta.cotizar(this.cuerpo()).subscribe({
@@ -204,7 +198,6 @@ export class VentaNueva implements OnInit {
     });
   }
 
-  // Solo se envían id y cantidad: el precio lo pone el servidor desde el catálogo
   private cuerpo(): NuevaVenta {
     const e = this.encabezado();
     const venta: NuevaVenta = {

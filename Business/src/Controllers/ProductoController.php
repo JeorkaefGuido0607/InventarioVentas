@@ -14,7 +14,6 @@ class ProductoController extends CrudController {
         return $this->container->get(ProductoService::class);
     }
 
-    /** GET /api/productos/codigo/{codigo}: lo usa la app móvil al escanear el código de barras */
     public function readByCodigo(Request $request, Response $response, array $args): Response {
         $resultado = $this->container->get(ProductoService::class)->buscarPorCodigo((string) $args['codigo']);
 

@@ -19,7 +19,6 @@ final class ProductoService extends CrudService
         return new ProductoValidator();
     }
 
-    /** Búsqueda por código de barras (escáner de la app móvil) */
     public function buscarPorCodigo(string $codigo): ApiResult
     {
         if (preg_match('/^[A-Za-z0-9-]{3,50}$/', $codigo) !== 1) {
@@ -29,7 +28,6 @@ final class ProductoService extends CrudService
         return ApiResult::desde($this->dataService->get('productos/codigo/' . rawurlencode($codigo)));
     }
 
-    /** Regla de negocio: no se vende por debajo del costo */
     protected function reglasCrear(array $data, array $usuario): array
     {
         return $this->reglaMargen($data['precio_compra'] ?? 0, $data['precio_venta'] ?? null);
@@ -37,7 +35,6 @@ final class ProductoService extends CrudService
 
     protected function reglasActualizar(string $id, array $data, array $usuario): array
     {
-        // El stock solo cambia con ventas o movimientos (queda en la bitácora)
         if (array_key_exists('stock', $data)) {
             return ['stock' => 'El stock no se modifica directamente; registre un movimiento de inventario.'];
         }
@@ -49,11 +46,10 @@ final class ProductoService extends CrudService
             return [];
         }
 
-        // Si solo cambia uno de los dos precios, se compara contra el actual
         if (!$cambiaCompra || !$cambiaVenta) {
             $actual = $this->obtener($id);
             if (!$actual->exitoso()) {
-                return [];   // la capa de datos responderá 404
+                return [];
             }
             $producto = $actual->data();
             $data += [
@@ -65,7 +61,6 @@ final class ProductoService extends CrudService
         return $this->reglaMargen($data['precio_compra'], $data['precio_venta']);
     }
 
-    /** El stock inicial y el usuario que lo registra quedan en la bitácora */
     protected function prepararCrear(array $data, array $usuario): array
     {
         $data['usuario_id'] = $this->usuarioId($usuario);
@@ -75,7 +70,7 @@ final class ProductoService extends CrudService
     private function reglaMargen(mixed $compra, mixed $venta): array
     {
         if (!is_numeric($compra) || !is_numeric($venta)) {
-            return [];   // el validador ya reporta el formato
+            return [];
         }
 
         if ((float) $venta < (float) $compra) {

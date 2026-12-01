@@ -74,7 +74,6 @@ export const routes: Routes = [{
   title: 'Proveedores · InventarioVentas'
 },
 
-// Módulos con carga diferida (lazy loading)
 {
   path: 'ventas',
   loadComponent: () => import('./components/venta-component/venta-component').then(m => m.VentaComponent),
@@ -115,7 +114,6 @@ export const routes: Routes = [{
   title: 'Reportes · InventarioVentas'
 },
 
-// Rutas anteriores de los paneles por rol
 { path: 'vendedor', redirectTo: 'ventas' },
 { path: 'bodeguero', redirectTo: 'inventario' },
 

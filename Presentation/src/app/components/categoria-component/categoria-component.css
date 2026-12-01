@@ -261,7 +261,6 @@ tbody tr:hover {
     }
 }
 
-/* Botones de acciones */
 .action-button {
     width: 36px;
     height: 36px;
@@ -324,7 +323,6 @@ tbody tr:hover {
     }
 }
 
-/* Ventana de confirmación */
 .modal-overlay {
     position: fixed;
     inset: 0;

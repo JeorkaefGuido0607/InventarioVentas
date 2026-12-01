@@ -71,7 +71,6 @@ class ProductoController extends BaseController {
         return $this->json($response, ['data' => $productos], 200);
     }
 
-    /** Búsqueda por código de barras (la usa la app móvil al escanear con la cámara) */
     public function readByCodigo(Request $request, Response $response, array $args): Response {
         $this->eloquent();
 
@@ -211,7 +210,6 @@ class ProductoController extends BaseController {
                         'activo' => array_key_exists('activo', $data) ? (bool) $data['activo'] : true,
                     ]);
 
-                    // El stock inicial queda registrado en la bitácora de inventario
                     if ($stock > 0) {
                         MovimientoInventario::create([
                             'producto_id' => $producto->id,
@@ -250,7 +248,6 @@ class ProductoController extends BaseController {
 
         $data = $this->body($request);
 
-        // El stock solo cambia por ventas o movimientos de inventario (queda en la bitácora)
         if (array_key_exists('stock', $data)) {
             return $this->json($response, ['error' => 'El stock no se modifica directamente; registre un movimiento de inventario.'], 422);
         }
@@ -354,7 +351,6 @@ class ProductoController extends BaseController {
             return $this->json($response, ['error' => 'Producto no encontrado.'], 404);
         }
 
-        // Un producto que ya se vendió forma parte del historial: se desactiva, no se borra
         $ventasCount = $eloquent->table('detalle_ventas')
             ->where('producto_id', $producto->id)
             ->count();
@@ -363,7 +359,6 @@ class ProductoController extends BaseController {
             return $this->json($response, ['error' => 'No se puede eliminar el producto porque tiene ventas registradas. Desactívelo en su lugar.'], 409);
         }
 
-        // Sus movimientos de inventario se eliminan en cascada (FK ON DELETE CASCADE)
         $producto->delete();
 
         return $this->json($response, ['message' => 'Producto eliminado exitosamente.'], 200);

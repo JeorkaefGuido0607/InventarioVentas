@@ -1,5 +1,3 @@
-### Pruebas directas a la capa de datos (puerto 8080, sin JWT).
-### En uso normal solo la capa de negocio llama a estos endpoints.
 @host = http://localhost:8080/api
 
 POST {{host}}/auth/credentials

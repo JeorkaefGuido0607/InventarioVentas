@@ -49,11 +49,6 @@ final class DataService implements DataServiceInterface {
         ['query' => $query]);
     }
 
-    /**
-     * Centraliza el manejo de fallas de red: en CitasMedicas cada método del
-     * controlador atrapaba ConnectException/RequestException; aquí se
-     * traducen una sola vez a ServicioNoDisponibleException (502).
-     */
     private function send(string $method, string $path, array $options): ResponseInterface {
         try {
             return $this->client->request($method, ltrim($path, '/'), $options);

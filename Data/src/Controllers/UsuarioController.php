@@ -239,7 +239,6 @@ class UsuarioController extends BaseController {
             return $this->json($response, ['error' => 'Usuario no encontrado.'], 404);
         }
 
-        // Un usuario con ventas registradas no se borra: se desactiva (activo = false)
         $ventasCount = $eloquent->table('ventas')
             ->where('usuario_id', $usuario->id)
             ->count();

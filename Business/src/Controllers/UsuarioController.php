@@ -14,7 +14,6 @@ class UsuarioController extends CrudController {
         return $this->container->get(UsuarioService::class);
     }
 
-    /** Catálogo de roles para los formularios de usuarios */
     public function roles(Request $request, Response $response, array $args): Response {
         return $this->responder($response, $this->container->get(UsuarioService::class)->roles());
     }

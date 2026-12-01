@@ -32,7 +32,6 @@
       </a>
       }
 
-      <!-- Clientes (la API solo permite Admin y Vendedor) -->
       @if (auth.usuario()?.rol !== 'Bodeguero') {
       <a class="tarjeta" routerLink="/clientes">
         <div class="icono-tarjeta">

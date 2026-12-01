@@ -7,7 +7,6 @@ import { provideHttpClient } from '@angular/common/http';
 import { withInterceptors } from '@angular/common/http';
 import { jwtInterceptor } from './shared/helpers/interceptors/jwt-interceptor';
 
-// Fechas y números en español de Costa Rica (DatePipe, DecimalPipe)
 registerLocaleData(localeEsCR);
 
 export const appConfig: ApplicationConfig = {

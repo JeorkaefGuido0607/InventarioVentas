@@ -7,16 +7,11 @@ use App\Exceptions\ApiException;
 use App\Exceptions\ValidacionException;
 use DateTimeImmutable;
 
-/**
- * Módulo de reportes: valida los filtros (rango de fechas, agrupación,
- * límite), consulta la capa de datos y permite exportar a CSV.
- */
 final class ReporteService
 {
     public const DIAS_MAXIMOS = 366;
     public const DIAS_POR_DEFECTO = 30;
 
-    /** Reportes disponibles: nombre en la API => [ruta en Data, filas a exportar, usa rango de fechas] */
     public const REPORTES = [
         'ventas-periodo' => ['reportes/ventas-periodo', 'data', true],
         'productos-mas-vendidos' => ['reportes/productos-mas-vendidos', 'data', true],
@@ -44,10 +39,6 @@ final class ReporteService
         return ApiResult::desde($this->dataService->get($ruta, $usaRango ? $this->filtros($params) : []));
     }
 
-    /**
-     * Valida y normaliza los filtros. Por defecto: últimos 30 días.
-     * @return array{desde:string, hasta:string, agrupar?:string, limite?:int}
-     */
     public function filtros(array $params, ?DateTimeImmutable $hoy = null): array
     {
         $hoy ??= new DateTimeImmutable('today');
@@ -99,10 +90,6 @@ final class ReporteService
         return $filtros;
     }
 
-    /**
-     * Convierte filas asociativas a CSV (separador ';' y BOM UTF-8 para
-     * que Excel en español abra bien las tildes y las columnas).
-     */
     public static function aCsv(array $filas): string
     {
         $salida = fopen('php://temp', 'r+');
@@ -134,7 +121,6 @@ final class ReporteService
         return $csv;
     }
 
-    /** Filas que se exportan de un reporte ya generado */
     public static function filasExportables(string $reporte, ApiResult $resultado): array
     {
         $clave = self::REPORTES[$reporte][1] ?? 'data';
