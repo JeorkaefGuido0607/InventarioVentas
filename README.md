@@ -13,7 +13,7 @@ Documentación (carpeta [`Docs/`](Docs/)):
 
 ```
 ┌───────────────────────────┐   ┌───────────────────────────┐
-│ Plataforma web  :4200     │   │ App móvil (Android)       │
+│ Plataforma web  :80       │   │ App móvil (Android)       │
 │ Presentation (Angular 22) │   │ Mobile (Angular+Capacitor)│
 │ servida por nginx         │   │ cámara: escáner de código │
 └─────────────┬─────────────┘   └─────────────┬─────────────┘
@@ -58,7 +58,7 @@ docker compose up -d
 
 | Servicio       | Contenedor             | URL                                                                |
 | -------------- | ---------------------- | ------------------------------------------------------------------ |
-| Plataforma web | `inv_web_presentacion` | http://localhost:4200                                              |
+| Plataforma web | `inv_web_presentacion` | http://localhost                                                   |
 | API de negocio | `inv_web_negocio`      | http://localhost:9090/api                                          |
 | Swagger UI     | `inv_web_negocio`      | http://localhost:9090/api/docs                                     |
 | Capa de datos  | `inv_web_datos`        | http://localhost:8080/api                                          |
@@ -233,7 +233,7 @@ InventarioVentas
 ├── docker-compose.yml
 ├── db_password.txt
 ├── Docs/                          ← documentación en PDF (técnico, Docker, E-R, relacional, usuario)
-├── Presentation/                  ← plataforma web (puerto 4200)
+├── Presentation/                  ← plataforma web (puerto 80)
 │   ├── Dockerfile, nginx.conf, .dockerignore, angular.json, package.json
 │   └── src/
 │       ├── environments/  URL de la API (producción y desarrollo)

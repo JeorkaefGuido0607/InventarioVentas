@@ -27,6 +27,7 @@ services:
         volumes:
             - ./Data/public:/var/www/html/public
             - ./Data/src:/var/www/html/src
+            - ./Data/.env:/var/www/html/.env:ro
         build:
             context: .
             dockerfile: ./Data/Dockerfile
@@ -45,6 +46,7 @@ services:
             - ./Business/src:/var/www/html/src
             - ./Business/docs:/var/www/html/docs
             - ./Business/tests:/var/www/html/tests
+            - ./Business/.env:/var/www/html/.env:ro
         build:
             context: .
             dockerfile: ./Business/Dockerfile
@@ -60,7 +62,9 @@ services:
             context: ./Presentation
             dockerfile: Dockerfile
         ports:
-            - 4200:80
+            - 80:80
+        depends_on:
+            - web_negocio
 secrets:
     db_password:
         file: ./db_password.txt
