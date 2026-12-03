@@ -3,6 +3,8 @@
 Proyecto final de **Desarrollo de Software IV**, basado en la arquitectura del proyecto de clase _CitasMedicas_.
 El sistema tiene una plataforma web administrativa (`Presentation/`, Angular), una app móvil (`Mobile/`, Angular + Capacitor), la API REST en dos capas (`Business/` y `Data/`) y la base de datos MySQL (`db_dump/`). Todo menos la app móvil corre con Docker.
 
+Versión publicada en Azure: http://inventarioventas.belgiumcentral.cloudapp.azure.com/login (máquina virtual con el mismo `docker-compose.yml`).
+
 Documentación (carpeta [`Docs/`](Docs/)):
 
 - [Documento técnico](Docs/Documento_Tecnico_InventarioVentas.pdf): introducción, arquitectura, diagrama de componentes, modelo de datos, diseño de la API, seguridad, pruebas y despliegue.
